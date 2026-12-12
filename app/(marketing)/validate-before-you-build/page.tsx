@@ -68,16 +68,16 @@ const SECTION_CREAM = "py-24 md:py-32 bg-paper ";
 type VerdictLabel = "BUILD" | "TEST MORE" | "PARK" | "KILL";
 const VERDICTS: VerdictLabel[] = ["BUILD", "TEST MORE", "PARK", "KILL"];
 const VERDICT_TONE: Record<VerdictLabel, string> = {
-  BUILD: "border-emerald-600/30 bg-emerald-500/[0.08] text-emerald-700 ",
-  "TEST MORE": "border-amber-600/30 bg-amber-500/[0.08] text-amber-700 ",
+  BUILD: "border-emerald-700/30 bg-emerald-500/[0.08] text-emerald-800 dark:border-emerald-400/40 dark:text-emerald-300",
+  "TEST MORE": "border-amber-700/30 bg-amber-500/[0.08] text-amber-800 dark:border-amber-400/40 dark:text-amber-300",
   PARK: "border-hair/40 bg-muted/[0.08] text-muted ",
-  KILL: "border-rose-600/30 bg-rose-500/[0.08] text-rose-700 ",
+  KILL: "border-rose-700/30 bg-rose-500/[0.08] text-rose-800 dark:border-rose-400/40 dark:text-rose-300",
 };
 const VERDICT_TONE_ON_NAVY: Record<VerdictLabel, string> = {
-  BUILD: "border-emerald-400/40 text-emerald-300",
-  "TEST MORE": "border-amber-400/40 text-amber-300",
+  BUILD: "border-emerald-700/30 text-emerald-800 dark:border-emerald-400/40 dark:text-emerald-300",
+  "TEST MORE": "border-amber-700/30 text-amber-800 dark:border-amber-400/40 dark:text-amber-300",
   PARK: "border-ink/25 text-muted",
-  KILL: "border-rose-400/40 text-rose-300",
+  KILL: "border-rose-700/30 text-rose-800 dark:border-rose-400/40 dark:text-rose-300",
 };
 
 const PROBLEM_ATTEMPTS = [
@@ -251,9 +251,9 @@ function Verdict({ label, onNavy = false, large = false }: { label: VerdictLabel
 function Unknown({ large = false }: { large?: boolean }) {
   return (
     <span
-      className={`inline-flex rounded border border-dashed border-amber-600/50 ${
+      className={`inline-flex rounded border border-dashed border-amber-700/50 dark:border-amber-400/50 ${
  large ? BADGE_SIZE.large : BADGE_SIZE.small
- } font-semibold tracking-[0.14em] text-amber-700 `}
+ } font-semibold tracking-[0.14em] text-amber-800 dark:text-amber-300 `}
     >
       UNKNOWN
     </span>
@@ -594,7 +594,7 @@ export default function ValidateBeforeYouBuildPage() {
                 { label: "Strength", value: "None yet" },
                 {
                   label: "Risk",
-                  value: <span className="font-semibold text-rose-700 ">High</span>,
+                  value: <span className="font-semibold text-rose-800 dark:text-rose-300 ">High</span>,
                 },
                 {
                   label: "What would change my mind?",
@@ -724,7 +724,7 @@ export default function ValidateBeforeYouBuildPage() {
               <p className="mt-4 text-sm md:text-base leading-relaxed text-muted ">
                 If a claim cannot be supported by actual evidence, mark it:
               </p>
-              <p className="mt-6 inline-flex rounded-sm border-2 border-dashed border-amber-600/50 px-4 py-2 text-lg font-semibold tracking-[0.16em] text-amber-700 ">
+              <p className="mt-6 inline-flex rounded-sm border-2 border-dashed border-amber-700/50 dark:border-amber-400/50 px-4 py-2 text-lg font-semibold tracking-[0.16em] text-amber-800 dark:text-amber-300 ">
                 UNKNOWN.
               </p>
               <p className="mt-6 pt-6 border-t border-hair text-xs uppercase tracking-[0.14em] text-muted ">
@@ -951,7 +951,7 @@ export default function ValidateBeforeYouBuildPage() {
           </h2>
           <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-sm border border-ink/10 bg-surface/10 text-left">
             {["One idea.", "One riskiest assumption.", "One cheap test.", "One clearer decision."].map((line) => (
-              <li key={line} className="bg-surface px-5 py-4 text-sm font-medium text-paper/80">
+              <li key={line} className="bg-surface px-5 py-4 text-sm font-medium text-ink/80">
                 {line}
               </li>
             ))}
