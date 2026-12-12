@@ -166,7 +166,7 @@ export default function Hero() {
             <div className="relative w-full max-w-md lg:max-w-none aspect-[4/5]">
               <div
                 aria-hidden="true"
-                className="absolute -bottom-5 -right-5 w-full h-full rounded-sm border border-gold-line/50 -z-10"
+                className="absolute -bottom-3 -right-3 w-full h-full rounded-sm border border-gold-line/50 -z-10"
               />
               <div className="relative w-full h-full overflow-hidden">
                 <Image

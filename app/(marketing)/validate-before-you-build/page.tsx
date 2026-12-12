@@ -59,7 +59,7 @@ const BTN_HERO_SECONDARY = `${btnBase("px-6 py-4 min-h-14 text-sm")} ${OUTLINE_T
 const BTN_ON_NAVY = `${BTN} bg-surface hover:bg-paper text-ink shadow-[0_8px_20px_-12px_rgba(0,0,0,0.35)] hover:-translate-y-0.5 focus-visible:ring-ink/60 focus-visible:ring-offset-surface`;
 
 const H2 =
-  "text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-ink  text-balance";
+  "font-display text-3xl sm:text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink  text-balance";
 const LEAD = "text-base md:text-lg text-muted  leading-relaxed";
 const CONTAINER = "max-w-7xl mx-auto px-6";
 const SECTION_WHITE = "py-24 md:py-32 bg-surface ";

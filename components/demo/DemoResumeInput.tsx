@@ -78,7 +78,7 @@ export function DemoResumeInput({ value, label, disabled, onChange }: DemoResume
     <section aria-labelledby="demo-resume-heading" className="flex flex-col gap-3">
       <h2
         id="demo-resume-heading"
-        className="font-display text-sm font-medium text-ink "
+        className="text-sm font-medium text-ink "
       >
         1 · Resume
       </h2>

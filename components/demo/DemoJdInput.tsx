@@ -28,7 +28,7 @@ export function DemoJdInput({ value, disabled, error, onChange }: DemoJdInputPro
 
   return (
     <section aria-labelledby="demo-jd-heading" className="flex flex-col gap-3">
-      <h2 id="demo-jd-heading" className="font-display text-sm font-medium text-ink ">
+      <h2 id="demo-jd-heading" className="text-sm font-medium text-ink ">
         2 · Job description
       </h2>
 
