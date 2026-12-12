@@ -12,7 +12,7 @@ export default function ResearchNotesPage() {
         <div className="inline-flex p-3 rounded-2xl bg-gold-line/10 text-gold mb-4">
           <BookOpen size={32} />
         </div>
-        <h1 className="text-4xl font-bold text-ink ">Research Notes</h1>
+        <h1 className="font-display text-4xl font-medium text-ink ">Research Notes</h1>
         <p className="text-lg text-muted ">
           Practical notes on research methods, verification, and turning information into useful insights.
         </p>
@@ -32,7 +32,7 @@ export default function ResearchNotesPage() {
                 <span>{note.status}</span>
               </div>
             </div>
-            <h2 className="text-xl font-bold mb-3 text-ink group-hover:text-gold transition-colors">
+            <h2 className="font-display text-xl font-medium mb-3 text-ink group-hover:text-gold transition-colors">
               {note.title}
             </h2>
             <p className="text-muted text-sm leading-relaxed mb-8 flex-1">

@@ -18,16 +18,16 @@ export default function Skills() {
     <section id="skills" className="py-24 md:py-32 bg-paper ">
       <div className="max-w-7xl mx-auto px-6">
         <div className="max-w-2xl mb-16 md:mb-24 space-y-4">
-          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-gold font-semibold">
+          <span className="text-xs uppercase tracking-[0.16em] text-gold font-semibold">
             Capabilities
           </span>
-          <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-ink ">
+          <h2 className="font-display text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink ">
             Skills & Research Infrastructure
           </h2>
           <p className="text-base md:text-lg text-muted leading-relaxed">
             Practical capabilities built through real engagements across due diligence, market intelligence, and competitive analysis.
           </p>
-          <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted ">
+          <p className="text-xs uppercase tracking-[0.16em] text-muted ">
             {totalCount} capabilities across {domainCount} domains
           </p>
         </div>
@@ -122,9 +122,9 @@ function SkillCategory({ title, icon, skills, categoryKey, openKey, setOpenKey, 
           <div className="flex items-center justify-center w-10 h-10 rounded-lg border border-hair bg-gold-line/[0.06] text-gold">
             {icon}
           </div>
-          <h3 className="text-lg font-semibold tracking-[-0.01em] leading-snug text-ink ">{title}</h3>
+          <h3 className="font-display text-lg font-medium tracking-[-0.01em] leading-snug text-ink ">{title}</h3>
         </div>
-        <span className="text-[10px] font-mono uppercase tracking-wider text-muted whitespace-nowrap">
+        <span className="text-xs uppercase tracking-wider text-muted whitespace-nowrap">
           {skills.length} {isTool ? "tools" : "capabilities"}
         </span>
       </div>
@@ -154,7 +154,7 @@ function SkillCategory({ title, icon, skills, categoryKey, openKey, setOpenKey, 
                   {isTool ? item.tool : item.skill}
                 </span>
                 <div className="flex items-center gap-2 flex-shrink-0">
-                  <span className="text-[10px] font-mono uppercase text-muted group-hover:text-gold transition-colors hidden sm:inline">
+                  <span className="text-xs uppercase text-muted group-hover:text-gold transition-colors hidden sm:inline">
                     {item.source}
                   </span>
                   <ChevronDown
@@ -177,7 +177,7 @@ function SkillCategory({ title, icon, skills, categoryKey, openKey, setOpenKey, 
                   >
                     <div className="px-2 pb-4 pt-1 space-y-3 text-sm">
                       <div className="sm:hidden">
-                        <span className="text-[10px] font-mono uppercase text-muted ">{item.source}</span>
+                        <span className="text-xs uppercase text-muted ">{item.source}</span>
                       </div>
                       <div>
                         <span className="font-semibold text-ink ">What it means:</span>

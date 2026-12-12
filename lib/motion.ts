@@ -31,10 +31,10 @@ export function headingReveal(reduce: Reduce, delay = 0) {
         transition: { duration: 0.3, delay },
       }
     : {
-        initial: { opacity: 0, y: 18 },
+        initial: { opacity: 0, y: 12 },
         whileInView: { opacity: 1, y: 0 },
         viewport: VIEWPORT_REVEAL,
-        transition: { duration: 0.7, ease: EASE_CALM, delay },
+        transition: { duration: 0.36, ease: EASE_CALM, delay },
       };
 }
 
@@ -48,10 +48,10 @@ export function itemReveal(reduce: Reduce, delay = 0) {
         transition: { duration: 0.3, delay },
       }
     : {
-        initial: { opacity: 0, y: 16 },
+        initial: { opacity: 0, y: 12 },
         whileInView: { opacity: 1, y: 0 },
         viewport: VIEWPORT_REVEAL,
-        transition: { duration: 0.5, ease: EASE_CALM, delay },
+        transition: { duration: 0.32, ease: EASE_CALM, delay },
       };
 }
 
@@ -65,10 +65,10 @@ export function imageReveal(reduce: Reduce, delay = 0) {
         transition: { duration: 0.4, delay },
       }
     : {
-        initial: { opacity: 0, y: 28, scale: 0.985 },
+        initial: { opacity: 0, y: 12, scale: 0.99 },
         whileInView: { opacity: 1, y: 0, scale: 1 },
         viewport: VIEWPORT_REVEAL,
-        transition: { duration: 0.9, ease: EASE_CALM, delay },
+        transition: { duration: 0.4, ease: EASE_CALM, delay },
       };
 }
 
@@ -84,10 +84,11 @@ export function gridDelay(
   columns: number,
   opts: { base?: number; rowStep?: number; colStep?: number } = {}
 ) {
-  const { base = 0.15, rowStep = 0.12, colStep = 0.06 } = opts;
+  const { base = 0.05, rowStep = 0.06, colStep = 0.04 } = opts;
   const row = Math.floor(index / columns);
   const col = index % columns;
-  return base + row * rowStep + col * colStep;
+  // Capped so a late card never waits more than ~0.3s: reveals stay quick.
+  return Math.min(0.3, base + row * rowStep + col * colStep);
 }
 
 /**

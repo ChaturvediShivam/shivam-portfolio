@@ -12,10 +12,10 @@ export default function About() {
       <div className="max-w-4xl mx-auto px-6 text-center">
         {/* The manifesto — philosophy is the point, not the career chronology beneath it. */}
         <motion.div {...headingReveal(reduce)} className="space-y-6">
-          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-gold font-semibold">
+          <span className="text-xs uppercase tracking-[0.16em] text-gold font-semibold">
             The Evolution
           </span>
-          <h2 className="text-lg md:text-xl font-semibold tracking-[-0.01em] text-muted ">
+          <h2 className="font-display text-lg md:text-xl font-medium tracking-[-0.01em] text-muted ">
             {ABOUT_CONTENT.title}
           </h2>
           <p className="mt-2 text-4xl md:text-[3.25rem] font-medium tracking-[-0.025em] leading-[1.18] text-ink text-balance">
@@ -35,7 +35,7 @@ export default function About() {
             >
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-sm font-bold text-ink ">{item.era}</span>
-                <span className="text-[10px] font-mono uppercase text-muted bg-paper px-2 py-0.5 rounded">
+                <span className="text-xs uppercase text-muted bg-paper px-2 py-0.5 rounded">
                   {item.role}
                 </span>
               </div>

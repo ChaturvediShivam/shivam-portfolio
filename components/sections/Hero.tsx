@@ -16,9 +16,6 @@ const ctaIconMap: Record<string, React.ElementType<{ size?: number | string; cla
   Linkedin: LinkedinIcon,
 };
 
-// Inline SVG noise — keeps the texture off the network (no remote fetch).
-const NOISE_URL =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E";
 
 export default function Hero() {
   const reduce = useReducedMotion();
@@ -30,27 +27,27 @@ export default function Hero() {
   const fadeUp: Variants = reduce
     ? { hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.3 } } }
     : {
-        hidden: { opacity: 0, y: 18 },
-        show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
+        hidden: { opacity: 0, y: 12 },
+        show: { opacity: 1, y: 0, transition: { duration: 0.36, ease } },
       };
 
   const imageIn: Variants = reduce
     ? { hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.4 } } }
     : {
-        hidden: { opacity: 0, y: 28, scale: 0.985 },
-        show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.9, ease } },
+        hidden: { opacity: 0, y: 12, scale: 0.99 },
+        show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.4, ease } },
       };
 
   const stagger: Variants = {
     hidden: {},
-    show: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
+    show: { transition: { staggerChildren: 0.06, delayChildren: 0.02 } },
   };
 
   const metricIn: Variants = reduce
     ? { hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.3 } } }
     : {
-        hidden: { opacity: 0, y: 14 },
-        show: { opacity: 1, y: 0, transition: { duration: 0.6, ease } },
+        hidden: { opacity: 0, y: 12 },
+        show: { opacity: 1, y: 0, transition: { duration: 0.32, ease } },
       };
 
   // This section deliberately carries no `id`. It once had `id="about"`, which
@@ -58,33 +55,6 @@ export default function Hero() {
   // About section unreachable by anchor. The id now lives on that section.
   return (
     <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-surface ">
-      {/* One faint overhead radial — functional lighting that draws the eye up to the headline. */}
-      <div
-        aria-hidden
-        className="absolute inset-0 z-0 pointer-events-none dark:hidden"
-        style={{
-          backgroundImage:
-            "radial-gradient(60% 40% at 50% -10%, rgba(37,99,235,0.035), transparent 60%)",
-        }}
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 z-0 pointer-events-none hidden dark:block"
-        style={{
-          backgroundImage:
-            "radial-gradient(60% 42% at 50% -10%, rgba(37,99,235,0.07), transparent 60%)",
-        }}
-      />
-
-      {/* Whisper of noise for tactile depth (anti-banding). */}
-      <div
-        aria-hidden
-        className="absolute inset-0 z-0 pointer-events-none opacity-[0.02] dark:opacity-[0.03] mix-blend-overlay"
-        style={{ backgroundImage: `url('${NOISE_URL}')`, backgroundSize: "180px 180px" }}
-      />
-
-      {/* Smooth handoff into the next section. */}
-      <div className="absolute inset-0 z-0 bg-gradient-to-b from-transparent via-transparent to-white pointer-events-none" />
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 py-28 md:py-36">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -98,7 +68,7 @@ export default function Hero() {
             {/* Kicker — a rule-plus-label editorial mark, not a SaaS pill. */}
             <motion.div variants={fadeUp} className="flex items-center justify-center lg:justify-start gap-3">
               <span aria-hidden="true" className="h-px w-8 bg-gold-line" />
-              <span className="text-muted text-[11px] font-mono uppercase tracking-[0.18em]">
+              <span className="text-muted text-xs uppercase tracking-[0.16em]">
                 {HERO_CONTENT.badge}
               </span>
             </motion.div>
@@ -196,7 +166,7 @@ export default function Hero() {
             <div className="relative w-full max-w-md lg:max-w-none aspect-[4/5]">
               <div
                 aria-hidden="true"
-                className="absolute -bottom-5 -right-5 w-full h-full rounded-sm bg-gold-line/[0.07] -z-10"
+                className="absolute -bottom-5 -right-5 w-full h-full rounded-sm border border-gold-line/50 -z-10"
               />
               <div className="relative w-full h-full overflow-hidden">
                 <Image
@@ -236,7 +206,7 @@ export default function Hero() {
                   <p className="text-2xl md:text-[2.5rem] font-semibold text-ink tracking-tight tabular-nums leading-none">
                     {metric.value}
                   </p>
-                  <p className="mt-4 text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.18em] text-muted/70 font-medium">
+                  <p className="mt-4 text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.16em] text-muted/70 font-medium">
                     {metric.label}
                   </p>
                 </motion.div>
@@ -245,9 +215,6 @@ export default function Hero() {
           </div>
         </motion.div>
       </div>
-
-      {/* Bottom decorative fade */}
-      <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-white to-transparent z-10 pointer-events-none" />
     </section>
   );
 }

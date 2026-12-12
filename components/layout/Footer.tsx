@@ -17,7 +17,7 @@ export default function Footer() {
                 {SITE_CONFIG.name}
               </p>
               <span aria-hidden="true" className="h-4 w-px bg-muted " />
-              <span className="text-xs font-mono uppercase tracking-widest text-muted ">
+              <span className="text-xs uppercase tracking-widest text-muted ">
                 Research & Intelligence
               </span>
             </div>
@@ -27,7 +27,7 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted mb-4">
+            <p className="text-xs uppercase tracking-[0.16em] text-muted mb-4">
               Quick Links
             </p>
             <ul className="space-y-2.5 text-sm text-muted ">
@@ -42,7 +42,7 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted mb-4">
+            <p className="text-xs uppercase tracking-[0.16em] text-muted mb-4">
               Availability
             </p>
             <p className="text-sm text-muted leading-relaxed">
@@ -59,7 +59,7 @@ export default function Footer() {
               <p className="text-lg font-semibold text-ink tracking-tight tabular-nums">
                 {metric.value}
               </p>
-              <p className="text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.18em] text-muted font-medium mt-0.5">
+              <p className="text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.16em] text-muted font-medium mt-0.5">
                 {metric.label}
               </p>
             </div>

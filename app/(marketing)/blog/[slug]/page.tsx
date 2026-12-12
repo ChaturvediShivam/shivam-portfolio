@@ -29,7 +29,7 @@ export default async function ResearchNote(props: { params: Promise<{ slug: stri
             <path d="M2 3h6a2 2 0 0 1 2 2v14a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H2z"/><path d="M2 16h14"/><path d="M2 12h14"/><path d="M2 8h14"/>
           </svg>
         </div>
-        <h1 className="text-3xl font-bold text-ink ">Note in Development</h1>
+        <h1 className="font-display text-3xl font-medium text-ink ">Note in Development</h1>
         <p className="text-muted max-w-md mx-auto">
           This specific research note on <span className="font-semibold">&ldquo;{params.slug.replace(/-/g, ' ')}&rdquo;</span> is currently being drafted. Check back soon for the full analysis.
         </p>

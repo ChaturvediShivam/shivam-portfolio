@@ -35,7 +35,7 @@ export const DemoResults = React.forwardRef<HTMLDivElement, DemoResultsProps>(
         <section aria-labelledby="demo-score-heading">
           <h2
             id="demo-score-heading"
-            className="text-sm font-semibold text-ink "
+            className="font-display text-sm font-medium text-ink "
           >
             Match score
           </h2>
@@ -82,7 +82,7 @@ export const DemoResults = React.forwardRef<HTMLDivElement, DemoResultsProps>(
           <section aria-labelledby="demo-matched-heading">
             <h3
               id="demo-matched-heading"
-              className="text-sm font-semibold text-ink "
+              className="font-display text-sm font-medium text-ink "
             >
               Matched ({analysis.skillMatches.length})
             </h3>
@@ -101,7 +101,7 @@ export const DemoResults = React.forwardRef<HTMLDivElement, DemoResultsProps>(
           <section aria-labelledby="demo-missing-heading">
             <h3
               id="demo-missing-heading"
-              className="text-sm font-semibold text-ink "
+              className="font-display text-sm font-medium text-ink "
             >
               Missing ({analysis.missingSkills.length})
             </h3>
@@ -111,7 +111,7 @@ export const DemoResults = React.forwardRef<HTMLDivElement, DemoResultsProps>(
                   <span className="font-medium text-ink ">
                     {gap.displayName}
                   </span>
-                  <span className="ml-2 rounded border border-hair px-1 py-0.5 text-[10px] uppercase tracking-wide ">
+                  <span className="ml-2 rounded border border-hair px-1 py-0.5 text-xs uppercase tracking-wide ">
                     {gap.importance}
                   </span>
                 </li>
@@ -123,7 +123,7 @@ export const DemoResults = React.forwardRef<HTMLDivElement, DemoResultsProps>(
         <section aria-labelledby="demo-ai-heading">
           <h2
             id="demo-ai-heading"
-            className="text-sm font-semibold text-ink "
+            className="font-display text-sm font-medium text-ink "
           >
             AI review
           </h2>
@@ -136,7 +136,7 @@ export const DemoResults = React.forwardRef<HTMLDivElement, DemoResultsProps>(
 
               {aiInsights.strengths.length > 0 && (
                 <div>
-                  <h3 className="text-xs font-semibold uppercase tracking-wide text-muted ">
+                  <h3 className="font-display text-xs font-medium uppercase tracking-wide text-muted ">
                     Strengths
                   </h3>
                   <ul className="mt-2 flex flex-col gap-3">
@@ -156,7 +156,7 @@ export const DemoResults = React.forwardRef<HTMLDivElement, DemoResultsProps>(
 
               {aiInsights.weaknesses.length > 0 && (
                 <div>
-                  <h3 className="text-xs font-semibold uppercase tracking-wide text-muted ">
+                  <h3 className="font-display text-xs font-medium uppercase tracking-wide text-muted ">
                     Gaps
                   </h3>
                   <ul className="mt-2 flex flex-col gap-3">

@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 /** Section heading — one definition so every block on the page aligns. */
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="text-[11px] font-mono uppercase tracking-[0.18em] text-gold font-semibold">
+    <h2 className="text-xs uppercase tracking-[0.16em] text-gold font-medium">
       {children}
     </h2>
   );
@@ -93,14 +93,14 @@ export default async function ProjectPage({ params }: PageProps) {
         </Link>
 
         <header className="mt-10 space-y-5">
-          <h1 className="text-4xl md:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-ink ">
+          <h1 className="font-display text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink ">
             {project.name}
           </h1>
           <p className="text-lg md:text-xl text-muted leading-relaxed">
             {project.tagline}
           </p>
 
-          <dl className="flex flex-wrap gap-x-8 gap-y-3 pt-2 text-[11px] font-mono uppercase tracking-[0.12em] text-muted/70 ">
+          <dl className="flex flex-wrap gap-x-8 gap-y-3 pt-2 text-xs uppercase tracking-[0.12em] text-muted/70 ">
             <div>
               <dt className="sr-only">Role</dt>
               <dd>{project.role}</dd>
@@ -177,7 +177,7 @@ export default async function ProjectPage({ params }: PageProps) {
             <div className="space-y-8">
               {project.decisions.map((d) => (
                 <div key={d.title} className="space-y-2">
-                  <h3 className="text-lg font-semibold tracking-[-0.01em] text-ink ">
+                  <h3 className="font-display text-lg font-medium tracking-[-0.01em] text-ink ">
                     {d.title}
                   </h3>
                   <p className={prose}>{d.detail}</p>
@@ -190,7 +190,7 @@ export default async function ProjectPage({ params }: PageProps) {
             <div className="space-y-8">
               {project.challenges.map((c) => (
                 <div key={c.title} className="space-y-2">
-                  <h3 className="text-lg font-semibold tracking-[-0.01em] text-ink ">
+                  <h3 className="font-display text-lg font-medium tracking-[-0.01em] text-ink ">
                     {c.title}
                   </h3>
                   <p className={prose}>{c.detail}</p>

@@ -56,7 +56,7 @@ const BTN_OUTLINE = `${BTN} ${OUTLINE_TONE}`;
 // Hero only: the purchase is one size up so it reads as the page's action.
 const BTN_HERO_PRIMARY = `${btnBase("px-8 py-4 min-h-14 text-base")} ${PRIMARY_TONE}`;
 const BTN_HERO_SECONDARY = `${btnBase("px-6 py-4 min-h-14 text-sm")} ${OUTLINE_TONE}`;
-const BTN_ON_NAVY = `${BTN} bg-surface hover:bg-paper text-ink shadow-[0_8px_20px_-12px_rgba(0,0,0,0.35)] hover:-translate-y-0.5 focus-visible:ring-ink/60 focus-visible:ring-offset-consulting-navy`;
+const BTN_ON_NAVY = `${BTN} bg-surface hover:bg-paper text-ink shadow-[0_8px_20px_-12px_rgba(0,0,0,0.35)] hover:-translate-y-0.5 focus-visible:ring-ink/60 focus-visible:ring-offset-surface`;
 
 const H2 =
   "text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-ink  text-balance";
@@ -224,7 +224,7 @@ const FAQS = [
 function Eyebrow({ children, onNavy = false }: { children: React.ReactNode; onNavy?: boolean }) {
   return (
     <p
-      className={`text-[11px] font-mono uppercase tracking-[0.18em] font-semibold ${
+      className={`text-xs uppercase tracking-[0.16em] font-semibold ${
  onNavy ? "text-gold" : "text-gold "
       }`}
     >
@@ -234,14 +234,14 @@ function Eyebrow({ children, onNavy = false }: { children: React.ReactNode; onNa
 }
 
 // `large` is for the sample artifacts, where the badge sits in body-size text.
-const BADGE_SIZE = { small: "px-2 py-1 text-[10px]", large: "px-2.5 py-1 text-xs" };
+const BADGE_SIZE = { small: "px-2 py-1 text-xs", large: "px-2.5 py-1 text-xs" };
 
 function Verdict({ label, onNavy = false, large = false }: { label: VerdictLabel; onNavy?: boolean; large?: boolean }) {
   return (
     <span
       className={`inline-flex items-center justify-center rounded border ${
  large ? BADGE_SIZE.large : BADGE_SIZE.small
- } font-mono font-semibold tracking-[0.14em] whitespace-nowrap ${(onNavy ? VERDICT_TONE_ON_NAVY : VERDICT_TONE)[label]}`}
+ } font-semibold tracking-[0.14em] whitespace-nowrap ${(onNavy ? VERDICT_TONE_ON_NAVY : VERDICT_TONE)[label]}`}
     >
       {label}
     </span>
@@ -253,7 +253,7 @@ function Unknown({ large = false }: { large?: boolean }) {
     <span
       className={`inline-flex rounded border border-dashed border-amber-600/50 ${
  large ? BADGE_SIZE.large : BADGE_SIZE.small
- } font-mono font-semibold tracking-[0.14em] text-amber-700 `}
+ } font-semibold tracking-[0.14em] text-amber-700 `}
     >
       UNKNOWN
     </span>
@@ -290,17 +290,17 @@ function Artifact({ kind, id, rows }: { kind: string; id: string; rows: Artifact
   return (
     <article className="rounded-xl border border-hair bg-surface overflow-hidden ">
       <header className="flex items-center justify-between gap-3 px-6 py-4 border-b border-hair bg-paper ">
-        <h3 className="text-xs sm:text-[13px] font-mono uppercase tracking-[0.14em] font-semibold text-ink ">
+        <h3 className="text-xs sm:text-[13px] uppercase tracking-[0.14em] font-medium text-ink ">
           {kind}
         </h3>
-        <span className="text-[11px] font-mono uppercase tracking-[0.12em] text-muted ">
+        <span className="text-xs uppercase tracking-[0.12em] text-muted ">
           Example · {id}
         </span>
       </header>
       <dl className="divide-y divide-paper ">
         {rows.map((row) => (
           <div key={row.label} className="px-6 py-4">
-            <dt className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.12em] text-muted ">
+            <dt className="text-[11px] sm:text-xs uppercase tracking-[0.12em] text-muted ">
               {row.label}
             </dt>
             <dd className="mt-2 text-[15px] sm:text-base leading-relaxed text-ink ">
@@ -319,7 +319,7 @@ function Flow({ steps, emphasis }: { steps: string[]; emphasis: boolean }) {
       {steps.map((step, idx) => (
         <li key={step} className="flex items-center gap-2">
           <span
-            className={`rounded-md border px-2.5 py-1.5 text-xs font-mono uppercase tracking-[0.1em] ${
+            className={`rounded-md border px-2.5 py-1.5 text-xs uppercase tracking-[0.1em] ${
  emphasis
  ? "border-gold-line/30 bg-gold-line/[0.06] text-ink "
                 : "border-hair  text-muted "
@@ -351,11 +351,11 @@ export default function ValidateBeforeYouBuildPage() {
             <div className="lg:col-span-7">
               <div className="flex items-center gap-3">
                 <span aria-hidden="true" className="h-px w-8 bg-gold-line" />
-                <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted ">
+                <span className="text-xs uppercase tracking-[0.16em] text-muted ">
                   Validate Before You Build
                 </span>
               </div>
-              <h1 className="mt-8 text-[2rem] sm:text-[2.5rem] md:text-[3rem] lg:text-[3.4rem] font-semibold tracking-[-0.025em] leading-[1.08] text-ink text-balance">
+              <h1 className="font-display mt-8 text-[2rem] sm:text-[2.5rem] md:text-[3rem] lg:text-[3.4rem] font-medium tracking-[-0.025em] leading-[1.08] text-ink text-balance">
                 Find out if your idea deserves <span className="text-gold">the next month</span> before you
                 build it.
               </h1>
@@ -383,10 +383,10 @@ export default function ValidateBeforeYouBuildPage() {
             <div className="lg:col-span-5">
               <div className="rounded-xl border border-hair bg-surface  overflow-hidden">
                 <div className="flex items-center justify-between px-5 py-3 border-b border-hair bg-paper ">
-                  <span className="text-[11px] font-mono uppercase tracking-[0.16em] font-semibold text-ink ">
+                  <span className="text-xs uppercase tracking-[0.16em] font-semibold text-ink ">
                     Validation File
                   </span>
-                  <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-muted ">
+                  <span className="text-xs uppercase tracking-[0.14em] text-muted ">
                     Ground rules
                   </span>
                 </div>
@@ -438,7 +438,7 @@ export default function ValidateBeforeYouBuildPage() {
                   key={line}
                   className="flex items-baseline gap-5 py-5 border-b border-hair/70 "
                 >
-                  <span className="text-[11px] font-mono text-muted ">0{idx + 1}</span>
+                  <span className="text-xs text-muted ">0{idx + 1}</span>
                   <span className="text-lg md:text-xl text-ink ">{line}</span>
                 </li>
               ))}
@@ -461,7 +461,7 @@ export default function ValidateBeforeYouBuildPage() {
         <div className={CONTAINER}>
           <div className="max-w-2xl space-y-4">
             <Eyebrow onNavy>The core method</Eyebrow>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-ink">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink">
               Turn an idea into a decision.
             </h2>
             <p className="text-base md:text-lg text-ink/70 leading-relaxed">
@@ -479,8 +479,8 @@ export default function ValidateBeforeYouBuildPage() {
                   aria-hidden="true"
                   className="absolute -top-[5px] left-0 lg:[li:not(:first-child)>&]:left-6 h-2.5 w-2.5 rounded-full bg-gold-line ring-4 ring-ink "
                 />
-                <p className="text-[11px] font-mono tracking-[0.18em] text-gold">{stage.n}</p>
-                <h3 className="mt-3 text-sm font-mono font-semibold uppercase tracking-[0.16em] text-ink">
+                <p className="text-xs tracking-[0.16em] text-gold">{stage.n}</p>
+                <h3 className="font-display mt-3 text-sm font-medium uppercase tracking-[0.16em] text-ink">
                   {stage.name}
                 </h3>
                 <div className="mt-4 space-y-2">
@@ -524,10 +524,10 @@ export default function ValidateBeforeYouBuildPage() {
                   key={item.title}
                   className={`bg-surface p-7 ${isLast ? "sm:col-span-2 lg:col-span-3" : ""}`}
                 >
-                  <p className="text-[11px] font-mono tracking-[0.18em] text-gold ">
+                  <p className="text-xs tracking-[0.16em] text-gold ">
                     {isLast ? "Throughout" : `0${idx + 1}`}
                   </p>
-                  <h3 className="mt-3 text-lg font-semibold tracking-[-0.01em] text-ink ">
+                  <h3 className="font-display mt-3 text-lg font-medium tracking-[-0.01em] text-ink ">
                     {item.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted max-w-xl">
@@ -540,10 +540,10 @@ export default function ValidateBeforeYouBuildPage() {
 
           {/* The reusable system — the half of the offer that is not done-for-you. */}
           <div className="mt-6 rounded-xl border border-gold-line/25 bg-paper p-7 md:p-9">
-            <p className="text-[11px] font-mono tracking-[0.18em] text-gold ">
+            <p className="text-xs tracking-[0.16em] text-gold ">
               And the system itself
             </p>
-            <h3 className="mt-3 text-lg font-semibold tracking-[-0.01em] text-ink ">
+            <h3 className="font-display mt-3 text-lg font-medium tracking-[-0.01em] text-ink ">
               The reusable validation workspace — yours to keep
             </h3>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted ">
@@ -647,7 +647,7 @@ export default function ValidateBeforeYouBuildPage() {
 
           <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="rounded-xl border border-dashed border-hair p-7">
-              <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted ">
+              <p className="text-xs uppercase tracking-[0.16em] text-muted ">
                 Generic AI validator
               </p>
               <div className="mt-6">
@@ -655,7 +655,7 @@ export default function ValidateBeforeYouBuildPage() {
               </div>
             </div>
             <div className="rounded-xl border border-gold-line/40 bg-gold-line/[0.03] p-7">
-              <p className="text-[11px] font-mono uppercase tracking-[0.18em] font-semibold text-gold ">
+              <p className="text-xs uppercase tracking-[0.16em] font-semibold text-gold ">
                 Validate Before You Build
               </p>
               <div className="mt-6">
@@ -672,7 +672,7 @@ export default function ValidateBeforeYouBuildPage() {
               </p>
             </div>
             <div className="lg:col-span-7">
-              <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted ">
+              <p className="text-xs uppercase tracking-[0.16em] text-muted ">
                 This system separates
               </p>
               <ol className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-px overflow-hidden rounded-xl border border-hair bg-hair ">
@@ -682,7 +682,7 @@ export default function ValidateBeforeYouBuildPage() {
                   { label: "What you need to test", desc: "The riskiest gap between the two." },
                 ].map((col) => (
                   <li key={col.label} className="bg-surface p-5">
-                    <p className="text-xs font-mono font-semibold uppercase tracking-[0.14em] text-ink ">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink ">
                       {col.label}
                     </p>
                     <p className="mt-2 text-sm leading-relaxed text-muted ">{col.desc}</p>
@@ -724,10 +724,10 @@ export default function ValidateBeforeYouBuildPage() {
               <p className="mt-4 text-sm md:text-base leading-relaxed text-muted ">
                 If a claim cannot be supported by actual evidence, mark it:
               </p>
-              <p className="mt-6 inline-flex rounded-md border-2 border-dashed border-amber-600/50 px-4 py-2 text-lg font-mono font-semibold tracking-[0.18em] text-amber-700 ">
+              <p className="mt-6 inline-flex rounded-md border-2 border-dashed border-amber-600/50 px-4 py-2 text-lg font-semibold tracking-[0.16em] text-amber-700 ">
                 UNKNOWN.
               </p>
-              <p className="mt-6 pt-6 border-t border-hair text-xs font-mono uppercase tracking-[0.14em] text-muted ">
+              <p className="mt-6 pt-6 border-t border-hair text-xs uppercase tracking-[0.14em] text-muted ">
                 This is a core principle of the product.
               </p>
             </div>
@@ -744,7 +744,7 @@ export default function ValidateBeforeYouBuildPage() {
           </div>
           <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="rounded-xl border border-hair p-7">
-              <h3 className="text-[11px] font-mono uppercase tracking-[0.18em] font-semibold text-gold ">
+              <h3 className="text-xs uppercase tracking-[0.16em] font-medium text-gold ">
                 Good fit
               </h3>
               <ul className="mt-6 space-y-4">
@@ -757,7 +757,7 @@ export default function ValidateBeforeYouBuildPage() {
               </ul>
             </div>
             <div className="rounded-xl border border-hair bg-paper p-7">
-              <h3 className="text-[11px] font-mono uppercase tracking-[0.18em] font-semibold text-muted ">
+              <h3 className="text-xs uppercase tracking-[0.16em] font-medium text-muted ">
                 Not the best fit
               </h3>
               <ul className="mt-6 space-y-4">
@@ -792,7 +792,7 @@ export default function ValidateBeforeYouBuildPage() {
             <h2 className={H2}>Built from an evidence-first research discipline.</h2>
             <div>
               <p className="text-lg font-semibold text-ink ">{SITE_CONFIG.name}</p>
-              <p className="text-sm font-mono uppercase tracking-[0.14em] text-muted ">
+              <p className="text-sm uppercase tracking-[0.14em] text-muted ">
                 Strategic Research Consultant
               </p>
             </div>
@@ -849,7 +849,7 @@ export default function ValidateBeforeYouBuildPage() {
 
           <div className="lg:col-span-5 lg:sticky lg:top-28">
             <div className="rounded-xl border border-hair bg-surface p-6 sm:p-8 ">
-              <p className="text-[11px] font-mono uppercase tracking-[0.18em] font-semibold text-gold ">
+              <p className="text-xs uppercase tracking-[0.16em] font-semibold text-gold ">
                 Founding Version
               </p>
               <p className="mt-4 flex items-baseline gap-2">
@@ -858,7 +858,7 @@ export default function ValidateBeforeYouBuildPage() {
                 </span>
                 <span className="text-sm text-muted ">one-time · one idea</span>
               </p>
-              <p className="mt-6 text-[11px] font-mono uppercase tracking-[0.16em] text-muted ">
+              <p className="mt-6 text-xs uppercase tracking-[0.16em] text-muted ">
                 How it works
               </p>
               <ol className="mt-4">
@@ -870,7 +870,7 @@ export default function ValidateBeforeYouBuildPage() {
                         className="absolute left-3 top-6 bottom-0 w-px bg-hair "
                       />
                     )}
-                    <span className="relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-gold-line/30 bg-surface text-[11px] font-mono font-semibold text-gold ">
+                    <span className="relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-gold-line/30 bg-surface text-xs font-semibold text-gold ">
                       {idx + 1}
                     </span>
                     <span className="pt-0.5 text-sm font-medium text-ink ">
@@ -904,7 +904,7 @@ export default function ValidateBeforeYouBuildPage() {
                 className="flex flex-col rounded-xl border border-hair bg-surface p-7"
               >
                 <p className="text-3xl font-semibold tabular-nums text-gold">0{idx + 1}</p>
-                <h3 className="mt-4 text-lg font-semibold text-ink ">{step.title}</h3>
+                <h3 className="font-display mt-4 text-lg font-medium text-ink ">{step.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted ">
                   {step.desc}
                 </p>
@@ -946,7 +946,7 @@ export default function ValidateBeforeYouBuildPage() {
       {/* 13 · Final CTA */}
       <section className="py-24 md:py-32 bg-surface border-y border-hair ">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-ink text-balance">
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink text-balance">
             Before you build the next thing, find out what needs to be true.
           </h2>
           <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-xl border border-ink/10 bg-surface/10 text-left">

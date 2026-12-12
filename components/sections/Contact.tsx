@@ -102,10 +102,10 @@ export default function Contact() {
       <div className="max-w-3xl mx-auto px-6">
         {/* Conversion headline */}
         <motion.div {...headingReveal(reduce)} className="text-center mb-12 space-y-4">
-          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-gold font-semibold">
+          <span className="text-xs uppercase tracking-[0.16em] text-gold font-semibold">
             Get in Touch
           </span>
-          <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-ink ">
+          <h2 className="font-display text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink ">
             Need strategic intelligence, competitive insights, or due diligence support?
           </h2>
           <p className="text-base md:text-lg text-muted leading-relaxed max-w-2xl mx-auto">
@@ -126,7 +126,7 @@ export default function Contact() {
               <div className="w-16 h-16 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto">
                 <CheckCircle size={32} aria-hidden="true" />
               </div>
-              <h3 className="text-2xl font-bold text-ink ">Inquiry sent</h3>
+              <h3 className="font-display text-2xl font-medium text-ink ">Inquiry sent</h3>
               <p className="text-muted ">
                 Thank you. Your inquiry has been received. I will respond within 24 hours.
               </p>
@@ -268,7 +268,7 @@ export default function Contact() {
               <LinkedinIcon size={20} aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-mono uppercase text-muted ">LinkedIn</p>
+              <p className="text-xs uppercase text-muted ">LinkedIn</p>
               <p className="text-ink font-medium break-words">
                 linkedin.com/in/<wbr />shivamchaturvedi96
                 <span className="sr-only"> (opens in a new tab)</span>
@@ -281,7 +281,7 @@ export default function Contact() {
               <MapPin size={20} aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-mono uppercase text-muted ">Location</p>
+              <p className="text-xs uppercase text-muted ">Location</p>
               <p className="text-ink font-medium break-words">{CONTACT_INFO.location}</p>
             </div>
           </div>

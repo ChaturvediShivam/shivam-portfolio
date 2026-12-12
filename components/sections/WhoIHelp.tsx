@@ -22,10 +22,10 @@ export default function WhoIHelp() {
     <section id="services" className="py-24 md:py-32 bg-surface ">
       <div className="max-w-7xl mx-auto px-6">
         <div className="max-w-2xl mb-16 md:mb-24 space-y-4">
-          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-gold font-semibold">
+          <span className="text-xs uppercase tracking-[0.16em] text-gold font-semibold">
             Work With Me
           </span>
-          <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-ink ">
+          <h2 className="font-display text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink ">
             Need research or intelligence support?
           </h2>
           <p className="text-base md:text-lg text-muted leading-relaxed">
@@ -44,7 +44,7 @@ export default function WhoIHelp() {
                 <div className="flex items-center justify-center w-11 h-11 rounded-lg border border-hair bg-gold-line/[0.06] text-gold mb-6">
                   {iconMap[item.icon]}
                 </div>
-                <h3 className="text-lg font-semibold tracking-[-0.01em] leading-snug text-ink mb-3">
+                <h3 className="font-display text-lg font-medium tracking-[-0.01em] leading-snug text-ink mb-3">
                   {item.title}
                 </h3>
                 <p className="text-sm text-muted leading-relaxed flex-1">
@@ -59,7 +59,7 @@ export default function WhoIHelp() {
             it, so the client question is answered on the same screen as the
             audience question rather than a page away. */}
         <div className="mt-20 md:mt-28">
-          <h3 className="text-[11px] font-mono uppercase tracking-[0.18em] text-gold font-semibold">
+          <h3 className="text-xs uppercase tracking-[0.16em] text-gold font-medium">
             Services
           </h3>
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">

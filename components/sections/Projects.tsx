@@ -28,10 +28,10 @@ export default function Projects() {
     <section id="projects" className="py-24 md:py-32 bg-paper ">
       <div className="max-w-7xl mx-auto px-6">
         <div className="max-w-2xl mb-16 md:mb-20 space-y-4">
-          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-gold font-semibold">
+          <span className="text-xs uppercase tracking-[0.16em] text-gold font-semibold">
             Engineering
           </span>
-          <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-ink ">
+          <h2 className="font-display text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink ">
             Projects
           </h2>
           <p className="text-base md:text-lg text-muted leading-relaxed">
@@ -46,7 +46,7 @@ export default function Projects() {
               <Card className="h-full flex flex-col p-8 md:p-10">
                 <div className="flex items-start justify-between gap-4">
                   <div className="space-y-1.5">
-                    <h3 className="text-2xl font-semibold tracking-[-0.01em] text-ink ">
+                    <h3 className="font-display text-2xl font-medium tracking-[-0.01em] text-ink ">
                       {project.name}
                     </h3>
                     <p className="text-sm text-muted leading-relaxed">
@@ -55,7 +55,7 @@ export default function Projects() {
                   </div>
                   {project.aiImplementation && (
                     <span
-                      className="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-gold-line/30 px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.12em] text-gold "
+                      className="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-gold-line/30 px-2.5 py-1 text-xs uppercase tracking-[0.12em] text-gold "
                       title="This project includes an LLM integration"
                     >
                       <Sparkles size={11} aria-hidden="true" />
@@ -64,7 +64,7 @@ export default function Projects() {
                   )}
                 </div>
 
-                <dl className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[11px] font-mono uppercase tracking-[0.12em] text-muted/70 ">
+                <dl className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs uppercase tracking-[0.12em] text-muted/70 ">
                   <div className="flex gap-1.5">
                     <dt className="sr-only">Role</dt>
                     <dd>{project.role}</dd>

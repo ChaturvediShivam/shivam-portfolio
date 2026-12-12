@@ -115,7 +115,7 @@ const Navbar = () => {
             {SITE_CONFIG.name}
           </Link>
           <div className="h-4 w-px bg-muted mx-2 hidden sm:block" />
-          <span className="hidden sm:block text-xs font-mono uppercase tracking-widest text-muted ">
+          <span className="hidden sm:block text-xs uppercase tracking-widest text-muted ">
             Research & Intelligence
           </span>
         </motion.div>

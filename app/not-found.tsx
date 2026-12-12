@@ -84,12 +84,12 @@ export default function NotFound() {
               {/* Kicker — the rule-plus-label editorial mark the sections use. */}
               <div className="flex items-center gap-3">
                 <span aria-hidden="true" className="h-px w-8 bg-gold-line" />
-                <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-gold font-semibold">
+                <span className="text-xs uppercase tracking-[0.16em] text-gold font-semibold">
                   Error 404
                 </span>
               </div>
 
-              <h1 className="mt-8 text-4xl md:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-ink ">
+              <h1 className="font-display mt-8 text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink ">
                 This page could not be found.
               </h1>
 
@@ -117,7 +117,7 @@ export default function NotFound() {
               {/* Secondary routes, given the quieter treatment the footer's quick
                   links use rather than a second row of buttons competing. */}
               <div className="mt-16 pt-8 border-t border-hair ">
-                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted ">
+                <p className="text-xs uppercase tracking-[0.16em] text-muted ">
                   Or continue to
                 </p>
                 <ul className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-6">

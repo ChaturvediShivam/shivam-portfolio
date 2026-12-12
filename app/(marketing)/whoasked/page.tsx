@@ -54,10 +54,10 @@ export default function WhoAskedPage() {
       {/* 1 · The property */}
       <section className="py-24 md:py-32 bg-surface ">
         <div className={CONTAINER}>
-          <p className="text-[11px] font-mono tracking-[0.18em] text-gold ">
+          <p className="text-xs tracking-[0.16em] text-gold ">
             A media project by {SITE_CONFIG.name}
           </p>
-          <h1 className="mt-5 text-4xl md:text-6xl font-semibold tracking-[-0.03em] text-ink ">
+          <h1 className="font-display mt-5 text-4xl md:text-6xl font-medium tracking-[-0.03em] text-ink ">
             Who Asked?
           </h1>
           <p className="mt-6 text-lg md:text-xl leading-relaxed text-muted ">
@@ -90,7 +90,7 @@ export default function WhoAskedPage() {
       {/* 2 · What it is */}
       <section className="py-20 md:py-24 bg-paper ">
         <div className={CONTAINER}>
-          <h2 className="text-2xl md:text-3xl font-semibold tracking-[-0.02em] text-ink ">
+          <h2 className="font-display text-2xl md:text-3xl font-medium tracking-[-0.02em] text-ink ">
             What this is
           </h2>
           <p className="mt-5 text-base leading-relaxed text-muted ">
@@ -119,7 +119,7 @@ export default function WhoAskedPage() {
       <section className="py-20 md:py-24 bg-surface ">
         <div className={CONTAINER}>
           <div className="rounded-xl border border-gold-line/25 bg-paper p-8 md:p-10">
-            <h2 className="text-2xl md:text-3xl font-semibold tracking-[-0.02em] text-ink ">
+            <h2 className="font-display text-2xl md:text-3xl font-medium tracking-[-0.02em] text-ink ">
               Have an idea?
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted ">

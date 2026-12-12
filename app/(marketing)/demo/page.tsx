@@ -42,10 +42,10 @@ export default function DemoPage() {
   return (
     <main className="section-container py-16 md:py-24">
       <header className="max-w-3xl">
-        <p className="text-xs font-mono uppercase tracking-widest text-muted ">
+        <p className="text-xs uppercase tracking-widest text-muted ">
           Live demo
         </p>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-ink md:text-4xl">
+        <h1 className="font-display mt-3 text-3xl font-medium tracking-tight text-ink md:text-4xl">
           Resume AI
         </h1>
         <p className="mt-4 text-base leading-relaxed text-muted ">

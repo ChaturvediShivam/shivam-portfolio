@@ -34,14 +34,14 @@ export default function AIResearch() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="ai-research" className="py-24 md:py-32 bg-[#FAFAF8] ">
+    <section id="ai-research" className="py-24 md:py-32 bg-paper ">
       <div className="max-w-7xl mx-auto px-6">
         {/* Heading */}
         <motion.div {...headingReveal(reduce)} className="max-w-2xl mb-20 md:mb-28 space-y-4">
-          <span className="inline-block text-[11px] font-mono uppercase tracking-[0.18em] text-gold font-semibold">
+          <span className="inline-block text-xs uppercase tracking-[0.16em] text-gold font-semibold">
             Capabilities
           </span>
-          <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-ink ">
+          <h2 className="font-display text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink ">
             How I Use AI in Research
           </h2>
           <p className="text-base md:text-lg text-muted leading-relaxed max-w-xl">
@@ -60,20 +60,20 @@ export default function AIResearch() {
               <motion.div
                 key={idx}
                 {...itemReveal(reduce, gridDelay(idx, 4, { base: 0.12, rowStep: 0.08, colStep: 0.05 }))}
-                className="relative h-full rounded-xl border border-hair/80 bg-surface p-6  dark:shadow-none"
+                className="relative h-full border-t border-hair pt-6  dark:shadow-none"
               >
                 {/* Icon (left) + quiet step number (right) — a ruled-off header zone, so each
                     card reads as identity-then-detail rather than one undifferentiated block. */}
-                <div className="flex items-center justify-between pb-4 mb-4 border-b border-paper ">
+                <div className="flex items-center justify-between pb-4 mb-4 border-b border-hair ">
                   <div className="flex items-center justify-center w-11 h-11 rounded-lg border border-hair bg-paper/60 text-ink ">
                     <StepIcon size={20} strokeWidth={1.75} />
                   </div>
-                  <span className="font-mono text-xs tabular-nums tracking-[0.2em] text-muted/70 ">
+                  <span className="text-xs tabular-nums tracking-[0.2em] text-muted/70 ">
                     {String(step.step).padStart(2, "0")}
                   </span>
                 </div>
 
-                <h3 className="text-lg font-semibold tracking-[-0.01em] leading-snug text-ink ">
+                <h3 className="font-display text-lg font-medium tracking-[-0.01em] leading-snug text-ink ">
                   {step.title}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted ">
@@ -92,7 +92,7 @@ export default function AIResearch() {
         {/* Capabilities — what I do, stated plainly. Research first, AI as the
             multiplier, matching the order of the workflow above. */}
         <div className="mt-20 md:mt-28">
-          <h3 className="text-[11px] font-mono uppercase tracking-[0.18em] text-gold font-semibold">
+          <h3 className="text-xs uppercase tracking-[0.16em] text-gold font-medium">
             What I Do
           </h3>
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -102,7 +102,7 @@ export default function AIResearch() {
                 <motion.div
                   key={pillar.title}
                   {...itemReveal(reduce, gridDelay(idx, 3, { base: 0.1, rowStep: 0.07, colStep: 0.05 }))}
-                  className="h-full rounded-xl border border-hair/80 bg-surface p-6"
+                  className="h-full border-t border-hair pt-6"
                 >
                   <PillarIcon
                     size={20}

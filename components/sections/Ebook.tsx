@@ -36,11 +36,11 @@ export default function EbookSection() {
               {/* Spine hint — a faint edge, not an illustration */}
               <div className="absolute inset-y-0 right-0 w-3 bg-gradient-to-l from-black/25 to-transparent" />
               <div className="relative h-full flex flex-col justify-between p-8 md:p-10">
-                <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-gold font-semibold">
+                <span className="text-xs uppercase tracking-[0.16em] text-gold font-semibold">
                   Proprietary Methodology
                 </span>
                 <div className="space-y-5">
-                  <h3 className="text-3xl md:text-4xl font-semibold tracking-[-0.02em] leading-[1.05] text-ink">
+                  <h3 className="font-display text-3xl md:text-4xl font-medium tracking-[-0.02em] leading-[1.05] text-ink">
                     {EBOOK_DATA.title}
                   </h3>
                   <div className="h-px w-12 bg-surface/25" />
@@ -48,7 +48,7 @@ export default function EbookSection() {
                 </div>
                 <div className="pt-6 border-t border-ink/10">
                   <p className="text-sm font-semibold text-ink">{SITE_CONFIG.name}</p>
-                  <p className="text-xs text-ink/50 font-mono uppercase tracking-wider mt-0.5">
+                  <p className="text-xs text-ink/50 uppercase tracking-wider mt-0.5">
                     Research & Intelligence
                   </p>
                 </div>
@@ -61,11 +61,11 @@ export default function EbookSection() {
             className="space-y-10"
           >
             <div className="space-y-4">
-              <div className="flex items-center gap-2 text-gold font-mono font-semibold uppercase tracking-[0.18em] text-[11px]">
+              <div className="flex items-center gap-2 text-gold font-semibold uppercase tracking-[0.16em] text-[11px]">
                 <Award size={16} />
                 <span>Proprietary Methodology</span>
               </div>
-              <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-ink ">
+              <h2 className="font-display text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink ">
                 {EBOOK_DATA.title}
               </h2>
               <p className="text-base md:text-lg text-muted italic leading-relaxed">
@@ -86,7 +86,7 @@ export default function EbookSection() {
                     key={idx}
                     className="flex items-start gap-4 text-muted text-sm leading-relaxed"
                   >
-                    <span className="flex-shrink-0 flex items-center justify-center w-6 h-6 rounded-full border border-gold-line/30 text-gold text-[11px] font-mono font-semibold">
+                    <span className="flex-shrink-0 flex items-center justify-center w-6 h-6 rounded-full border border-gold-line/30 text-gold text-xs font-semibold">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                     <span className="pt-0.5">{item}</span>
@@ -98,7 +98,7 @@ export default function EbookSection() {
             {/* Author's note — a pull-quote treatment, not another bordered card,
                 so it reads as a personal excerpt rather than one more UI panel. */}
             <div className="pl-6 border-l-2 border-gold-line/30 space-y-2">
-              <h3 className="text-xs font-mono uppercase tracking-wider text-muted ">
+              <h3 className="text-xs uppercase tracking-wider text-muted ">
                 Why I wrote this book
               </h3>
               <p className="text-base text-ink italic leading-relaxed">
@@ -121,7 +121,7 @@ export default function EbookSection() {
               {/* Edition details, colophon-style, rather than a raw file-size caption. */}
               <div className="flex items-center gap-3 pt-1">
                 <span aria-hidden="true" className="h-px w-6 bg-muted " />
-                <p className="text-[11px] font-mono uppercase tracking-wider text-muted ">
+                <p className="text-xs uppercase tracking-wider text-muted ">
                   PDF | 2.4 MB | English
                 </p>
               </div>

@@ -45,10 +45,10 @@ export default function CaseStudies() {
     <section id="portfolio" className="py-24 md:py-32 bg-surface ">
       <div className="max-w-7xl mx-auto px-6">
         <div className="max-w-2xl mb-16 md:mb-24 space-y-4">
-          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-gold font-semibold">
+          <span className="text-xs uppercase tracking-[0.16em] text-gold font-semibold">
             Strategic Impact
           </span>
-          <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-ink ">
+          <h2 className="font-display text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink ">
             Case Study Highlights
           </h2>
           <p className="text-base md:text-lg text-muted leading-relaxed">
@@ -75,7 +75,7 @@ export default function CaseStudies() {
                         <div className="flex-shrink-0 w-11 h-11 rounded-xl bg-surface text-gold flex items-center justify-center mt-0.5">
                           <BarChart3 size={22} />
                         </div>
-                        <h3 className="text-xl font-semibold tracking-[-0.01em] leading-snug text-white">
+                        <h3 className="font-display text-xl font-medium tracking-[-0.01em] leading-snug text-white">
                           {study.title}
                         </h3>
                       </div>
