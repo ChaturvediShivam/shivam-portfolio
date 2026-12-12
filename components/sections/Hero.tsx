@@ -57,7 +57,7 @@ export default function Hero() {
   // made the About nav link resolve to the top of the page and left the real
   // About section unreachable by anchor. The id now lives on that section.
   return (
-    <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-white dark:bg-[#0B1120]">
+    <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-surface ">
       {/* One faint overhead radial — functional lighting that draws the eye up to the headline. */}
       <div
         aria-hidden
@@ -84,7 +84,7 @@ export default function Hero() {
       />
 
       {/* Smooth handoff into the next section. */}
-      <div className="absolute inset-0 z-0 bg-gradient-to-b from-transparent via-transparent to-white dark:to-[#0B1120] pointer-events-none" />
+      <div className="absolute inset-0 z-0 bg-gradient-to-b from-transparent via-transparent to-white pointer-events-none" />
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 py-28 md:py-36">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -97,8 +97,8 @@ export default function Hero() {
           >
             {/* Kicker — a rule-plus-label editorial mark, not a SaaS pill. */}
             <motion.div variants={fadeUp} className="flex items-center justify-center lg:justify-start gap-3">
-              <span aria-hidden="true" className="h-px w-8 bg-consulting-royal" />
-              <span className="text-consulting-slate dark:text-[#CBD5E1] text-[11px] font-mono uppercase tracking-[0.18em]">
+              <span aria-hidden="true" className="h-px w-8 bg-gold-line" />
+              <span className="text-muted text-[11px] font-mono uppercase tracking-[0.18em]">
                 {HERO_CONTENT.badge}
               </span>
             </motion.div>
@@ -108,17 +108,17 @@ export default function Hero() {
                 and AI is the qualifier that follows it. */}
             <motion.h1
               variants={fadeUp}
-              className="mt-10 text-[1.875rem] sm:text-[2.25rem] md:text-[2.75rem] lg:text-[3.25rem] font-semibold tracking-[-0.02em] leading-[1.15] text-consulting-navy dark:text-[#F9FAFB] max-w-[42rem] lg:max-w-none text-balance"
+              className="mt-10 text-[1.875rem] sm:text-[2.25rem] md:text-[2.75rem] lg:text-[3.25rem] font-semibold tracking-[-0.02em] leading-[1.15] text-ink max-w-[42rem] lg:max-w-none text-balance"
             >
-              Strategic <span className="text-consulting-royal">Research &amp; Intelligence</span>,{" "}
+              Strategic <span className="text-gold">Research &amp; Intelligence</span>,{" "}
               <br className="hidden md:block" />
-              Powered by <span className="text-consulting-royal">AI</span>.
+              Powered by <span className="text-gold">AI</span>.
             </motion.h1>
 
             {/* Subheadline — reduced weight to sharpen headline dominance. */}
             <motion.p
               variants={fadeUp}
-              className="mt-6 text-sm md:text-base text-consulting-slate/80 dark:text-slate-300/80 max-w-xl leading-relaxed font-light text-pretty"
+              className="mt-6 text-sm md:text-base text-muted/80 max-w-xl leading-relaxed font-light text-pretty"
             >
               {HERO_CONTENT.subheadline}
             </motion.p>
@@ -127,7 +127,7 @@ export default function Hero() {
                 any AI claim so the foundation reads first. */}
             <motion.p
               variants={fadeUp}
-              className="mt-4 text-sm md:text-base font-medium text-consulting-navy dark:text-slate-200"
+              className="mt-4 text-sm md:text-base font-medium text-ink "
             >
               {HERO_CONTENT.credibility}
             </motion.p>
@@ -140,11 +140,11 @@ export default function Hero() {
               {HERO_CONTENT.ctas.filter((cta) => !cta.external).map((cta, idx) => {
                 const Icon = ctaIconMap[cta.icon];
                 const baseClass =
-                  "group inline-flex items-center justify-center px-6 h-12 text-sm font-semibold whitespace-nowrap rounded-lg transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-consulting-royal/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#0B1120]";
+                  "group inline-flex items-center justify-center px-6 h-12 text-sm font-semibold whitespace-nowrap rounded-lg transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-line/60 focus-visible:ring-offset-2 focus-visible:ring-offset-paper ";
                 const primaryClass =
-                  "bg-consulting-navy hover:bg-consulting-navy-light text-white shadow-[0_8px_20px_-12px_rgba(10,25,47,0.50)] hover:shadow-[0_12px_28px_-12px_rgba(10,25,47,0.55)] hover:-translate-y-0.5";
+                  "bg-ink hover:bg-ink/90 text-paper  hover: hover:-translate-y-0.5";
                 const outlineClass =
-                  "border border-slate-300 dark:border-white/15 text-consulting-slate dark:text-[#CBD5E1] hover:border-consulting-royal hover:text-consulting-royal hover:bg-slate-50 dark:hover:bg-white/[0.04] hover:-translate-y-0.5";
+                  "border border-hair  text-muted  hover:border-gold-line hover:text-gold hover:bg-paper  hover:-translate-y-0.5";
 
                 return (
                   <Button
@@ -173,7 +173,7 @@ export default function Hero() {
                   href={cta.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-consulting-slate/70 dark:text-slate-400/70 hover:text-consulting-royal dark:hover:text-consulting-royal transition-colors duration-200"
+                  className="group mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-muted/70 hover:text-gold transition-colors duration-200"
                 >
                   {Icon && <Icon size={15} />}
                   {cta.text}
@@ -196,7 +196,7 @@ export default function Hero() {
             <div className="relative w-full max-w-md lg:max-w-none aspect-[4/5]">
               <div
                 aria-hidden="true"
-                className="absolute -bottom-5 -right-5 w-full h-full rounded-sm bg-consulting-royal/[0.07] dark:bg-consulting-royal/[0.14] -z-10"
+                className="absolute -bottom-5 -right-5 w-full h-full rounded-sm bg-gold-line/[0.07] -z-10"
               />
               <div className="relative w-full h-full overflow-hidden">
                 <Image
@@ -225,18 +225,18 @@ export default function Hero() {
           animate="show"
           className="mt-16 md:mt-24"
         >
-          <div className="max-w-4xl mx-auto border-t border-b border-slate-200 dark:border-white/10 py-8">
+          <div className="max-w-4xl mx-auto border-t border-b border-hair py-8">
             <div className="grid grid-cols-3">
               {HERO_CONTENT.metrics.map((metric, idx) => (
                 <motion.div
                   key={idx}
                   variants={metricIn}
-                  className="text-center px-2 sm:px-4 md:border-l border-slate-200 dark:border-white/[0.08] md:first:border-l-0"
+                  className="text-center px-2 sm:px-4 md:border-l border-hair md:first:border-l-0"
                 >
-                  <p className="text-2xl md:text-[2.5rem] font-semibold text-consulting-navy dark:text-[#F9FAFB] tracking-tight tabular-nums leading-none">
+                  <p className="text-2xl md:text-[2.5rem] font-semibold text-ink tracking-tight tabular-nums leading-none">
                     {metric.value}
                   </p>
-                  <p className="mt-4 text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.18em] text-consulting-slate/70 dark:text-slate-400/70 font-medium">
+                  <p className="mt-4 text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.18em] text-muted/70 font-medium">
                     {metric.label}
                   </p>
                 </motion.div>
@@ -247,7 +247,7 @@ export default function Hero() {
       </div>
 
       {/* Bottom decorative fade */}
-      <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-white dark:from-[#0B1120] to-transparent z-10 pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-white to-transparent z-10 pointer-events-none" />
     </section>
   );
 }

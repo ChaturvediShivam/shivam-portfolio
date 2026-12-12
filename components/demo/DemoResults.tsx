@@ -35,7 +35,7 @@ export const DemoResults = React.forwardRef<HTMLDivElement, DemoResultsProps>(
         <section aria-labelledby="demo-score-heading">
           <h2
             id="demo-score-heading"
-            className="text-sm font-semibold text-consulting-navy dark:text-white"
+            className="text-sm font-semibold text-ink "
           >
             Match score
           </h2>
@@ -43,12 +43,12 @@ export const DemoResults = React.forwardRef<HTMLDivElement, DemoResultsProps>(
           <p className="mt-2 flex items-baseline gap-2">
             {/* The number is text first. The bar below is decoration and is
                 hidden from assistive tech rather than duplicated into it. */}
-            <span className="text-4xl font-bold tabular-nums text-consulting-navy dark:text-white">
+            <span className="text-4xl font-bold tabular-nums text-ink ">
               {analysis.overallScore}
             </span>
-            <span className="text-sm text-consulting-slate dark:text-slate-400">/ 100</span>
+            <span className="text-sm text-muted ">/ 100</span>
           </p>
-          <p className="mt-1 text-xs text-consulting-slate dark:text-slate-400">
+          <p className="mt-1 text-xs text-muted ">
             Computed on the server from the resume text. No model involved.
           </p>
 
@@ -56,20 +56,20 @@ export const DemoResults = React.forwardRef<HTMLDivElement, DemoResultsProps>(
             {analysis.breakdown.map((entry) => (
               <div
                 key={entry.category}
-                className="rounded-lg border border-slate-200 p-3 dark:border-white/10"
+                className="rounded-lg border border-hair p-3 "
               >
-                <dt className="text-xs text-consulting-slate dark:text-slate-400">
+                <dt className="text-xs text-muted ">
                   {CATEGORY_LABELS[entry.category] ?? entry.category}
                 </dt>
-                <dd className="mt-1 text-lg font-semibold tabular-nums text-consulting-navy dark:text-white">
+                <dd className="mt-1 text-lg font-semibold tabular-nums text-ink ">
                   {entry.score}
                 </dd>
                 <div
                   aria-hidden="true"
-                  className="mt-2 h-1 rounded-full bg-slate-200 dark:bg-white/10"
+                  className="mt-2 h-1 rounded-full bg-hair "
                 >
                   <div
-                    className="h-1 rounded-full bg-consulting-royal"
+                    className="h-1 rounded-full bg-gold-line"
                     style={{ width: `${Math.min(100, Math.max(0, entry.score))}%` }}
                   />
                 </div>
@@ -82,7 +82,7 @@ export const DemoResults = React.forwardRef<HTMLDivElement, DemoResultsProps>(
           <section aria-labelledby="demo-matched-heading">
             <h3
               id="demo-matched-heading"
-              className="text-sm font-semibold text-consulting-navy dark:text-white"
+              className="text-sm font-semibold text-ink "
             >
               Matched ({analysis.skillMatches.length})
             </h3>
@@ -90,7 +90,7 @@ export const DemoResults = React.forwardRef<HTMLDivElement, DemoResultsProps>(
               {analysis.skillMatches.map((match) => (
                 <li
                   key={match.skill}
-                  className="rounded-full border border-emerald-300/60 bg-emerald-50 px-2.5 py-1 text-xs text-emerald-900 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-200"
+                  className="rounded-full border border-emerald-300/60 bg-emerald-50 px-2.5 py-1 text-xs text-emerald-900 "
                 >
                   {match.displayName}
                 </li>
@@ -101,17 +101,17 @@ export const DemoResults = React.forwardRef<HTMLDivElement, DemoResultsProps>(
           <section aria-labelledby="demo-missing-heading">
             <h3
               id="demo-missing-heading"
-              className="text-sm font-semibold text-consulting-navy dark:text-white"
+              className="text-sm font-semibold text-ink "
             >
               Missing ({analysis.missingSkills.length})
             </h3>
             <ul className="mt-3 flex flex-col gap-2">
               {analysis.missingSkills.map((gap) => (
-                <li key={gap.skill} className="text-xs text-consulting-slate dark:text-slate-300">
-                  <span className="font-medium text-consulting-navy dark:text-white">
+                <li key={gap.skill} className="text-xs text-muted ">
+                  <span className="font-medium text-ink ">
                     {gap.displayName}
                   </span>
-                  <span className="ml-2 rounded border border-slate-300 px-1 py-0.5 text-[10px] uppercase tracking-wide dark:border-white/15">
+                  <span className="ml-2 rounded border border-hair px-1 py-0.5 text-[10px] uppercase tracking-wide ">
                     {gap.importance}
                   </span>
                 </li>
@@ -123,29 +123,29 @@ export const DemoResults = React.forwardRef<HTMLDivElement, DemoResultsProps>(
         <section aria-labelledby="demo-ai-heading">
           <h2
             id="demo-ai-heading"
-            className="text-sm font-semibold text-consulting-navy dark:text-white"
+            className="text-sm font-semibold text-ink "
           >
             AI review
           </h2>
 
           {aiInsights ? (
             <div className="mt-3 flex flex-col gap-5">
-              <p className="text-sm leading-relaxed text-consulting-slate dark:text-slate-300">
+              <p className="text-sm leading-relaxed text-muted ">
                 {aiInsights.overallSummary}
               </p>
 
               {aiInsights.strengths.length > 0 && (
                 <div>
-                  <h3 className="text-xs font-semibold uppercase tracking-wide text-consulting-slate dark:text-slate-400">
+                  <h3 className="text-xs font-semibold uppercase tracking-wide text-muted ">
                     Strengths
                   </h3>
                   <ul className="mt-2 flex flex-col gap-3">
                     {aiInsights.strengths.map((item, index) => (
                       <li key={`${item.headline}-${index}`} className="text-sm">
-                        <p className="font-medium text-consulting-navy dark:text-white">
+                        <p className="font-medium text-ink ">
                           {item.headline}
                         </p>
-                        <p className="mt-0.5 text-consulting-slate dark:text-slate-300">
+                        <p className="mt-0.5 text-muted ">
                           {item.detail}
                         </p>
                       </li>
@@ -156,16 +156,16 @@ export const DemoResults = React.forwardRef<HTMLDivElement, DemoResultsProps>(
 
               {aiInsights.weaknesses.length > 0 && (
                 <div>
-                  <h3 className="text-xs font-semibold uppercase tracking-wide text-consulting-slate dark:text-slate-400">
+                  <h3 className="text-xs font-semibold uppercase tracking-wide text-muted ">
                     Gaps
                   </h3>
                   <ul className="mt-2 flex flex-col gap-3">
                     {aiInsights.weaknesses.map((item, index) => (
                       <li key={`${item.headline}-${index}`} className="text-sm">
-                        <p className="font-medium text-consulting-navy dark:text-white">
+                        <p className="font-medium text-ink ">
                           {item.headline}
                         </p>
-                        <p className="mt-0.5 text-consulting-slate dark:text-slate-300">
+                        <p className="mt-0.5 text-muted ">
                           {item.detail}
                         </p>
                       </li>
@@ -176,21 +176,21 @@ export const DemoResults = React.forwardRef<HTMLDivElement, DemoResultsProps>(
 
               {/* The provenance strip. Cheap to render and the detail that tells
                   an engineer this is a real pipeline rather than a mock. */}
-              <p className="text-xs text-consulting-slate dark:text-slate-400">
+              <p className="text-xs text-muted ">
                 {aiInsights.aiProvider} · {aiInsights.aiModel} · prompt{" "}
                 {aiInsights.aiPromptVersion}
               </p>
             </div>
           ) : (
             <p
-              className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-consulting-slate dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300"
+              className="mt-3 rounded-lg border border-hair bg-paper p-4 text-sm text-muted "
               role="status"
             >
               {aiNote ?? "AI review is temporarily unavailable."}{" "}
               {/* Full-strength slate, not /80: at 80% opacity axe measured this
                   at 3.13 against the panel, under the 4.5 AA needs for body
                   text. The de-emphasis was not worth an unreadable sentence. */}
-              <span className="text-consulting-slate dark:text-slate-400">
+              <span className="text-muted ">
                 The score above is unaffected.
               </span>
             </p>

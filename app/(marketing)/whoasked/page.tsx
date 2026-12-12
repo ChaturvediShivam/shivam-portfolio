@@ -52,20 +52,20 @@ export default function WhoAskedPage() {
   return (
     <main>
       {/* 1 · The property */}
-      <section className="py-24 md:py-32 bg-white dark:bg-[#0B1120]">
+      <section className="py-24 md:py-32 bg-surface ">
         <div className={CONTAINER}>
-          <p className="text-[11px] font-mono tracking-[0.18em] text-consulting-royal dark:text-blue-400">
+          <p className="text-[11px] font-mono tracking-[0.18em] text-gold ">
             A media project by {SITE_CONFIG.name}
           </p>
-          <h1 className="mt-5 text-4xl md:text-6xl font-semibold tracking-[-0.03em] text-consulting-navy dark:text-[#F9FAFB]">
+          <h1 className="mt-5 text-4xl md:text-6xl font-semibold tracking-[-0.03em] text-ink ">
             Who Asked?
           </h1>
-          <p className="mt-6 text-lg md:text-xl leading-relaxed text-consulting-slate dark:text-slate-300">
+          <p className="mt-6 text-lg md:text-xl leading-relaxed text-muted ">
             Stories about ideas, founders and the reality of building.
           </p>
-          <p className="mt-4 text-base leading-relaxed text-consulting-slate dark:text-slate-400">
+          <p className="mt-4 text-base leading-relaxed text-muted ">
             Everyone has an idea. It will change everything. Everyone will use it. It just needs to be built.
-            <span className="block mt-2 font-semibold text-consulting-navy dark:text-slate-200">
+            <span className="block mt-2 font-semibold text-ink ">
               One small problem — who asked?
             </span>
           </p>
@@ -75,12 +75,12 @@ export default function WhoAskedPage() {
               href={INSTAGRAM}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${BTN} bg-consulting-navy text-white hover:bg-consulting-royal dark:bg-white dark:text-consulting-navy dark:hover:bg-slate-200 focus-visible:ring-consulting-royal`}
+              className={`${BTN} bg-ink text-paper hover:bg-ink/90 focus-visible:ring-gold-line`}
             >
               Watch on Instagram
               <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
-            <span className="inline-flex items-center text-sm text-consulting-slate dark:text-slate-400">
+            <span className="inline-flex items-center text-sm text-muted ">
               @whoasked.ideas
             </span>
           </div>
@@ -88,12 +88,12 @@ export default function WhoAskedPage() {
       </section>
 
       {/* 2 · What it is */}
-      <section className="py-20 md:py-24 bg-[#FBF8F2] dark:bg-[#111827]">
+      <section className="py-20 md:py-24 bg-paper ">
         <div className={CONTAINER}>
-          <h2 className="text-2xl md:text-3xl font-semibold tracking-[-0.02em] text-consulting-navy dark:text-[#F9FAFB]">
+          <h2 className="text-2xl md:text-3xl font-semibold tracking-[-0.02em] text-ink ">
             What this is
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-consulting-slate dark:text-slate-300">
+          <p className="mt-5 text-base leading-relaxed text-muted ">
             Short films about the moment an idea meets the world. Some are funny, some are uncomfortable, most are
             both. They are made with AI because AI is the cheapest way to film a story that has no budget — the tool,
             not the subject.
@@ -102,13 +102,13 @@ export default function WhoAskedPage() {
             {THEMES.map((theme) => (
               <li
                 key={theme}
-                className="rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0B1120] px-5 py-4 text-sm font-medium text-consulting-navy dark:text-slate-200"
+                className="rounded-lg border border-hair bg-surface px-5 py-4 text-sm font-medium text-ink "
               >
                 {theme}
               </li>
             ))}
           </ul>
-          <p className="mt-8 text-base leading-relaxed text-consulting-slate dark:text-slate-300">
+          <p className="mt-8 text-base leading-relaxed text-muted ">
             The point of all of it is to make you want to do something. Sometimes that is build it. Sometimes it is
             test it first. Sometimes it is admit you have been avoiding the one conversation that would settle it.
           </p>
@@ -116,19 +116,19 @@ export default function WhoAskedPage() {
       </section>
 
       {/* 3 · One door to the product. Not a pitch — the page it links to does that. */}
-      <section className="py-20 md:py-24 bg-white dark:bg-[#0B1120]">
+      <section className="py-20 md:py-24 bg-surface ">
         <div className={CONTAINER}>
-          <div className="rounded-xl border border-consulting-royal/25 dark:border-blue-400/25 bg-[#FBF8F2] dark:bg-[#111827] p-8 md:p-10">
-            <h2 className="text-2xl md:text-3xl font-semibold tracking-[-0.02em] text-consulting-navy dark:text-[#F9FAFB]">
+          <div className="rounded-xl border border-gold-line/25 bg-paper p-8 md:p-10">
+            <h2 className="text-2xl md:text-3xl font-semibold tracking-[-0.02em] text-ink ">
               Have an idea?
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-consulting-slate dark:text-slate-300">
+            <p className="mt-4 text-base leading-relaxed text-muted ">
               Before you build it, test whether anyone actually wants it. That is a method, not a mood — assumptions,
               evidence, what would prove you wrong, the cheapest test that could, and a decision you can defend.
             </p>
             <Link
               href="/validate-before-you-build"
-              className={`${BTN} mt-8 bg-consulting-royal text-white hover:bg-consulting-navy focus-visible:ring-consulting-royal`}
+              className={`${BTN} mt-8 bg-ink text-paper hover:bg-ink/90 focus-visible:ring-gold-line`}
             >
               Explore Validate Before You Build
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />

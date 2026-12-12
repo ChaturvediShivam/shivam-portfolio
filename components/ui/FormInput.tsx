@@ -19,7 +19,7 @@ export const FormInput = ({ label, error, className, id, name, ...props }: FormI
   return (
     <div className="space-y-2">
       {label && (
-        <label htmlFor={inputId} className="text-sm font-semibold dark:text-slate-300">
+        <label htmlFor={inputId} className="text-sm font-semibold ">
           {label}
         </label>
       )}
@@ -29,7 +29,7 @@ export const FormInput = ({ label, error, className, id, name, ...props }: FormI
         aria-invalid={!!error}
         aria-describedby={errorId}
         className={cn(
-          "w-full px-4 py-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 outline-none focus:ring-2 focus:ring-consulting-royal transition-all dark:text-white",
+          "w-full px-4 py-3 rounded-lg border border-hair  bg-paper  outline-none focus:ring-2 focus:ring-gold-line transition-all ",
           error && "border-red-500 focus:ring-red-500",
           className
         )}

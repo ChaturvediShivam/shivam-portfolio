@@ -15,19 +15,19 @@ export default function Skills() {
   const domainCount = categoryArrays.length;
 
   return (
-    <section id="skills" className="py-24 md:py-32 bg-[#F8FAFC] dark:bg-[#0B1120]">
+    <section id="skills" className="py-24 md:py-32 bg-paper ">
       <div className="max-w-7xl mx-auto px-6">
         <div className="max-w-2xl mb-16 md:mb-24 space-y-4">
-          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-consulting-royal dark:text-blue-400 font-semibold">
+          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-gold font-semibold">
             Capabilities
           </span>
-          <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-consulting-navy dark:text-[#F9FAFB]">
+          <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-ink ">
             Skills & Research Infrastructure
           </h2>
-          <p className="text-base md:text-lg text-consulting-slate dark:text-slate-300 leading-relaxed">
+          <p className="text-base md:text-lg text-muted leading-relaxed">
             Practical capabilities built through real engagements across due diligence, market intelligence, and competitive analysis.
           </p>
-          <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-slate-600 dark:text-slate-400">
+          <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted ">
             {totalCount} capabilities across {domainCount} domains
           </p>
         </div>
@@ -115,22 +115,22 @@ function SkillCategory({ title, icon, skills, categoryKey, openKey, setOpenKey, 
   return (
     <motion.div
       {...itemReveal(reduce, gridDelay(index, 3, { base: 0.12, rowStep: 0.08, colStep: 0.05 }))}
-      className="h-full rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02] p-6"
+      className="h-full rounded-xl border border-hair bg-surface p-6"
     >
       <div className="flex items-center justify-between gap-3 mb-5">
         <div className="flex items-center gap-3">
-          <div className="flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 dark:border-white/10 bg-consulting-royal/[0.06] dark:bg-white/[0.03] text-consulting-royal">
+          <div className="flex items-center justify-center w-10 h-10 rounded-lg border border-hair bg-gold-line/[0.06] text-gold">
             {icon}
           </div>
-          <h3 className="text-lg font-semibold tracking-[-0.01em] leading-snug text-consulting-navy dark:text-[#F9FAFB]">{title}</h3>
+          <h3 className="text-lg font-semibold tracking-[-0.01em] leading-snug text-ink ">{title}</h3>
         </div>
-        <span className="text-[10px] font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 whitespace-nowrap">
+        <span className="text-[10px] font-mono uppercase tracking-wider text-muted whitespace-nowrap">
           {skills.length} {isTool ? "tools" : "capabilities"}
         </span>
       </div>
       {/* A divided list within one card, not a stack of individually-boxed rows —
           six clear modules instead of twenty-four repeated bordered boxes. */}
-      <div className="-mx-2 divide-y divide-slate-100 dark:divide-white/[0.06]">
+      <div className="-mx-2 divide-y divide-paper ">
         {skills.map((item, idx) => {
           const itemKey = `${categoryKey}-${idx}`;
           const isOpen = openKey === itemKey;
@@ -139,28 +139,28 @@ function SkillCategory({ title, icon, skills, categoryKey, openKey, setOpenKey, 
             <div key={idx}>
               <button
                 onClick={() => setOpenKey(isOpen ? null : itemKey)}
-                className={`w-full flex items-center justify-between gap-3 px-2 py-3 text-left group rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-consulting-royal/60 ${
-                  isOpen ? "bg-slate-50 dark:bg-white/[0.03]" : "hover:bg-slate-50 dark:hover:bg-white/[0.03]"
+                className={`w-full flex items-center justify-between gap-3 px-2 py-3 text-left group rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-line/60 ${
+ isOpen ? "bg-paper " : "hover:bg-paper "
                 }`}
                 aria-expanded={isOpen}
               >
                 <span
                   className={`text-sm font-medium transition-colors ${
-                    isOpen
-                      ? "text-consulting-navy dark:text-[#F9FAFB]"
-                      : "text-consulting-slate dark:text-[#CBD5E1] group-hover:text-consulting-navy dark:group-hover:text-[#F9FAFB]"
+ isOpen
+ ? "text-ink "
+                      : "text-muted  group-hover:text-ink "
                   }`}
                 >
                   {isTool ? item.tool : item.skill}
                 </span>
                 <div className="flex items-center gap-2 flex-shrink-0">
-                  <span className="text-[10px] font-mono uppercase text-slate-600 dark:text-slate-400 group-hover:text-consulting-royal transition-colors hidden sm:inline">
+                  <span className="text-[10px] font-mono uppercase text-muted group-hover:text-gold transition-colors hidden sm:inline">
                     {item.source}
                   </span>
                   <ChevronDown
                     size={16}
-                    className={`text-slate-400 group-hover:text-consulting-royal transition-transform duration-300 ${
-                      isOpen ? "rotate-180 text-consulting-royal" : ""
+                    className={`text-muted group-hover:text-gold transition-transform duration-300 ${
+ isOpen ? "rotate-180 text-gold" : ""
                     }`}
                   />
                 </div>
@@ -177,15 +177,15 @@ function SkillCategory({ title, icon, skills, categoryKey, openKey, setOpenKey, 
                   >
                     <div className="px-2 pb-4 pt-1 space-y-3 text-sm">
                       <div className="sm:hidden">
-                        <span className="text-[10px] font-mono uppercase text-slate-600 dark:text-slate-400">{item.source}</span>
+                        <span className="text-[10px] font-mono uppercase text-muted ">{item.source}</span>
                       </div>
                       <div>
-                        <span className="font-semibold text-consulting-navy dark:text-[#F9FAFB]">What it means:</span>
-                        <p className="text-consulting-slate dark:text-[#CBD5E1] mt-1 leading-relaxed">{item.meaning}</p>
+                        <span className="font-semibold text-ink ">What it means:</span>
+                        <p className="text-muted mt-1 leading-relaxed">{item.meaning}</p>
                       </div>
                       <div>
-                        <span className="font-semibold text-consulting-navy dark:text-[#F9FAFB]">How I used it:</span>
-                        <p className="text-consulting-slate dark:text-[#CBD5E1] mt-1 leading-relaxed">{item.usage}</p>
+                        <span className="font-semibold text-ink ">How I used it:</span>
+                        <p className="text-muted mt-1 leading-relaxed">{item.usage}</p>
                       </div>
                     </div>
                   </motion.div>

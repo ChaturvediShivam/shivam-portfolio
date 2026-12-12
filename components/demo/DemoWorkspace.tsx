@@ -176,7 +176,7 @@ export function DemoWorkspace({ siteKey }: { siteKey: string | null }) {
           onClick={analyze}
           disabled={busy || awaitingChallenge}
           aria-busy={busy}
-          className="rounded-lg bg-consulting-royal px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+          className="rounded-lg bg-gold-line px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {busy ? "Analyzing…" : phase === "error" ? "Try again" : "Analyze resume"}
         </button>
@@ -186,7 +186,7 @@ export function DemoWorkspace({ siteKey }: { siteKey: string | null }) {
         <p
           role="status"
           aria-live="polite"
-          className="text-xs text-consulting-slate dark:text-slate-400"
+          className="text-xs text-muted "
         >
           {busy
             ? "Scoring on the server, then asking the model…"
@@ -201,7 +201,7 @@ export function DemoWorkspace({ siteKey }: { siteKey: string | null }) {
       {phase === "error" && failure && (
         <p
           role="alert"
-          className="mt-4 rounded-lg border border-red-300 bg-red-50 p-4 text-sm text-red-800 dark:border-red-400/30 dark:bg-red-400/10 dark:text-red-200"
+          className="mt-4 rounded-lg border border-red-300 bg-red-50 p-4 text-sm text-red-800 "
         >
           {failure.message}
         </p>

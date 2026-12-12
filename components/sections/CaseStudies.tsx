@@ -42,16 +42,16 @@ export default function CaseStudies() {
   };
 
   return (
-    <section id="portfolio" className="py-24 md:py-32 bg-white dark:bg-[#0B1120]">
+    <section id="portfolio" className="py-24 md:py-32 bg-surface ">
       <div className="max-w-7xl mx-auto px-6">
         <div className="max-w-2xl mb-16 md:mb-24 space-y-4">
-          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-consulting-royal dark:text-blue-400 font-semibold">
+          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-gold font-semibold">
             Strategic Impact
           </span>
-          <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-consulting-navy dark:text-[#F9FAFB]">
+          <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-ink ">
             Case Study Highlights
           </h2>
-          <p className="text-base md:text-lg text-consulting-slate dark:text-slate-300 leading-relaxed">
+          <p className="text-base md:text-lg text-muted leading-relaxed">
             Turning careful analysis into practical business outcomes through structured research.
           </p>
         </div>
@@ -66,13 +66,13 @@ export default function CaseStudies() {
                 key={idx}
                 {...itemReveal(reduce, gridDelay(idx, 2, { base: 0.15, rowStep: 0.22, colStep: 0.1 }))}
               >
-                <Card className="h-full flex flex-col bg-consulting-navy dark:bg-[#111827] border border-white/10 rounded-xl overflow-hidden pt-0">
-                  <div className="h-1 w-full bg-consulting-royal mb-9" />
+                <Card className="h-full flex flex-col bg-ink border border-white/10 rounded-xl overflow-hidden pt-0">
+                  <div className="h-1 w-full bg-gold-line mb-9" />
 
                   <div className="px-8 pb-9 flex-1 flex flex-col">
                     <div className="mb-8">
                       <div className="flex items-start gap-4">
-                        <div className="flex-shrink-0 w-11 h-11 rounded-xl bg-white dark:bg-slate-800 text-consulting-royal flex items-center justify-center mt-0.5">
+                        <div className="flex-shrink-0 w-11 h-11 rounded-xl bg-surface text-gold flex items-center justify-center mt-0.5">
                           <BarChart3 size={22} />
                         </div>
                         <h3 className="text-xl font-semibold tracking-[-0.01em] leading-snug text-white">
@@ -87,8 +87,8 @@ export default function CaseStudies() {
                         e.g. "de-risked compliance decisions," "accelerated GTM decisions"), so one
                         unified statement carries both without inventing a second, paraphrased field
                         or fragmenting one sentence into two arbitrarily-divided halves. */}
-                    <div className="rounded-lg bg-consulting-royal/15 border border-consulting-royal/30 p-5 mb-8">
-                      <h4 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-blue-200 mb-2">
+                    <div className="rounded-lg bg-gold-line/15 border border-gold-line/30 p-5 mb-8">
+                      <h4 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gold mb-2">
                         <TrendingUp size={14} />
                         Outcome
                       </h4>
@@ -102,14 +102,14 @@ export default function CaseStudies() {
                     <div className="space-y-5 mb-2">
                       {narrativeFields.map(({ key, label, icon: Icon }) => (
                         <div key={key} className="flex gap-3">
-                          <div className="flex-shrink-0 w-7 h-7 rounded-md bg-white dark:bg-slate-800 text-consulting-royal flex items-center justify-center mt-0.5">
+                          <div className="flex-shrink-0 w-7 h-7 rounded-md bg-surface text-gold flex items-center justify-center mt-0.5">
                             <Icon size={14} />
                           </div>
                           <div className="space-y-1 min-w-0">
-                            <h4 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                            <h4 className="text-[11px] font-semibold uppercase tracking-wider text-muted">
                               {label}
                             </h4>
-                            <p className="text-sm text-slate-200 leading-relaxed max-w-prose">
+                            <p className="text-sm text-hair leading-relaxed max-w-prose">
                               {study[key as keyof typeof study] as string}
                             </p>
                           </div>
@@ -127,15 +127,15 @@ export default function CaseStudies() {
                         onClick={() => toggleDetails(idx)}
                         aria-expanded={isOpen}
                         aria-controls={detailsId}
-                        className="group w-full flex items-center justify-between text-left -mx-2 px-2 py-2.5 rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-consulting-royal/60"
+                        className="group w-full flex items-center justify-between text-left -mx-2 px-2 py-2.5 rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-line/60"
                       >
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 group-hover:text-consulting-royal transition-colors">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-muted group-hover:text-gold transition-colors">
                           Supporting details
                         </span>
                         <ChevronDown
                           size={16}
-                          className={`text-slate-400 group-hover:text-consulting-royal transition-transform duration-300 ${
-                            isOpen ? "rotate-180 text-consulting-royal" : ""
+                          className={`text-muted group-hover:text-gold transition-transform duration-300 ${
+ isOpen ? "rotate-180 text-gold" : ""
                           }`}
                         />
                       </button>
@@ -154,29 +154,29 @@ export default function CaseStudies() {
                               <div className="grid grid-cols-2 gap-6">
                                 {summaryFields.map(({ key, label }) => (
                                   <div key={key} className="min-w-0">
-                                    <h5 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                                    <h5 className="text-[11px] font-semibold uppercase tracking-wider text-muted mb-1.5">
                                       {label}
                                     </h5>
-                                    <p className="text-sm text-slate-200 leading-relaxed">
+                                    <p className="text-sm text-hair leading-relaxed">
                                       {study[key as keyof typeof study] as string}
                                     </p>
                                   </div>
                                 ))}
                               </div>
                               <div className="flex gap-3">
-                                <AlertTriangle size={16} className="flex-shrink-0 text-slate-400 mt-0.5" />
+                                <AlertTriangle size={16} className="flex-shrink-0 text-muted mt-0.5" />
                                 <div className="space-y-1 min-w-0">
-                                  <h5 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                                  <h5 className="text-[11px] font-semibold uppercase tracking-wider text-muted">
                                     Challenge
                                   </h5>
-                                  <p className="text-sm text-slate-200 leading-relaxed">
+                                  <p className="text-sm text-hair leading-relaxed">
                                     {study.challenge}
                                   </p>
                                 </div>
                               </div>
                               <div className="flex gap-3 pt-5 border-t border-white/10">
-                                <Lightbulb size={16} className="flex-shrink-0 text-consulting-royal mt-0.5" />
-                                <p className="text-sm italic text-slate-300 leading-relaxed">
+                                <Lightbulb size={16} className="flex-shrink-0 text-gold mt-0.5" />
+                                <p className="text-sm italic text-muted leading-relaxed">
                                   {study.learning}
                                 </p>
                               </div>

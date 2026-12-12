@@ -19,16 +19,16 @@ export default function WhoIHelp() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="services" className="py-24 md:py-32 bg-white dark:bg-[#0B1120]">
+    <section id="services" className="py-24 md:py-32 bg-surface ">
       <div className="max-w-7xl mx-auto px-6">
         <div className="max-w-2xl mb-16 md:mb-24 space-y-4">
-          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-consulting-royal dark:text-blue-400 font-semibold">
+          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-gold font-semibold">
             Work With Me
           </span>
-          <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-consulting-navy dark:text-[#F9FAFB]">
+          <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-ink ">
             Need research or intelligence support?
           </h2>
-          <p className="text-base md:text-lg text-consulting-slate dark:text-slate-300 leading-relaxed">
+          <p className="text-base md:text-lg text-muted leading-relaxed">
             Research and intelligence work, delivered as evidence you can act on
           </p>
         </div>
@@ -40,14 +40,14 @@ export default function WhoIHelp() {
               {...itemReveal(reduce, gridDelay(idx, 4))}
               className="h-full"
             >
-              <Card className="h-full flex flex-col bg-white dark:bg-white/[0.02] border border-slate-200 dark:border-white/10 p-6">
-                <div className="flex items-center justify-center w-11 h-11 rounded-lg border border-slate-200 dark:border-white/10 bg-consulting-royal/[0.06] dark:bg-white/[0.03] text-consulting-royal mb-6">
+              <Card className="h-full flex flex-col bg-surface border border-hair p-6">
+                <div className="flex items-center justify-center w-11 h-11 rounded-lg border border-hair bg-gold-line/[0.06] text-gold mb-6">
                   {iconMap[item.icon]}
                 </div>
-                <h3 className="text-lg font-semibold tracking-[-0.01em] leading-snug text-consulting-navy dark:text-[#F9FAFB] mb-3">
+                <h3 className="text-lg font-semibold tracking-[-0.01em] leading-snug text-ink mb-3">
                   {item.title}
                 </h3>
-                <p className="text-sm text-consulting-slate dark:text-slate-300 leading-relaxed flex-1">
+                <p className="text-sm text-muted leading-relaxed flex-1">
                   {item.desc}
                 </p>
               </Card>
@@ -59,16 +59,16 @@ export default function WhoIHelp() {
             it, so the client question is answered on the same screen as the
             audience question rather than a page away. */}
         <div className="mt-20 md:mt-28">
-          <h3 className="text-[11px] font-mono uppercase tracking-[0.18em] text-consulting-royal dark:text-blue-400 font-semibold">
+          <h3 className="text-[11px] font-mono uppercase tracking-[0.18em] text-gold font-semibold">
             Services
           </h3>
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
             {SERVICES.map((service, idx) => (
               <motion.div key={service.title} {...itemReveal(reduce, gridDelay(idx, 3))}>
-                <h4 className="text-base font-semibold tracking-[-0.01em] text-consulting-navy dark:text-[#F9FAFB]">
+                <h4 className="text-base font-semibold tracking-[-0.01em] text-ink ">
                   {service.title}
                 </h4>
-                <p className="mt-2 text-sm leading-relaxed text-consulting-slate dark:text-slate-400">
+                <p className="mt-2 text-sm leading-relaxed text-muted ">
                   {service.desc}
                 </p>
               </motion.div>
@@ -78,7 +78,7 @@ export default function WhoIHelp() {
           <div className="mt-12">
             <Link
               href="/#contact"
-              className="inline-flex items-center gap-2 rounded-lg bg-consulting-navy dark:bg-white px-6 py-3 text-sm font-semibold text-white dark:text-consulting-navy transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-lg bg-ink px-6 py-3 text-sm font-semibold text-paper transition-opacity hover:opacity-90"
             >
               Discuss a Research Project
               <ArrowRight size={16} aria-hidden="true" />

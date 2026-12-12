@@ -76,24 +76,24 @@ export default function NotFound() {
             themselves; this page has to do the same. `min-h-screen` keeps the
             same backdrop behind short content instead of letting the body
             show through beneath the fold. */}
-        <main className="min-h-screen bg-white dark:bg-[#0B1120]">
+        <main className="min-h-screen bg-surface ">
           {/* No motion, matching the `blog/[slug]` empty state this is modelled
               on. A page reached by mistake is not the place to spend a reveal. */}
           <div className="section-container max-w-4xl">
             <div className="py-12 md:py-20">
               {/* Kicker — the rule-plus-label editorial mark the sections use. */}
               <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="h-px w-8 bg-consulting-royal" />
-                <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-consulting-royal dark:text-blue-400 font-semibold">
+                <span aria-hidden="true" className="h-px w-8 bg-gold-line" />
+                <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-gold font-semibold">
                   Error 404
                 </span>
               </div>
 
-              <h1 className="mt-8 text-4xl md:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-consulting-navy dark:text-[#F9FAFB]">
+              <h1 className="mt-8 text-4xl md:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-ink ">
                 This page could not be found.
               </h1>
 
-              <p className="mt-6 text-base md:text-lg text-consulting-slate dark:text-slate-300 leading-relaxed max-w-xl">
+              <p className="mt-6 text-base md:text-lg text-muted leading-relaxed max-w-xl">
                 The address you followed doesn&apos;t point to anything on this
                 site — it may have been moved, or it may never have existed.
                 Nothing is broken; everything else is exactly where it was.
@@ -104,7 +104,7 @@ export default function NotFound() {
                   href="/"
                   variant="primary"
                   size="lg"
-                  className="group inline-flex items-center justify-center px-6 h-12 text-sm font-semibold whitespace-nowrap rounded-lg transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-consulting-royal/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#0B1120] bg-consulting-navy hover:bg-consulting-navy-light text-white shadow-[0_8px_20px_-12px_rgba(10,25,47,0.50)] hover:shadow-[0_12px_28px_-12px_rgba(10,25,47,0.55)] hover:-translate-y-0.5"
+                  className="group inline-flex items-center justify-center px-6 h-12 text-sm font-semibold whitespace-nowrap rounded-lg transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-line/60 focus-visible:ring-offset-2 focus-visible:ring-offset-paper bg-ink hover:bg-ink/90 text-paper  hover: hover:-translate-y-0.5"
                 >
                   Back to Home
                   <ArrowRight
@@ -116,8 +116,8 @@ export default function NotFound() {
 
               {/* Secondary routes, given the quieter treatment the footer's quick
                   links use rather than a second row of buttons competing. */}
-              <div className="mt-16 pt-8 border-t border-slate-200 dark:border-white/10">
-                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-slate-600 dark:text-slate-400">
+              <div className="mt-16 pt-8 border-t border-hair ">
+                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted ">
                   Or continue to
                 </p>
                 <ul className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-6">
@@ -125,7 +125,7 @@ export default function NotFound() {
                     <li key={destination.href}>
                       <Link
                         href={destination.href}
-                        className="group block text-consulting-navy dark:text-[#F9FAFB] font-medium hover:text-consulting-royal dark:hover:text-consulting-royal transition-colors duration-200 ease-calm"
+                        className="group block text-ink font-medium hover:text-gold transition-colors duration-200 ease-calm"
                       >
                         {destination.label}
                         <span
@@ -134,7 +134,7 @@ export default function NotFound() {
                         >
                           &rarr;
                         </span>
-                        <span className="block mt-1 text-sm font-normal text-consulting-slate dark:text-slate-400">
+                        <span className="block mt-1 text-sm font-normal text-muted ">
                           {destination.hint}
                         </span>
                       </Link>
