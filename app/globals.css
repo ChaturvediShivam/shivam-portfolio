@@ -55,3 +55,39 @@
 }
 .site ::selection { background: rgb(var(--gold-line) / 0.3); }
 .site :focus-visible { outline: 2px solid rgb(var(--gold-line)); outline-offset: 3px; }
+
+/* ---- Case Studies: pinned horizontal scroll ---------------------------------
+   Layout is decided here, in CSS only (never from JS), so server and client
+   render identically and nothing shifts. Pinned mode needs a roomy viewport and
+   no reduced-motion preference; everywhere else the cards are a normal stack. */
+.site .hs-track { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+@media (min-width: 1024px) { .site .hs-track { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+.site .hs-progress { display: none; }
+@media (max-width: 1023px), (max-height: 719px), (prefers-reduced-motion: reduce) {
+  .site .hs-track { transform: none !important; }
+}
+@media (min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .site .hs-outer { height: 240vh; }
+  .site .hs-sticky {
+    position: sticky; top: 0; height: 100vh; overflow: clip;
+    display: flex; flex-direction: column; justify-content: center; gap: 1.25rem;
+    padding-top: 6rem; padding-bottom: 1.25rem;
+  }
+  .site .hs-track {
+    display: flex; flex-direction: row; gap: 2rem; width: max-content;
+    padding-left: max(1.5rem, calc((100vw - 80rem) / 2 + 1.5rem));
+    padding-right: max(1.5rem, calc((100vw - 80rem) / 2 + 1.5rem));
+    will-change: transform;
+  }
+  .site .hs-card { width: min(44rem, 56vw); max-height: calc(100vh - 17rem); overflow-y: auto; }
+  .site .hs-progress { display: flex; }
+}
+/* In pinned mode the sticky frame is short; the heading block gives up its section padding. */
+@media (min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .site .hs-head { padding-top: 0; padding-bottom: 0; }
+  .site .hs-head p { display: none; }
+  .site .hs-head h2 { font-size: 2.5rem; }
+}
+@media not all and (min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .site .hs-track-wrap { padding: 0 1.5rem 4rem; max-width: 80rem; margin: 0 auto; width: 100%; }
+}
