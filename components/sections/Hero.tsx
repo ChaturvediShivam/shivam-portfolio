@@ -54,7 +54,7 @@ export default function Hero() {
   // made the About nav link resolve to the top of the page and left the real
   // About section unreachable by anchor. The id now lives on that section.
   return (
-    <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-surface ">
+    <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-paper">
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 py-28 md:py-36">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">

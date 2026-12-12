@@ -101,7 +101,7 @@ const Navbar = () => {
         <div
           className={`mx-auto flex justify-between items-center transition-all duration-300 ease-calm ${
  scrolled
- ? `max-w-4xl rounded-full border border-hair/70  bg-surface/80  backdrop-blur-md px-6 py-3 ${ELEVATION_FLOATING}`
+ ? `max-w-5xl rounded-full border border-hair/70  bg-surface/80  backdrop-blur-md px-6 py-3 ${ELEVATION_FLOATING}`
               : 'max-w-7xl px-2 py-2'
           }`}
         >
@@ -111,11 +111,11 @@ const Navbar = () => {
           transition={{ duration: 0.5, ease: EASE_CALM }}
           className="flex items-center gap-2"
         >
-          <Link href="/" className="text-xl font-bold tracking-tight text-ink ">
+          <Link href="/" className="whitespace-nowrap text-xl font-bold tracking-tight text-ink ">
             {SITE_CONFIG.name}
           </Link>
-          <div className="h-4 w-px bg-muted mx-2 hidden sm:block" />
-          <span className="hidden sm:block text-xs uppercase tracking-widest text-muted ">
+          <div className="h-4 w-px bg-hair mx-2 hidden lg:block" />
+          <span className="hidden whitespace-nowrap lg:block text-xs uppercase tracking-widest text-muted ">
             Research & Intelligence
           </span>
         </motion.div>

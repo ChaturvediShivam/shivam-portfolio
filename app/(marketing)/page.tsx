@@ -1,6 +1,7 @@
 "use client";
 
 import Hero from "@/components/sections/Hero";
+import FlowDiagram from "@/components/sections/FlowDiagram";
 import About from "@/components/sections/About";
 import Projects from "@/components/sections/Projects";
 import CaseStudies from "@/components/sections/CaseStudies";
@@ -15,6 +16,7 @@ export default function HomePage() {
   return (
     <div className="flex flex-col">
       <Hero />
+      <FlowDiagram />
       <Projects />
       <AIResearch />
       <About />
