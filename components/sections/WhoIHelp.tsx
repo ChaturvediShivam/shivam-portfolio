@@ -25,7 +25,7 @@ export default function WhoIHelp() {
           <span className="text-xs uppercase tracking-[0.16em] text-gold font-semibold">
             Work With Me
           </span>
-          <h2 className="font-display text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink ">
+          <h2 data-split-lines className="font-display text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink ">
             Need research or intelligence support?
           </h2>
           <p className="text-base md:text-lg text-muted leading-relaxed">

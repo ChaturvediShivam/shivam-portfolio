@@ -41,7 +41,7 @@ export default function AIResearch() {
           <span className="inline-block text-xs uppercase tracking-[0.16em] text-gold font-semibold">
             Capabilities
           </span>
-          <h2 className="font-display text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink ">
+          <h2 data-split-lines className="font-display text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink ">
             How I Use AI in Research
           </h2>
           <p className="text-base md:text-lg text-muted leading-relaxed max-w-xl">

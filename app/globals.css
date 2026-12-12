@@ -41,6 +41,7 @@
   --gold: 122 90 28;         /* #7A5A1C  bronze — text */
   --gold-line: 160 124 44;   /* #A07C2C  lines, icons, dot */
   --hair: 228 220 200;       /* #E4DCC8 */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1); /* the one easing: see lib/ease.ts */
   background-color: rgb(var(--paper));
   color: rgb(var(--ink));
 }
@@ -52,7 +53,12 @@
   --gold: 201 169 97;        /* #C9A961  champagne */
   --gold-line: 201 169 97;
   --hair: 44 39 30;          /* #2C271E */
+  /* A legacy `.dark body` rule (admin navy #0B1120) out-ranks `.site`; restate the
+     page colours here so the body paints the gold theme, not the old navy. */
+  background-color: rgb(var(--paper));
+  color: rgb(var(--ink));
 }
+.site [class*="transition"] { transition-timing-function: var(--ease-calm); }
 .site ::selection { background: rgb(var(--gold-line) / 0.3); }
 .site :focus-visible { outline: 2px solid rgb(var(--gold-line)); outline-offset: 3px; }
 
@@ -99,7 +105,7 @@
 /* 200ms page fade (marketing template). Disabled for reduced motion. */
 @keyframes page-fade { from { opacity: 0.01; } to { opacity: 1; } }
 @media (prefers-reduced-motion: no-preference) {
-  .site .page-fade { animation: page-fade 200ms ease-out both; }
+  .site .page-fade { animation: page-fade 200ms var(--ease-calm) both; }
 }
 
 /* ---- Print (independent-analysis PDFs) -------------------------------------
@@ -115,7 +121,7 @@
   }
   .site nav, .site footer:not(.work-article footer), .no-print, .site > div[class*="fixed"], .site button[aria-label*="top" i] { display: none !important; }
   html, body { background: #fff !important; color-scheme: light !important; }
-  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  [data-reveal], .split-line { opacity: 1 !important; transform: none !important; }
   .work-article svg path { stroke-dashoffset: 0 !important; stroke-dasharray: none !important; }
   .work-page { padding: 0 !important; background: #fff !important; }
   .work-article { max-width: none !important; padding: 0 !important; }
@@ -124,3 +130,22 @@
   .work-article .overflow-x-auto { overflow: visible !important; }
   .work-article table { min-width: 0 !important; }
 }
+
+/* ---- Scroll engine (GSAP + Lenis) ------------------------------------------ */
+/* Hero headline: CSS-only reveal, so the H1 is in the server HTML and animates
+   with no JS. Starts at opacity .01 (not 0) so it stays the LCP candidate. */
+@keyframes hero-rise { from { opacity: 0.01; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .site .hero-rise { animation: hero-rise 0.36s var(--ease-calm) 0.05s both; }
+}
+/* SplitText line masks: keep descenders (g, j, p) from being clipped. */
+.site .split-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
+/* If the engine fails to load (data-motion="off"), the pinned section falls back to the plain stack. */
+html[data-motion="off"] .site .hs-outer { height: auto; }
+html[data-motion="off"] .site .hs-sticky { position: static; height: auto; overflow: visible; display: block; padding: 0; }
+html[data-motion="off"] .site .hs-track { display: grid; grid-template-columns: 1fr; width: auto; padding: 0; gap: 1.5rem; transform: none !important; }
+@media (min-width: 1024px) { html[data-motion="off"] .site .hs-track { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+html[data-motion="off"] .site .hs-card { width: auto; max-height: none; overflow: visible; }
+html[data-motion="off"] .site .hs-progress { display: none; }
+html[data-motion="off"] .site .hs-head { display: block; padding-top: 6rem; max-width: 42rem; }
+html[data-motion="off"] .site .hs-track-wrap { padding: 0 1.5rem 4rem; max-width: 80rem; margin: 0 auto; width: 100%; }

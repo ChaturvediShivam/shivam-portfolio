@@ -65,7 +65,7 @@ export default function EbookSection() {
                 <Award size={16} />
                 <span>Proprietary Methodology</span>
               </div>
-              <h2 className="font-display text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink ">
+              <h2 data-split-lines className="font-display text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink ">
                 {EBOOK_DATA.title}
               </h2>
               <p className="text-base md:text-lg text-muted italic leading-relaxed">

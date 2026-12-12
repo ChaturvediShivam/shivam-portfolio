@@ -1,5 +1,6 @@
 "use client";
 
+import { getEngine, scrollToY } from "@/lib/motion-engine";
 import { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
 
@@ -16,7 +17,9 @@ export default function BackToTop() {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    // Through Lenis (with the site curve) when it is running, native smooth otherwise.
+    if (getEngine()) scrollToY(0);
+    else window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (

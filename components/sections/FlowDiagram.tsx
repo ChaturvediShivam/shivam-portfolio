@@ -1,16 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-  type MotionValue,
-} from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useTransform, type MotionValue } from "framer-motion";
 import { PORTFOLIO_CASE_STUDIES, PROJECTS, RESEARCH_OS } from "@/constants";
 import { headingReveal } from "@/lib/motion";
+import { useScrollProgress } from "@/lib/use-scroll-progress";
 
 /**
  * The story as a connected flow: Research / Intelligence -> Business Problem ->
@@ -196,10 +190,8 @@ export default function FlowDiagram() {
   const sectionRef = useRef<HTMLElement>(null);
   const [openIdx, setOpenIdx] = useState<number | null>(null);
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start 80%", "end 60%"],
-  });
+  // One scroll system: ScrollTrigger (Lenis-synced) supplies the progress.
+  const scrollYProgress = useScrollProgress(sectionRef, "top 80%", "bottom 60%", { fallback: 1 });
   const done = useMotionValue(1);
   const progress = reduce ? done : scrollYProgress;
 

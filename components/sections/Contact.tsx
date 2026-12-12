@@ -105,7 +105,7 @@ export default function Contact() {
           <span className="text-xs uppercase tracking-[0.16em] text-gold font-semibold">
             Get in Touch
           </span>
-          <h2 className="font-display text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink ">
+          <h2 data-split-lines className="font-display text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink ">
             Need strategic intelligence, competitive insights, or due diligence support?
           </h2>
           <p className="text-base md:text-lg text-muted leading-relaxed max-w-2xl mx-auto">

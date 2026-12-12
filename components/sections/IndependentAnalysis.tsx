@@ -15,7 +15,7 @@ export default function IndependentAnalysis() {
       <div className="mx-auto max-w-7xl px-6">
         <motion.div {...headingReveal(reduce)} className="mb-14 max-w-2xl space-y-4 md:mb-20">
           <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-gold">Evidence</span>
-          <h2 className="font-display text-4xl font-medium leading-[1.1] tracking-[-0.02em] text-ink md:text-5xl">
+          <h2 data-split-lines className="font-display text-4xl font-medium leading-[1.1] tracking-[-0.02em] text-ink md:text-5xl">
             Independent analysis
           </h2>
           <p className="max-w-xl text-base leading-relaxed text-muted md:text-lg">{INDEPENDENT_ANALYSIS_INTRO}</p>

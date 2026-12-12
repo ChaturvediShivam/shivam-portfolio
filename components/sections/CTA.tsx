@@ -25,7 +25,7 @@ export default function CTA() {
 
       <div className="relative z-10 max-w-4xl mx-auto px-6 text-center space-y-10">
         <motion.div {...headingReveal(reduce)} className="space-y-4">
-          <h2 className="font-display text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink">
+          <h2 data-split-lines className="font-display text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink">
             Ready for Decision-Ready Research?
           </h2>
           <p className="text-base md:text-lg text-ink/70 leading-relaxed max-w-2xl mx-auto">

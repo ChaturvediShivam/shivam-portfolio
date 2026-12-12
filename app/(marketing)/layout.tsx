@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import BackToTop from "@/components/ui/BackToTop";
+import MotionProvider from "@/components/motion/MotionProvider";
 import AuthFragmentRescue from "@/components/auth/AuthFragmentRescue";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE_CONFIG, KNOWS_ABOUT } from "@/constants";
@@ -86,6 +87,7 @@ export default function MarketingLayout({
       <body className={`${inter.variable} ${fraunces.variable} site font-body antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <AuthFragmentRescue />
+          <MotionProvider />
           <Navbar />
           <main>{children}</main>
           <Footer />

@@ -1,5 +1,6 @@
 "use client";
 
+import CountUp from "@/components/ui/CountUp";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
@@ -16,6 +17,9 @@ const ctaIconMap: Record<string, React.ElementType<{ size?: number | string; cla
   Linkedin: LinkedinIcon,
 };
 
+
+/** Only these two count up (4+ is a plain fact, not a tally). */
+const COUNTED = new Set(["40+", "100+"]);
 
 export default function Hero() {
   const reduce = useReducedMotion();
@@ -76,14 +80,13 @@ export default function Hero() {
             {/* Headline — two editorial lines (md+). "Research analyst" carries the
                 accent: the accent marks the core identity, and building AI tools
                 is what that analyst does. */}
-            <motion.h1
-              variants={fadeUp}
-              className="font-display mt-10 text-[1.875rem] sm:text-[2.25rem] md:text-[2.75rem] lg:text-[3.25rem] font-medium tracking-[-0.02em] leading-[1.15] text-ink max-w-[42rem] lg:max-w-none text-balance"
+            <h1
+              className="hero-rise font-display mt-10 text-[1.875rem] sm:text-[2.25rem] md:text-[2.75rem] lg:text-[3.25rem] font-medium tracking-[-0.02em] leading-[1.15] text-ink max-w-[42rem] lg:max-w-none text-balance"
             >
               <span className="text-gold">Research analyst</span> who builds{" "}
               <br className="hidden md:block" />
               AI tools for research work.
-            </motion.h1>
+            </h1>
 
             {/* Subheadline — reduced weight to sharpen headline dominance. */}
             <motion.p
@@ -204,7 +207,7 @@ export default function Hero() {
                   className="text-center px-2 sm:px-4 md:border-l border-hair md:first:border-l-0"
                 >
                   <p className="font-display text-2xl md:text-[2.5rem] font-medium text-ink tracking-tight tabular-nums leading-none">
-                    {metric.value}
+                    {COUNTED.has(metric.value) ? <CountUp value={metric.value} /> : metric.value}
                   </p>
                   <p className="mt-4 text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.16em] text-muted font-medium">
                     {metric.label}

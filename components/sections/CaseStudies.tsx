@@ -1,16 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  motion,
-  AnimatePresence,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { motion, AnimatePresence, useMotionValueEvent, useReducedMotion, useTransform } from "framer-motion";
 import { PORTFOLIO_CASE_STUDIES } from "@/constants";
-import { headingReveal } from "@/lib/motion";
+import { headingReveal, EASE_CALM } from "@/lib/motion";
+import { scrollToY } from "@/lib/motion-engine";
+import { useScrollProgress } from "@/lib/use-scroll-progress";
 import { ChevronDown } from "lucide-react";
 
 const summaryFields = [
@@ -44,7 +39,8 @@ export default function CaseStudies() {
   const dist = useRef(0);
   const count = PORTFOLIO_CASE_STUDIES.length;
 
-  const { scrollYProgress } = useScroll({ target: outerRef, offset: ["start start", "end end"] });
+  // One scroll system: ScrollTrigger (Lenis-synced) supplies the progress.
+  const scrollYProgress = useScrollProgress(outerRef, "top top", "bottom bottom");
   const x = useTransform(scrollYProgress, (v) => -v * dist.current);
 
   useEffect(() => {
@@ -73,7 +69,7 @@ export default function CaseStudies() {
     if (!outer || !window.matchMedia(PINNED_QUERY).matches) return;
     const top = outer.getBoundingClientRect().top + window.scrollY;
     const range = outer.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: top + (i / (count - 1)) * range });
+    scrollToY(top + (i / (count - 1)) * range);
   };
 
   const focusCard = (i: number) => {
@@ -198,7 +194,7 @@ export default function CaseStudies() {
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: "auto", opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.25, ease: "easeInOut" }}
+                            transition={{ duration: 0.25, ease: EASE_CALM }}
                             className="overflow-hidden"
                           >
                             <div className="space-y-5 pt-3">

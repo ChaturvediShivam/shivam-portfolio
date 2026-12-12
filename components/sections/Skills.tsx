@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { SKILLS_EVIDENCE_MAP } from "@/constants";
-import { itemReveal, gridDelay } from "@/lib/motion";
+import { itemReveal, gridDelay, EASE_CALM } from "@/lib/motion";
 import { Cpu, Wrench, ShieldCheck, Database, ChevronDown } from "lucide-react";
 
 export default function Skills() {
@@ -21,7 +21,7 @@ export default function Skills() {
           <span className="text-xs uppercase tracking-[0.16em] text-gold font-semibold">
             Capabilities
           </span>
-          <h2 className="font-display text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink ">
+          <h2 data-split-lines className="font-display text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink ">
             Skills & Research Infrastructure
           </h2>
           <p className="text-base md:text-lg text-muted leading-relaxed">
@@ -172,7 +172,7 @@ function SkillCategory({ title, icon, skills, categoryKey, openKey, setOpenKey, 
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.25, ease: "easeInOut" }}
+                    transition={{ duration: 0.25, ease: EASE_CALM }}
                     className="overflow-hidden"
                   >
                     <div className="px-2 pb-4 pt-1 space-y-3 text-sm">
