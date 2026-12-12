@@ -59,6 +59,8 @@ export type Piece = {
   title: string;
   /** One line, used under the title and on the homepage card. */
   standfirst: string;
+  /** Hide the standfirst under the title on the page itself (it repeats the title). */
+  hideStandfirst?: boolean;
   date: string;
   dateISO: string;
   byline: string;
@@ -241,6 +243,7 @@ export const INDEPENDENT_ANALYSIS: Piece[] = [
     eyebrow: "Memo · AI search · FP&A",
     title: "How AI search engines describe Drivetrain in mid-market FP&A queries",
     standfirst: `How Google AI Mode, ChatGPT and Perplexity describe Drivetrain in mid-market FP&A queries.`,
+    hideStandfirst: true,
     date: "20 November 2026",
     dateISO: "2026-11-20",
     byline: "From **Shivam Chaturvedi**, research analyst (market and competitive intelligence) · To Drivetrain Product Marketing",
@@ -264,7 +267,7 @@ export const INDEPENDENT_ANALYSIS: Piece[] = [
       {
         t: "p",
         text: `For each answer I recorded whether Drivetrain appeared, its position in the main list or table, how it was described, and which sources were cited.`,
-        pdfNote: ` Screenshots are in the appendix of the PDF.`,
+        pdfNote: ` Screenshots are in the appendix.`,
       },
       {
         t: "table",
@@ -287,7 +290,7 @@ export const INDEPENDENT_ANALYSIS: Piece[] = [
         ],
         foot: `**Top-three placements** Unbranded questions: 3 of 6 · Branded question: 3 of 3`,
         note: `Source: answers from each engine, captured 20 Nov 2026.`,
-        pdfNote: ` Screenshots: PDF appendix A–G.`,
+        pdfNote: ` Screenshots: Appendix A–G.`,
       },
       { t: "h3", text: "Findings" },
       { t: "h3", text: "1. Drivetrain loses visibility once the buyer stops naming it" },
@@ -354,7 +357,7 @@ export const INDEPENDENT_ANALYSIS: Piece[] = [
       { label: "G2 listing for Metapraxis" },
     ],
     limitations: `This is one run per engine on a single day, in logged-in sessions, with the questions asked in sequence. AI answers change by user, session and date, so the results show a pattern to test, not a measured benchmark. Positions are counted from the order of each answer's main list or table.`,
-    closing: `I work in market and competitive intelligence and build AI tools for research work.`,
+    pdf: "/Drivetrain_AI_Search_Memo_Shivam_Chaturvedi.pdf",
   },
 
   // 3 ── Sumble ────────────────────────────────────────────────────────────
@@ -422,6 +425,7 @@ export const INDEPENDENT_ANALYSIS: Piece[] = [
       },
     ],
     limitations: `Observations reflect the product as tested in October 2026 on the free plan. Screenshots are available on request.`,
+    pdf: "/Sumble_India_Data_Audit_Shivam_Chaturvedi.pdf",
   },
 
   // 4 ── India AI data-centre insight ──────────────────────────────────────
@@ -533,6 +537,7 @@ export const INDEPENDENT_ANALYSIS: Piece[] = [
       { label: "Data Center Map, India facility counts (accessed Nov 2026)", url: "https://www.datacentermap.com/india/" },
     ],
     sourcesNote: `Hyderabad sponsor figures (Tillman, Blackstone, Ursa) come from a single trade source and should be confirmed with state filings.`,
+    pdf: "/India_AI_Data_Centre_Insight_Shivam_Chaturvedi.pdf",
   },
 ];
 

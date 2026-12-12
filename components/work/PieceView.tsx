@@ -267,7 +267,7 @@ export default function PieceView({ piece, email }: { piece: Piece; email: strin
         <h1 className="mt-3 text-balance font-display text-3xl font-medium leading-[1.12] tracking-[-0.02em] text-ink md:text-5xl">
           {piece.title}
         </h1>
-        <p className="mt-4 text-lg leading-relaxed text-muted">{piece.standfirst}</p>
+        {!piece.hideStandfirst && <p className="mt-4 text-lg leading-relaxed text-muted">{piece.standfirst}</p>}
         <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-y border-hair py-3 text-sm text-muted">
           <span><Rich text={piece.byline} /></span>
           <span>{piece.date}</span>
@@ -310,8 +310,9 @@ export default function PieceView({ piece, email }: { piece: Piece; email: strin
       )}
 
       <footer className="mt-10 border-t border-hair pt-5 text-sm text-muted">
-        <p>{piece.affiliation}</p>
-        <p className="mt-1">
+        {/* Repeats the line under the title; on paper it is shown once, at the top. */}
+        <p className="print:hidden">{piece.affiliation}</p>
+        <p className="mt-1 print:mt-0">
           Shivam Chaturvedi · <a className="underline underline-offset-2 hover:text-ink" href={`mailto:${email}`}>{email}</a>
         </p>
       </footer>

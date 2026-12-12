@@ -126,6 +126,12 @@
   .work-page { padding: 0 !important; background: #fff !important; }
   .work-article { max-width: none !important; padding: 0 !important; }
   .work-article { font-size: 11pt; }
+  /* Tighter vertical rhythm on paper (type size untouched). */
+  .work-article h2 { margin-top: 1.4rem !important; }
+  .work-article p, .work-article ul, .work-article ol { margin-top: 0.55rem !important; margin-bottom: 0.55rem !important; }
+  .work-article li { margin-top: 0.3rem !important; }
+  .work-article section, .work-article footer { margin-top: 0.9rem !important; padding-top: 0.6rem !important; }
+  .work-article figure, .work-article .my-8, .work-article .my-10 { margin-top: 1.1rem !important; margin-bottom: 1.1rem !important; }
   .work-article a { text-decoration: none; }
   .work-article .overflow-x-auto { overflow: visible !important; }
   .work-article table { min-width: 0 !important; }
