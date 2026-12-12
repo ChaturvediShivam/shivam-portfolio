@@ -91,3 +91,9 @@
 @media not all and (min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
   .site .hs-track-wrap { padding: 0 1.5rem 4rem; max-width: 80rem; margin: 0 auto; width: 100%; }
 }
+
+/* 200ms page fade (marketing template). Disabled for reduced motion. */
+@keyframes page-fade { from { opacity: 0.01; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .site .page-fade { animation: page-fade 200ms ease-out both; }
+}

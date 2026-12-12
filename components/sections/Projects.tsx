@@ -43,7 +43,7 @@ export default function Projects() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
           {PROJECTS.map((project, idx) => (
             <motion.div key={project.slug} {...itemReveal(reduce, gridDelay(idx, 2))}>
-              <Card className="h-full flex flex-col p-8 md:p-10">
+              <Card className="h-full flex flex-col p-8 md:p-10 duration-200 hover:-translate-y-0.5 hover:border-gold-line/60">
                 <div className="flex items-start justify-between gap-4">
                   <div className="space-y-1.5">
                     <h3 className="font-display text-2xl font-medium tracking-[-0.01em] text-ink ">

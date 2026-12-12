@@ -24,15 +24,4 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
-  <!--
-    /blog (Research Notes) is deliberately not advertised while its three notes
-    are unwritten. The route still resolves; it is simply not offered for
-    indexing. Restore by re-adding:
-      <url>
-        <loc>https://www.shivamchaturvedi.com/blog</loc>
-        <lastmod>2026-06-18</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-      </url>
-  -->
 </urlset>

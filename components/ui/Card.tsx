@@ -13,7 +13,7 @@ export const Card = ({ className, ...props }: CardProps) => {
   return (
     <div
       className={cn(
-        "rounded-xl border border-hair  bg-surface  transition-all duration-300 ease-calm",
+        "rounded-sm border border-hair  bg-surface  transition-all duration-300 ease-calm",
         className
       )}
       {...props}
