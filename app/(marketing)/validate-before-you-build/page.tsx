@@ -45,7 +45,7 @@ const BUY_LABEL = "Get the Founding Version — $39";
 // Size classes are passed into the base rather than appended after it, so a
 // larger button never depends on Tailwind emitting px-8 after px-6.
 const btnBase = (size: string) =>
-  `group inline-flex items-center justify-center gap-2 ${size} text-center font-semibold rounded-lg transition-all duration-200 ease-calm active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2`;
+  `group inline-flex items-center justify-center gap-2 ${size} text-center font-semibold rounded-sm transition-all duration-200 ease-calm active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2`;
 const BTN = btnBase("px-6 py-3 min-h-12 text-sm");
 const PRIMARY_TONE =
   "bg-ink hover:bg-ink/90 text-paper     hover: hover:-translate-y-0.5 focus-visible:ring-gold-line/60 focus-visible:ring-offset-paper ";
@@ -288,7 +288,7 @@ type ArtifactRow = { label: string; value: React.ReactNode };
 
 function Artifact({ kind, id, rows }: { kind: string; id: string; rows: ArtifactRow[] }) {
   return (
-    <article className="rounded-xl border border-hair bg-surface overflow-hidden ">
+    <article className="rounded-sm border border-hair bg-surface overflow-hidden ">
       <header className="flex items-center justify-between gap-3 px-6 py-4 border-b border-hair bg-paper ">
         <h3 className="text-xs sm:text-[13px] uppercase tracking-[0.14em] font-medium text-ink ">
           {kind}
@@ -319,7 +319,7 @@ function Flow({ steps, emphasis }: { steps: string[]; emphasis: boolean }) {
       {steps.map((step, idx) => (
         <li key={step} className="flex items-center gap-2">
           <span
-            className={`rounded-md border px-2.5 py-1.5 text-xs uppercase tracking-[0.1em] ${
+            className={`rounded-sm border px-2.5 py-1.5 text-xs uppercase tracking-[0.1em] ${
  emphasis
  ? "border-gold-line/30 bg-gold-line/[0.06] text-ink "
                 : "border-hair  text-muted "
@@ -381,7 +381,7 @@ export default function ValidateBeforeYouBuildPage() {
             {/* The rules of the file — what makes this a decision system, stated
                 as the artifact states it, not as marketing. */}
             <div className="lg:col-span-5">
-              <div className="rounded-xl border border-hair bg-surface  overflow-hidden">
+              <div className="rounded-sm border border-hair bg-surface  overflow-hidden">
                 <div className="flex items-center justify-between px-5 py-3 border-b border-hair bg-paper ">
                   <span className="text-xs uppercase tracking-[0.16em] font-semibold text-ink ">
                     Validation File
@@ -516,7 +516,7 @@ export default function ValidateBeforeYouBuildPage() {
               of your ideas taken through that system by hand. These are the sections of that file.
             </p>
           </div>
-          <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px overflow-hidden rounded-xl border border-hair bg-hair ">
+          <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px overflow-hidden rounded-sm border border-hair bg-hair ">
             {DELIVERABLES.map((item, idx) => {
               const isLast = idx === DELIVERABLES.length - 1;
               return (
@@ -539,7 +539,7 @@ export default function ValidateBeforeYouBuildPage() {
           </div>
 
           {/* The reusable system — the half of the offer that is not done-for-you. */}
-          <div className="mt-6 rounded-xl border border-gold-line/25 bg-paper p-7 md:p-9">
+          <div className="mt-6 rounded-sm border border-gold-line/25 bg-paper p-7 md:p-9">
             <p className="text-xs tracking-[0.16em] text-gold ">
               And the system itself
             </p>
@@ -557,7 +557,7 @@ export default function ValidateBeforeYouBuildPage() {
                 ["5 worked examples", "One per decision, plus one full Validation File"],
                 ["7-day sprint", "A structured week, if you want a schedule"],
               ].map(([label, desc]) => (
-                <li key={label} className="rounded-lg border border-hair bg-surface p-4">
+                <li key={label} className="rounded-sm border border-hair bg-surface p-4">
                   <span className="block font-semibold text-ink ">{label}</span>
                   <span className="mt-1 block text-[13px] leading-relaxed">{desc}</span>
                 </li>
@@ -646,7 +646,7 @@ export default function ValidateBeforeYouBuildPage() {
           </div>
 
           <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-xl border border-dashed border-hair p-7">
+            <div className="rounded-sm border border-dashed border-hair p-7">
               <p className="text-xs uppercase tracking-[0.16em] text-muted ">
                 Generic AI validator
               </p>
@@ -654,7 +654,7 @@ export default function ValidateBeforeYouBuildPage() {
                 <Flow steps={["Idea", "AI analysis", "Score", "Report"]} emphasis={false} />
               </div>
             </div>
-            <div className="rounded-xl border border-gold-line/40 bg-gold-line/[0.03] p-7">
+            <div className="rounded-sm border border-gold-line/40 bg-gold-line/[0.03] p-7">
               <p className="text-xs uppercase tracking-[0.16em] font-semibold text-gold ">
                 Validate Before You Build
               </p>
@@ -675,7 +675,7 @@ export default function ValidateBeforeYouBuildPage() {
               <p className="text-xs uppercase tracking-[0.16em] text-muted ">
                 This system separates
               </p>
-              <ol className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-px overflow-hidden rounded-xl border border-hair bg-hair ">
+              <ol className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-px overflow-hidden rounded-sm border border-hair bg-hair ">
                 {[
                   { label: "What you think", desc: "Assumptions, beliefs and AI-generated claims." },
                   { label: "What you know", desc: "Evidence with a source and a strength." },
@@ -717,14 +717,14 @@ export default function ValidateBeforeYouBuildPage() {
             </ul>
           </div>
           <div className="lg:col-span-5">
-            <div className="rounded-xl border border-hair bg-surface p-8">
+            <div className="rounded-sm border border-hair bg-surface p-8">
               <p className="text-xl md:text-2xl font-semibold tracking-[-0.01em] leading-snug text-ink ">
                 Don&apos;t use AI output as proof of demand.
               </p>
               <p className="mt-4 text-sm md:text-base leading-relaxed text-muted ">
                 If a claim cannot be supported by actual evidence, mark it:
               </p>
-              <p className="mt-6 inline-flex rounded-md border-2 border-dashed border-amber-600/50 px-4 py-2 text-lg font-semibold tracking-[0.16em] text-amber-700 ">
+              <p className="mt-6 inline-flex rounded-sm border-2 border-dashed border-amber-600/50 px-4 py-2 text-lg font-semibold tracking-[0.16em] text-amber-700 ">
                 UNKNOWN.
               </p>
               <p className="mt-6 pt-6 border-t border-hair text-xs uppercase tracking-[0.14em] text-muted ">
@@ -743,7 +743,7 @@ export default function ValidateBeforeYouBuildPage() {
             <h2 className={H2}>Built for builders who are about to commit serious time.</h2>
           </div>
           <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-xl border border-hair p-7">
+            <div className="rounded-sm border border-hair p-7">
               <h3 className="text-xs uppercase tracking-[0.16em] font-medium text-gold ">
                 Good fit
               </h3>
@@ -756,7 +756,7 @@ export default function ValidateBeforeYouBuildPage() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-xl border border-hair bg-paper p-7">
+            <div className="rounded-sm border border-hair bg-paper p-7">
               <h3 className="text-xs uppercase tracking-[0.16em] font-medium text-muted ">
                 Not the best fit
               </h3>
@@ -848,7 +848,7 @@ export default function ValidateBeforeYouBuildPage() {
           </div>
 
           <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <div className="rounded-xl border border-hair bg-surface p-6 sm:p-8 ">
+            <div className="rounded-sm border border-hair bg-surface p-6 sm:p-8 ">
               <p className="text-xs uppercase tracking-[0.16em] font-semibold text-gold ">
                 Founding Version
               </p>
@@ -901,7 +901,7 @@ export default function ValidateBeforeYouBuildPage() {
             {DELIVERY_STEPS.map((step, idx) => (
               <li
                 key={step.title}
-                className="flex flex-col rounded-xl border border-hair bg-surface p-7"
+                className="flex flex-col rounded-sm border border-hair bg-surface p-7"
               >
                 <p className="text-3xl font-semibold tabular-nums text-gold">0{idx + 1}</p>
                 <h3 className="font-display mt-4 text-lg font-medium text-ink ">{step.title}</h3>
@@ -949,7 +949,7 @@ export default function ValidateBeforeYouBuildPage() {
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink text-balance">
             Before you build the next thing, find out what needs to be true.
           </h2>
-          <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-xl border border-ink/10 bg-surface/10 text-left">
+          <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-sm border border-ink/10 bg-surface/10 text-left">
             {["One idea.", "One riskiest assumption.", "One cheap test.", "One clearer decision."].map((line) => (
               <li key={line} className="bg-surface px-5 py-4 text-sm font-medium text-paper/80">
                 {line}

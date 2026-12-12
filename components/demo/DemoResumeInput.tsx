@@ -103,7 +103,7 @@ export function DemoResumeInput({ value, label, disabled, onChange }: DemoResume
             onChange({ text: null, label: SAMPLE_LABEL });
           }}
           disabled={disabled || usingSample}
-          className="rounded-md border border-hair px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:bg-paper disabled:opacity-50 "
+          className="rounded-sm border border-hair px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:bg-paper disabled:opacity-50 "
         >
           Use the sample resume
         </button>

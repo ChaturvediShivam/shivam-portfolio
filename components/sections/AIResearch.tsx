@@ -65,7 +65,7 @@ export default function AIResearch() {
                 {/* Icon (left) + quiet step number (right) — a ruled-off header zone, so each
                     card reads as identity-then-detail rather than one undifferentiated block. */}
                 <div className="flex items-center justify-between pb-4 mb-4 border-b border-hair ">
-                  <div className="flex items-center justify-center w-11 h-11 rounded-lg border border-hair bg-paper/60 text-ink ">
+                  <div className="flex items-center justify-center w-11 h-11 rounded-sm border border-hair bg-paper/60 text-ink ">
                     <StepIcon size={20} strokeWidth={1.75} />
                   </div>
                   <span className="text-xs tabular-nums tracking-[0.2em] text-muted/70 ">

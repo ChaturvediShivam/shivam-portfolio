@@ -115,11 +115,11 @@ function SkillCategory({ title, icon, skills, categoryKey, openKey, setOpenKey, 
   return (
     <motion.div
       {...itemReveal(reduce, gridDelay(index, 3, { base: 0.12, rowStep: 0.08, colStep: 0.05 }))}
-      className="h-full rounded-xl border border-hair bg-surface p-6"
+      className="h-full rounded-sm border border-hair bg-surface p-6"
     >
       <div className="flex items-center justify-between gap-3 mb-5">
         <div className="flex items-center gap-3">
-          <div className="flex items-center justify-center w-10 h-10 rounded-lg border border-hair bg-gold-line/[0.06] text-gold">
+          <div className="flex items-center justify-center w-10 h-10 rounded-sm border border-hair bg-gold-line/[0.06] text-gold">
             {icon}
           </div>
           <h3 className="font-display text-lg font-medium tracking-[-0.01em] leading-snug text-ink ">{title}</h3>
@@ -139,7 +139,7 @@ function SkillCategory({ title, icon, skills, categoryKey, openKey, setOpenKey, 
             <div key={idx}>
               <button
                 onClick={() => setOpenKey(isOpen ? null : itemKey)}
-                className={`w-full flex items-center justify-between gap-3 px-2 py-3 text-left group rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-line/60 ${
+                className={`w-full flex items-center justify-between gap-3 px-2 py-3 text-left group rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-line/60 ${
  isOpen ? "bg-paper " : "hover:bg-paper "
                 }`}
                 aria-expanded={isOpen}

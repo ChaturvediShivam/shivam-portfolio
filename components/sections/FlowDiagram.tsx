@@ -98,7 +98,7 @@ function Node({
           aria-expanded={open}
           onClick={onToggle}
           onKeyDown={(e) => e.key === "Escape" && open && onToggle()}
-          className={`${row} rounded-md`}
+          className={`${row} rounded-sm`}
         >
           {inner}
         </button>
@@ -110,7 +110,7 @@ function Node({
         <span
           id={id}
           role="tooltip"
-          className={`pointer-events-none absolute left-[3.75rem] top-full z-20 -mt-2 w-64 max-w-[calc(100vw-6rem)] rounded-md border border-hair bg-surface p-4 text-left text-sm leading-relaxed text-muted transition-opacity duration-200 ease-calm md:left-1/2 md:mt-3 md:-translate-x-1/2 ${
+          className={`pointer-events-none absolute left-[3.75rem] top-full z-20 -mt-2 w-64 max-w-[calc(100vw-6rem)] rounded-sm border border-hair bg-surface p-4 text-left text-sm leading-relaxed text-muted transition-opacity duration-200 ease-calm md:left-1/2 md:mt-3 md:-translate-x-1/2 ${
             hot || open ? "opacity-100" : "opacity-0"
           }`}
         >

@@ -160,7 +160,7 @@ export default function CaseStudies() {
                       <p className="mt-2 text-base font-medium leading-[1.7] text-ink">{study.outcome}</p>
                     </div>
 
-                    <div className="mt-6 space-y-5">
+                    <div className="mt-6 mb-8 space-y-5">
                       {narrativeFields.map(({ key, label }) => (
                         <div key={key}>
                           <h4 className="text-xs font-medium uppercase tracking-[0.16em] text-muted">{label}</h4>

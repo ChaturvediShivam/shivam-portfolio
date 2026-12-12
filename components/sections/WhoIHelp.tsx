@@ -41,7 +41,7 @@ export default function WhoIHelp() {
               className="h-full"
             >
               <Card className="h-full flex flex-col bg-surface border border-hair p-6">
-                <div className="flex items-center justify-center w-11 h-11 rounded-lg border border-hair bg-gold-line/[0.06] text-gold mb-6">
+                <div className="flex items-center justify-center w-11 h-11 rounded-sm border border-hair bg-gold-line/[0.06] text-gold mb-6">
                   {iconMap[item.icon]}
                 </div>
                 <h3 className="font-display text-lg font-medium tracking-[-0.01em] leading-snug text-ink mb-3">
@@ -78,7 +78,7 @@ export default function WhoIHelp() {
           <div className="mt-12">
             <Link
               href="/#contact"
-              className="inline-flex items-center gap-2 rounded-lg bg-ink px-6 py-3 text-sm font-semibold text-paper transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-sm bg-ink px-6 py-3 text-sm font-semibold text-paper transition-opacity hover:opacity-90"
             >
               Discuss a Research Project
               <ArrowRight size={16} aria-hidden="true" />

@@ -49,7 +49,7 @@ export function DemoJdInput({ value, disabled, error, onChange }: DemoJdInputPro
           const next = event.target.value;
           onChange(next.trim() === "" ? null : next);
         }}
-        className="w-full rounded-lg border border-hair bg-surface p-3 text-sm leading-relaxed text-ink placeholder:text-muted focus:border-gold-line focus:outline-none focus:ring-2 focus:ring-gold-line/30 disabled:opacity-60 "
+        className="w-full rounded-sm border border-hair bg-surface p-3 text-sm leading-relaxed text-ink placeholder:text-muted focus:border-gold-line focus:outline-none focus:ring-2 focus:ring-gold-line/30 disabled:opacity-60 "
       />
 
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -57,7 +57,7 @@ export function DemoJdInput({ value, disabled, error, onChange }: DemoJdInputPro
           type="button"
           onClick={() => onChange(null)}
           disabled={disabled || usingSample}
-          className="rounded-md border border-hair px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:bg-paper disabled:opacity-50 "
+          className="rounded-sm border border-hair px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:bg-paper disabled:opacity-50 "
         >
           Use the sample posting
         </button>

@@ -41,7 +41,7 @@ export default function CTA() {
             href="/#contact"
             variant="primary"
             size="lg"
-            className="relative group inline-flex items-center justify-center px-6 h-12 text-sm font-semibold whitespace-nowrap rounded-lg transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/60 focus-visible:ring-offset-2 focus-visible:ring-offset-surface bg-surface hover:bg-paper text-ink shadow-[0_8px_20px_-12px_rgba(0,0,0,0.35)]  hover:-translate-y-0.5"
+            className="relative group inline-flex items-center justify-center px-6 h-12 text-sm font-semibold whitespace-nowrap rounded-sm transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/60 focus-visible:ring-offset-2 focus-visible:ring-offset-surface bg-surface hover:bg-paper text-ink shadow-[0_8px_20px_-12px_rgba(0,0,0,0.35)]  hover:-translate-y-0.5"
           >
             <span className="mr-2">Start a Conversation</span>
             <ArrowRight size={18} />

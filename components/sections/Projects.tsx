@@ -83,7 +83,7 @@ export default function Projects() {
                   {project.stack.map((tech) => (
                     <li
                       key={tech}
-                      className="rounded-md bg-surface border border-hair px-2.5 py-1 text-[11px] text-muted "
+                      className="rounded-sm bg-surface border border-hair px-2.5 py-1 text-[11px] text-muted "
                     >
                       {tech}
                     </li>

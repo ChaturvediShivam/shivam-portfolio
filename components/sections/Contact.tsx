@@ -117,7 +117,7 @@ export default function Contact() {
             quality as the Case Study cards, instead of a generic bordered box. */}
         <motion.div
           {...headingReveal(reduce, 0.1)}
-          className="bg-surface rounded-xl border border-hair overflow-hidden"
+          className="bg-surface rounded-sm border border-hair overflow-hidden"
         >
           <div aria-hidden="true" className="h-1 w-full bg-gold-line" />
           <div className="p-6 md:p-10">
@@ -183,7 +183,7 @@ export default function Contact() {
                   value={form.message}
                   onChange={handleChange}
                   placeholder="Tell me about the research challenge, decision, or engagement you need support with."
-                  className="w-full px-4 py-3 rounded-lg border border-hair bg-paper outline-none focus:ring-2 focus:ring-gold-line transition-all resize-none"
+                  className="w-full px-4 py-3 rounded-sm border border-hair bg-paper outline-none focus:ring-2 focus:ring-gold-line transition-all resize-none"
                 />
               </div>
 
@@ -223,7 +223,7 @@ export default function Contact() {
               )}
 
               {status === "error" && (
-                <div role="alert" className="flex items-center gap-2 text-sm text-red-700 bg-red-50 p-3 rounded-lg">
+                <div role="alert" className="flex items-center gap-2 text-sm text-red-700 bg-red-50 p-3 rounded-sm">
                   <AlertCircle size={16} aria-hidden="true" />
                   <span>{errorMsg}</span>
                 </div>
@@ -234,7 +234,7 @@ export default function Contact() {
                 variant="primary"
                 size="lg"
                 disabled={status === "loading"}
-                className="group inline-flex items-center justify-center w-full px-6 h-12 text-sm font-semibold whitespace-nowrap rounded-lg transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-line/60 focus-visible:ring-offset-2 focus-visible:ring-offset-paper bg-ink hover:bg-ink/90 text-paper  hover: hover:-translate-y-0.5 disabled:opacity-70 disabled:hover:translate-y-0 disabled:cursor-not-allowed"
+                className="group inline-flex items-center justify-center w-full px-6 h-12 text-sm font-semibold whitespace-nowrap rounded-sm transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-line/60 focus-visible:ring-offset-2 focus-visible:ring-offset-paper bg-ink hover:bg-ink/90 text-paper  hover: hover:-translate-y-0.5 disabled:opacity-70 disabled:hover:translate-y-0 disabled:cursor-not-allowed"
               >
                 {status === "loading" ? (
                   <>
@@ -262,9 +262,9 @@ export default function Contact() {
             href={SITE_CONFIG.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-4 p-5 rounded-xl bg-surface border border-hair hover:border-gold-line/40 hover: dark: hover:-translate-y-0.5 transition-all duration-300 ease-calm group"
+            className="flex items-center gap-4 p-5 rounded-sm bg-surface border border-hair hover:border-gold-line/40 hover: dark: hover:-translate-y-0.5 transition-all duration-300 ease-calm group"
           >
-            <div className="flex items-center justify-center w-11 h-11 rounded-lg border border-hair bg-gold-line/[0.06] text-gold group-hover:bg-gold-line/10 transition-colors flex-shrink-0">
+            <div className="flex items-center justify-center w-11 h-11 rounded-sm border border-hair bg-gold-line/[0.06] text-gold group-hover:bg-gold-line/10 transition-colors flex-shrink-0">
               <LinkedinIcon size={20} aria-hidden="true" />
             </div>
             <div className="min-w-0">
@@ -276,8 +276,8 @@ export default function Contact() {
             </div>
           </a>
 
-          <div className="flex items-center gap-4 p-5 rounded-xl bg-surface border border-hair ">
-            <div className="flex items-center justify-center w-11 h-11 rounded-lg border border-hair bg-gold-line/[0.06] text-gold flex-shrink-0">
+          <div className="flex items-center gap-4 p-5 rounded-sm bg-surface border border-hair ">
+            <div className="flex items-center justify-center w-11 h-11 rounded-sm border border-hair bg-gold-line/[0.06] text-gold flex-shrink-0">
               <MapPin size={20} aria-hidden="true" />
             </div>
             <div className="min-w-0">

@@ -59,7 +59,7 @@ export default function DemoPage() {
         <DemoWorkspace siteKey={siteKey} />
       ) : (
         <p
-          className="mt-10 rounded-lg border border-hair bg-paper p-6 text-sm text-muted "
+          className="mt-10 rounded-sm border border-hair bg-paper p-6 text-sm text-muted "
           role="status"
         >
           The live demo is not available right now. The write-up below covers how

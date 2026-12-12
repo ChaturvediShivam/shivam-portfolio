@@ -112,7 +112,7 @@ export default function EbookSection() {
                 download
                 variant="primary"
                 size="lg"
-                className="group inline-flex items-center justify-center w-full sm:w-auto px-6 h-12 text-sm font-semibold whitespace-nowrap rounded-lg transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-line/60 focus-visible:ring-offset-2 focus-visible:ring-offset-paper bg-ink hover:bg-ink/90 text-paper  hover: hover:-translate-y-0.5"
+                className="group inline-flex items-center justify-center w-full sm:w-auto px-6 h-12 text-sm font-semibold whitespace-nowrap rounded-sm transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-line/60 focus-visible:ring-offset-2 focus-visible:ring-offset-paper bg-ink hover:bg-ink/90 text-paper  hover: hover:-translate-y-0.5"
               >
                 <Download size={18} className="mr-2" />
                 Download the Playbook

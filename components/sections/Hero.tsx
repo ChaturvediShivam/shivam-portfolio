@@ -110,7 +110,7 @@ export default function Hero() {
               {HERO_CONTENT.ctas.filter((cta) => !cta.external).map((cta, idx) => {
                 const Icon = ctaIconMap[cta.icon];
                 const baseClass =
-                  "group inline-flex items-center justify-center px-6 h-12 text-sm font-semibold whitespace-nowrap rounded-lg transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-line/60 focus-visible:ring-offset-2 focus-visible:ring-offset-paper ";
+                  "group inline-flex items-center justify-center px-6 h-12 text-sm font-semibold whitespace-nowrap rounded-sm transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-line/60 focus-visible:ring-offset-2 focus-visible:ring-offset-paper ";
                 const primaryClass =
                   "bg-ink hover:bg-ink/90 text-paper  hover: hover:-translate-y-0.5";
                 const outlineClass =

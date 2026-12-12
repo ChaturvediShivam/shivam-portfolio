@@ -56,7 +56,7 @@ export const DemoResults = React.forwardRef<HTMLDivElement, DemoResultsProps>(
             {analysis.breakdown.map((entry) => (
               <div
                 key={entry.category}
-                className="rounded-lg border border-hair p-3 "
+                className="rounded-sm border border-hair p-3 "
               >
                 <dt className="text-xs text-muted ">
                   {CATEGORY_LABELS[entry.category] ?? entry.category}
@@ -183,7 +183,7 @@ export const DemoResults = React.forwardRef<HTMLDivElement, DemoResultsProps>(
             </div>
           ) : (
             <p
-              className="mt-3 rounded-lg border border-hair bg-paper p-4 text-sm text-muted "
+              className="mt-3 rounded-sm border border-hair bg-paper p-4 text-sm text-muted "
               role="status"
             >
               {aiNote ?? "AI review is temporarily unavailable."}{" "}

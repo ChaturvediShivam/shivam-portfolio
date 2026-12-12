@@ -165,7 +165,7 @@ export default async function ProjectPage({ params }: PageProps) {
               {project.stack.map((tech) => (
                 <li
                   key={tech}
-                  className="rounded-md bg-paper border border-hair px-3 py-1.5 text-sm text-muted "
+                  className="rounded-sm bg-paper border border-hair px-3 py-1.5 text-sm text-muted "
                 >
                   {tech}
                 </li>

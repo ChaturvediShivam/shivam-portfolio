@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 
 const CONTAINER = "max-w-3xl mx-auto px-6";
 const BTN =
-  "group inline-flex items-center justify-center gap-2 px-6 py-3 min-h-12 text-sm font-semibold rounded-lg transition-all duration-200 ease-calm active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2";
+  "group inline-flex items-center justify-center gap-2 px-6 py-3 min-h-12 text-sm font-semibold rounded-sm transition-all duration-200 ease-calm active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2";
 
 const THEMES = [
   "Founder stories, told short",
@@ -102,7 +102,7 @@ export default function WhoAskedPage() {
             {THEMES.map((theme) => (
               <li
                 key={theme}
-                className="rounded-lg border border-hair bg-surface px-5 py-4 text-sm font-medium text-ink "
+                className="rounded-sm border border-hair bg-surface px-5 py-4 text-sm font-medium text-ink "
               >
                 {theme}
               </li>
@@ -118,7 +118,7 @@ export default function WhoAskedPage() {
       {/* 3 · One door to the product. Not a pitch — the page it links to does that. */}
       <section className="py-20 md:py-24 bg-surface ">
         <div className={CONTAINER}>
-          <div className="rounded-xl border border-gold-line/25 bg-paper p-8 md:p-10">
+          <div className="rounded-sm border border-gold-line/25 bg-paper p-8 md:p-10">
             <h2 className="font-display text-2xl md:text-3xl font-medium tracking-[-0.02em] text-ink ">
               Have an idea?
             </h2>

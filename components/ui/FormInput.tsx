@@ -29,7 +29,7 @@ export const FormInput = ({ label, error, className, id, name, ...props }: FormI
         aria-invalid={!!error}
         aria-describedby={errorId}
         className={cn(
-          "w-full px-4 py-3 rounded-lg border border-hair  bg-paper  outline-none focus:ring-2 focus:ring-gold-line transition-all ",
+          "w-full px-4 py-3 rounded-sm border border-hair  bg-paper  outline-none focus:ring-2 focus:ring-gold-line transition-all ",
           error && "border-red-500 focus:ring-red-500",
           className
         )}
