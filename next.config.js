@@ -1,5 +1,14 @@
 const { withSentryConfig } = require("@sentry/nextjs");
 
+/**
+ * `next dev` evaluates modules with eval() (React Refresh, source maps), so the
+ * dev server cannot hydrate under a CSP without 'unsafe-eval' — every
+ * entrance animation stays stuck at its server-rendered opacity:0. Allow it
+ * ONLY when NODE_ENV is "development". Production and preview builds run with
+ * NODE_ENV=production, where this evaluates to "" and the header is unchanged.
+ */
+const DEV_UNSAFE_EVAL = process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   /**
@@ -37,13 +46,13 @@ const nextConfig = {
           value:
             "default-src 'self'; " +
             "img-src 'self' data: https:; " +
-            // No 'unsafe-eval'. The production bundle contains no `eval(` and no
-            // `new Function(` call site — webpack only needs eval for the dev
-            // server's hot reloading, which never reaches this header. Dropping
-            // it is what stops an injected string from becoming executable code;
+            // No 'unsafe-eval' in production. The production bundle contains no
+            // `eval(` and no `new Function(` call site — webpack only needs eval
+            // for the dev server (see DEV_UNSAFE_EVAL above, development only).
+            // Dropping it is what stops an injected string from becoming executable code;
             // 'unsafe-inline' has to stay until the inline hydration, theme and
             // JSON-LD scripts below carry a nonce, which is a separate change.
-            "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; " +
+            `script-src 'self' 'unsafe-inline'${DEV_UNSAFE_EVAL} https://challenges.cloudflare.com; ` +
             "style-src 'self' 'unsafe-inline'; " +
             "font-src 'self'; " +
             // *.sentry.io is the browser SDK's ingest host. Without it this CSP
