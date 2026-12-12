@@ -64,7 +64,7 @@ export default function Projects() {
                   )}
                 </div>
 
-                <dl className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs uppercase tracking-[0.12em] text-muted/70 ">
+                <dl className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs uppercase tracking-[0.12em] text-muted ">
                   <div className="flex gap-1.5">
                     <dt className="sr-only">Role</dt>
                     <dd>{project.role}</dd>
@@ -110,7 +110,7 @@ export default function Projects() {
                       // is not navigated away from; the in-app demo does not.
                       target={project.liveUrl.startsWith("http") ? "_blank" : undefined}
                       rel={project.liveUrl.startsWith("http") ? "noopener noreferrer" : undefined}
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-muted/80 hover:text-gold transition-colors duration-200"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-gold transition-colors duration-200"
                     >
                       {project.liveLabel}
                       <ExternalLink size={13} aria-hidden="true" />

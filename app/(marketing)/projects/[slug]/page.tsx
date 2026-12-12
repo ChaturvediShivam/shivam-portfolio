@@ -82,7 +82,7 @@ export default async function ProjectPage({ params }: PageProps) {
       <div className="max-w-3xl mx-auto px-6 py-20 md:py-28">
         <Link
           href="/#projects"
-          className="group inline-flex items-center gap-1.5 text-sm font-medium text-muted/80 hover:text-gold transition-colors duration-200"
+          className="group inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-gold transition-colors duration-200"
         >
           <ArrowLeft
             size={15}
@@ -100,7 +100,7 @@ export default async function ProjectPage({ params }: PageProps) {
             {project.tagline}
           </p>
 
-          <dl className="flex flex-wrap gap-x-8 gap-y-3 pt-2 text-xs uppercase tracking-[0.12em] text-muted/70 ">
+          <dl className="flex flex-wrap gap-x-8 gap-y-3 pt-2 text-xs uppercase tracking-[0.12em] text-muted ">
             <div>
               <dt className="sr-only">Role</dt>
               <dd>{project.role}</dd>
@@ -225,13 +225,13 @@ export default async function ProjectPage({ params }: PageProps) {
           <a
             href={SITE_CONFIG.resumeUrl}
             download="Shivam-Chaturvedi-CV.pdf"
-            className="text-sm font-medium text-muted/80 hover:text-gold transition-colors duration-200"
+            className="text-sm font-medium text-muted hover:text-gold transition-colors duration-200"
           >
             Download CV
           </a>
           <Link
             href="/#contact"
-            className="text-sm font-medium text-muted/80 hover:text-gold transition-colors duration-200"
+            className="text-sm font-medium text-muted hover:text-gold transition-colors duration-200"
           >
             Get in touch
           </Link>

@@ -68,7 +68,7 @@ export default function AIResearch() {
                   <div className="flex items-center justify-center w-11 h-11 rounded-sm border border-hair bg-paper/60 text-ink ">
                     <StepIcon size={20} strokeWidth={1.75} />
                   </div>
-                  <span className="text-xs tabular-nums tracking-[0.2em] text-muted/70 ">
+                  <span className="text-xs tabular-nums tracking-[0.2em] text-muted ">
                     {String(step.step).padStart(2, "0")}
                   </span>
                 </div>

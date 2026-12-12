@@ -328,7 +328,7 @@ function Flow({ steps, emphasis }: { steps: string[]; emphasis: boolean }) {
             {step}
           </span>
           {idx < steps.length - 1 && (
-            <ArrowRight size={14} aria-hidden="true" className="text-muted/60 " />
+            <ArrowRight size={14} aria-hidden="true" className="text-muted " />
           )}
         </li>
       ))}

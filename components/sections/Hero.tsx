@@ -78,7 +78,7 @@ export default function Hero() {
                 and AI is the qualifier that follows it. */}
             <motion.h1
               variants={fadeUp}
-              className="mt-10 text-[1.875rem] sm:text-[2.25rem] md:text-[2.75rem] lg:text-[3.25rem] font-semibold tracking-[-0.02em] leading-[1.15] text-ink max-w-[42rem] lg:max-w-none text-balance"
+              className="font-display mt-10 text-[1.875rem] sm:text-[2.25rem] md:text-[2.75rem] lg:text-[3.25rem] font-medium tracking-[-0.02em] leading-[1.15] text-ink max-w-[42rem] lg:max-w-none text-balance"
             >
               Strategic <span className="text-gold">Research &amp; Intelligence</span>,{" "}
               <br className="hidden md:block" />
@@ -88,7 +88,7 @@ export default function Hero() {
             {/* Subheadline — reduced weight to sharpen headline dominance. */}
             <motion.p
               variants={fadeUp}
-              className="mt-6 text-sm md:text-base text-muted/80 max-w-xl leading-relaxed font-light text-pretty"
+              className="mt-6 text-sm md:text-base text-muted max-w-xl leading-relaxed text-pretty"
             >
               {HERO_CONTENT.subheadline}
             </motion.p>
@@ -143,7 +143,7 @@ export default function Hero() {
                   href={cta.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-muted/70 hover:text-gold transition-colors duration-200"
+                  className="group mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-gold transition-colors duration-200"
                 >
                   {Icon && <Icon size={15} />}
                   {cta.text}
@@ -203,10 +203,10 @@ export default function Hero() {
                   variants={metricIn}
                   className="text-center px-2 sm:px-4 md:border-l border-hair md:first:border-l-0"
                 >
-                  <p className="text-2xl md:text-[2.5rem] font-semibold text-ink tracking-tight tabular-nums leading-none">
+                  <p className="font-display text-2xl md:text-[2.5rem] font-medium text-ink tracking-tight tabular-nums leading-none">
                     {metric.value}
                   </p>
-                  <p className="mt-4 text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.16em] text-muted/70 font-medium">
+                  <p className="mt-4 text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.16em] text-muted font-medium">
                     {metric.label}
                   </p>
                 </motion.div>
