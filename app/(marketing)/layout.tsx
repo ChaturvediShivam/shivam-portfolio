@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Fraunces } from "next/font/google";
 
 import "../globals.css";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
@@ -10,7 +10,9 @@ import AuthFragmentRescue from "@/components/auth/AuthFragmentRescue";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE_CONFIG, KNOWS_ABOUT } from "@/constants";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+// Display serif for headlines only — two static weights keeps the payload small.
+const fraunces = Fraunces({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-display", display: "swap" });
 
 /**
  * The social share card.
@@ -81,7 +83,7 @@ export default function MarketingLayout({
           }}
         />
       </head>
-      <body className={inter.className}>
+      <body className={`${inter.variable} ${fraunces.variable} site font-body antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <AuthFragmentRescue />
           <Navbar />

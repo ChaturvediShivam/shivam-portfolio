@@ -26,3 +26,32 @@
     @apply max-w-7xl mx-auto px-6 py-24 md:py-32;
   }
 }
+
+/* ---- Marketing theme (gold editorial) -------------------------------------
+   Scoped to `.site` (set on the marketing <body>) so admin/auth, which share
+   this stylesheet, keep their own look. Values are space-separated RGB so
+   Tailwind can apply opacity. Contrast (WCAG): ink 16:1, muted 6.7:1,
+   gold text 5.9:1 on paper (light) / 8.6:1 (dark); gold-line is for graphics
+   only (3.6:1 light). */
+.site {
+  --paper: 250 246 236;      /* #FAF6EC */
+  --surface: 255 253 247;    /* #FFFDF7 */
+  --ink: 28 24 18;           /* #1C1812 */
+  --muted: 94 86 74;         /* #5E564A */
+  --gold: 122 90 28;         /* #7A5A1C  bronze — text */
+  --gold-line: 160 124 44;   /* #A07C2C  lines, icons, dot */
+  --hair: 228 220 200;       /* #E4DCC8 */
+  background-color: rgb(var(--paper));
+  color: rgb(var(--ink));
+}
+.dark .site {
+  --paper: 15 13 10;         /* #0F0D0A */
+  --surface: 23 20 15;       /* #17140F */
+  --ink: 242 237 227;        /* #F2EDE3 */
+  --muted: 163 155 139;      /* #A39B8B */
+  --gold: 201 169 97;        /* #C9A961  champagne */
+  --gold-line: 201 169 97;
+  --hair: 44 39 30;          /* #2C271E */
+}
+.site ::selection { background: rgb(var(--gold-line) / 0.3); }
+.site :focus-visible { outline: 2px solid rgb(var(--gold-line)); outline-offset: 3px; }

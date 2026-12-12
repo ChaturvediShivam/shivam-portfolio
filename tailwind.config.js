@@ -8,7 +8,22 @@ module.exports = {
   darkMode: "class",
   theme: {
     extend: {
+      fontFamily: {
+        // Marketing-site type pair; both are exposed as CSS variables by
+        // app/(marketing)/layout.tsx, so admin/auth (which don't set them) are unaffected.
+        display: ["var(--font-display)", "Georgia", "serif"],
+        body: ["var(--font-body)", "system-ui", "sans-serif"],
+      },
       colors: {
+        // Marketing theme tokens — CSS variables defined under `.site` in globals.css,
+        // switched by the `.dark` class. Admin/auth never render `.site`.
+        paper: "rgb(var(--paper) / <alpha-value>)",
+        surface: "rgb(var(--surface) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        muted: "rgb(var(--muted) / <alpha-value>)",
+        gold: "rgb(var(--gold) / <alpha-value>)",
+        "gold-line": "rgb(var(--gold-line) / <alpha-value>)",
+        hair: "rgb(var(--hair) / <alpha-value>)",
         consulting: {
           navy: {
             DEFAULT: "#0A192F",
