@@ -62,7 +62,7 @@ function Node({
   open: boolean;
   onToggle: () => void;
 }) {
-  const [hot, setHot] = useState(false); // hover or keyboard focus (group-hover: variants do not compile in this Tailwind build)
+  const [hot, setHot] = useState(false); // hover or keyboard focus; the tooltip is a sibling-state, not a CSS-only group-hover
   const stage = STAGES[index];
   const at = index / (STAGES.length - 1);
   const opacity = useTransform(progress, [Math.max(0, at - 0.14), at + 0.001], [0.35, 1]);
