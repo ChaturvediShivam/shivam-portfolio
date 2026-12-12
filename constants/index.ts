@@ -655,6 +655,22 @@ export const RESEARCH_NOTES = [
 ];
 
 /**
+ * Notch for Mac — a slim card on the homepage with no /projects page. Every
+ * word is the CV's own ("Notch for Mac — AI Productivity App", 2026); there is
+ * no write-up to hang a detail page on, and none is invented here. The repo is
+ * public (checked), so it is the card's one link.
+ */
+export const NOTCH_PROJECT = {
+  name: "Notch for Mac",
+  tagline: "AI Productivity App",
+  period: "2026",
+  summary:
+    "Native macOS app (Swift, SwiftUI) that turns the MacBook notch into a productivity hub with 20 tool tabs. Real-time bilingual (Hindi/English) meeting transcription with Claude-generated notes; integrated Claude via the Claude Code CLI and the Anthropic API.",
+  stack: ["Swift", "SwiftUI", "Claude Code CLI", "Anthropic API"],
+  repoUrl: "https://github.com/ChaturvediShivam/notch-for-mac",
+} as const;
+
+/**
  * Build projects — the portfolio's evidence for the AI and product-building
  * capability that sits alongside the research work, not above it.
  *

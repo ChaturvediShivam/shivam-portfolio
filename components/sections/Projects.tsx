@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ExternalLink, Sparkles } from "lucide-react";
-import { PROJECTS } from "@/constants";
+import { PROJECTS, NOTCH_PROJECT } from "@/constants";
 import { itemReveal, gridDelay } from "@/lib/motion";
 import { Card } from "@/components/ui/Card";
 
@@ -120,6 +120,30 @@ export default function Projects() {
               </Card>
             </motion.div>
           ))}
+
+          {/* Slim card: CV wording only, no detail page. */}
+          <motion.div {...itemReveal(reduce, gridDelay(PROJECTS.length, 2))} className="lg:col-span-2">
+            <Card className="flex flex-col gap-6 p-8 md:flex-row md:items-start md:justify-between md:p-10">
+              <div className="max-w-2xl space-y-3">
+                <h3 className="font-display text-2xl font-medium tracking-[-0.01em] text-ink">
+                  {NOTCH_PROJECT.name}
+                  <span className="ml-3 text-sm font-normal text-muted">{NOTCH_PROJECT.period}</span>
+                </h3>
+                <p className="text-sm text-muted">{NOTCH_PROJECT.tagline}</p>
+                <p className="text-[15px] leading-relaxed text-ink">{NOTCH_PROJECT.summary}</p>
+                <p className="text-xs uppercase tracking-[0.12em] text-muted">{NOTCH_PROJECT.stack.join(" · ")}</p>
+              </div>
+              <a
+                href={NOTCH_PROJECT.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-muted transition-colors duration-200 hover:text-gold"
+              >
+                View on GitHub
+                <ExternalLink size={13} aria-hidden="true" />
+              </a>
+            </Card>
+          </motion.div>
         </div>
       </div>
     </section>
