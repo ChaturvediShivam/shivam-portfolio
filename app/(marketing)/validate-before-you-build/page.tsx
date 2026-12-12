@@ -477,7 +477,7 @@ export default function ValidateBeforeYouBuildPage() {
               >
                 <span
                   aria-hidden="true"
-                  className="absolute -top-[5px] left-0 lg:[li:not(:first-child)>&]:left-6 h-2.5 w-2.5 rounded-full bg-gold-line ring-4 ring-ink "
+                  className="absolute -top-[5px] left-0 lg:[li:not(:first-child)>&]:left-6 h-2.5 w-2.5 rounded-full bg-gold-line ring-4 ring-surface "
                 />
                 <p className="text-xs tracking-[0.16em] text-gold">{stage.n}</p>
                 <h3 className="font-display mt-3 text-sm font-medium uppercase tracking-[0.16em] text-ink">

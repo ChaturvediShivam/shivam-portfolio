@@ -176,7 +176,7 @@ export function DemoWorkspace({ siteKey }: { siteKey: string | null }) {
           onClick={analyze}
           disabled={busy || awaitingChallenge}
           aria-busy={busy}
-          className="rounded-sm bg-gold-line px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+          className="rounded-sm bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {busy ? "Analyzing…" : phase === "error" ? "Try again" : "Analyze resume"}
         </button>
