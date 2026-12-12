@@ -18,7 +18,7 @@ export default function Footer() {
               </p>
               <span aria-hidden="true" className="h-4 w-px bg-muted " />
               <span className="text-xs uppercase tracking-widest text-muted ">
-                Research & Intelligence
+                Research & AI
               </span>
             </div>
             <p className="text-muted max-w-sm leading-relaxed">

@@ -116,7 +116,7 @@ const Navbar = () => {
           </Link>
           <div className="h-4 w-px bg-hair mx-2 hidden lg:block" />
           <span className="hidden whitespace-nowrap lg:block text-xs uppercase tracking-widest text-muted ">
-            Research & Intelligence
+            Research & AI
           </span>
         </motion.div>
 
