@@ -84,8 +84,12 @@
 }
 /* In pinned mode the sticky frame is short; the heading block gives up its section padding. */
 @media (min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
-  .site .hs-head { padding-top: 0; padding-bottom: 0; }
-  .site .hs-head p { display: none; }
+  .site .hs-head {
+    padding-top: 0; padding-bottom: 0; max-width: none;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 3rem;
+  }
+  .site .hs-head > * { margin: 0; }
+  .site .hs-head p { max-width: 26rem; font-size: 0.95rem; }
   .site .hs-head h2 { font-size: 2.5rem; }
 }
 @media not all and (min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {

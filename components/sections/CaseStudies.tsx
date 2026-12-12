@@ -110,19 +110,21 @@ export default function CaseStudies() {
       <div ref={outerRef} className="hs-outer">
         <div className="hs-sticky">
           <div className="mx-auto w-full max-w-7xl px-6">
-            <motion.div {...headingReveal(reduce)} className="max-w-2xl space-y-4 py-16 md:py-20 hs-head">
-              <div className="flex items-center gap-4">
-                <span aria-hidden="true" className="h-px w-10 bg-gold-line" />
-                <span className="text-xs font-medium uppercase tracking-[0.16em] text-gold">
-                  Strategic Impact
-                </span>
+            <motion.div {...headingReveal(reduce)} className="hs-head max-w-2xl space-y-4 py-16 md:py-20">
+              <div className="space-y-4">
+                <div className="flex items-center gap-4">
+                  <span aria-hidden="true" className="h-px w-10 bg-gold-line" />
+                  <span className="text-xs font-medium uppercase tracking-[0.16em] text-gold">
+                    Strategic Impact
+                  </span>
+                </div>
+                <h2
+                  id="case-studies-heading"
+                  className="font-display text-4xl font-medium leading-[1.1] tracking-[-0.02em] text-ink md:text-5xl"
+                >
+                  Case Study Highlights
+                </h2>
               </div>
-              <h2
-                id="case-studies-heading"
-                className="font-display text-4xl font-medium leading-[1.1] tracking-[-0.02em] text-ink md:text-5xl"
-              >
-                Case Study Highlights
-              </h2>
               <p className="text-base leading-relaxed text-muted md:text-lg">
                 Turning careful analysis into practical business outcomes through structured research.
               </p>
