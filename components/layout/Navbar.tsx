@@ -101,7 +101,7 @@ const Navbar = () => {
         <div
           className={`mx-auto flex justify-between items-center transition-all duration-300 ease-calm ${
  scrolled
- ? `max-w-5xl rounded-full border border-hair/70  bg-surface/80  backdrop-blur-md px-6 py-3 ${ELEVATION_FLOATING}`
+ ? `max-w-5xl rounded-full border border-hair/70  bg-surface/95 backdrop-blur-md px-6 py-3 ${ELEVATION_FLOATING}`
               : 'max-w-7xl px-2 py-2'
           }`}
         >

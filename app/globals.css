@@ -115,6 +115,8 @@
   }
   .site nav, .site footer:not(.work-article footer), .no-print, .site > div[class*="fixed"], .site button[aria-label*="top" i] { display: none !important; }
   html, body { background: #fff !important; color-scheme: light !important; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .work-article svg path { stroke-dashoffset: 0 !important; stroke-dasharray: none !important; }
   .work-page { padding: 0 !important; background: #fff !important; }
   .work-article { max-width: none !important; padding: 0 !important; }
   .work-article { font-size: 11pt; }

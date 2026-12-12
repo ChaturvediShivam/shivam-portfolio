@@ -1,3 +1,4 @@
+import { DrawArrow, Grow, Reveal, RevealRow } from "@/components/work/Reveal";
 import type { Block, Finding, Link as L, Piece } from "@/constants/independent-analysis";
 
 /**
@@ -66,9 +67,7 @@ export function CodeMismatch({ m }: { m: NonNullable<Finding["mismatch"]> }) {
   return (
     <div className="my-4 flex flex-col items-stretch gap-2 sm:flex-row sm:items-stretch" role="group" aria-label="Code mismatch">
       <Cell c={m.from} />
-      <span aria-hidden className="self-center text-xl text-gold-line sm:px-1 rotate-90 sm:rotate-0">
-        →
-      </span>
+      <DrawArrow className="self-center text-gold-line sm:mx-1 rotate-90 sm:rotate-0" />
       <Cell c={m.to} bad />
     </div>
   );
@@ -76,25 +75,27 @@ export function CodeMismatch({ m }: { m: NonNullable<Finding["mismatch"]> }) {
 
 function FindingCard({ f, withEvidence }: { f: Finding; withEvidence: boolean }) {
   return (
-    <article className={`border-l-4 pl-5 break-inside-avoid ${SEVERITY_RULE[f.severity]}`}>
-      <h3 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-display text-xl font-medium text-ink md:text-2xl">
+    <Reveal className={`scroll-mt-28 border-l-4 pl-5 break-inside-avoid ${SEVERITY_RULE[f.severity]}`}>
+      <article id={`finding-${f.n}`} className="scroll-mt-28">
+      <h2 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-display text-xl font-medium text-ink md:text-2xl">
         <span className="text-gold">{f.n}</span>
         {f.title}
         <SeverityChip level={f.severity} />
-      </h3>
+      </h2>
       <dl className="mt-4 space-y-3 text-[15px] leading-relaxed">
-        {f.rows.map((r) => (
-          <div key={r.label} className="grid gap-1 sm:grid-cols-[8.5rem_1fr] sm:gap-4">
+        {f.rows.map((r, i) => (
+          <Reveal key={r.label} delay={0.05 + i * 0.05} className="grid gap-1 sm:grid-cols-[8.5rem_1fr] sm:gap-4">
             <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted sm:pt-1">{r.label}</dt>
             <dd className="text-ink">
               <Rich text={r.text} />
             </dd>
-          </div>
+          </Reveal>
         ))}
       </dl>
       {f.mismatch && <CodeMismatch m={f.mismatch} />}
       {withEvidence && <p className="mt-3 text-xs text-gold">Evidence: {f.evidence} (screenshots in the PDF)</p>}
-    </article>
+      </article>
+    </Reveal>
   );
 }
 
@@ -113,13 +114,17 @@ export function Findings({ items, withEvidence }: { items: Finding[]; withEviden
             </tr>
           </thead>
           <tbody>
-            {items.map((f) => (
-              <tr key={f.n} className="border-b border-hair align-top">
+            {items.map((f, i) => (
+              <RevealRow key={f.n} delay={i * 0.08} className="border-b border-hair align-top">
                 <td className="py-3 pr-3 text-muted">{Number(f.n)}</td>
-                <td className="py-3 pr-4 text-ink">{f.summary}</td>
+                <td className="py-3 pr-4 text-ink">
+                  <a href={`#finding-${f.n}`} className="underline decoration-hair underline-offset-4 hover:decoration-gold-line">
+                    {f.summary}
+                  </a>
+                </td>
                 <td className="py-3 pr-3"><SeverityChip level={f.severity} /></td>
                 <td className="py-3 text-ink">{f.profile}</td>
-              </tr>
+              </RevealRow>
             ))}
           </tbody>
         </table>
@@ -152,15 +157,17 @@ function Bars({ b }: { b: Extract<Block, { t: "bars" }> }) {
       <div className="grid grid-cols-[6.5rem_1fr] items-center gap-x-3 gap-y-5 text-sm sm:grid-cols-[10rem_1fr]">
         <span className="text-ink">India, installed (Aug 2026)</span>
         <div className="flex items-center gap-3">
-          <div className="h-7 bg-ink/70 [print-color-adjust:exact]" style={{ width: "calc(100% - 3.5rem)" }} role="img" aria-label="1,570 MW" />
+          <div style={{ width: "calc(100% - 3.5rem)" }}><Grow className="h-7 w-full bg-ink/70 [print-color-adjust:exact]" label="1,570 MW" /></div>
           <span className="font-semibold text-ink">1,570</span>
         </div>
         <span className="text-ink">Hyderabad, announced</span>
         <div>
           <div className="flex items-center gap-3">
-            <div className="flex h-7 gap-px" style={{ width: `calc((100% - 3.5rem) * ${1550 / INDIA_MW})` }} role="img" aria-label="About 1,550 MW in total: TCS HyperVault 1,000, Tillman 300, Blackstone 150, Ursa 100">
+            <div className="flex h-7 gap-px" style={{ width: `calc((100% - 3.5rem) * ${1550 / INDIA_MW})` }}>
               {HYD.map((s) => (
-                <div key={s.name} className={`${s.cls} [print-color-adjust:exact]`} style={{ width: `${(s.mw / 1550) * 100}%` }} />
+                <div key={s.name} className="h-full" style={{ width: `${(s.mw / 1550) * 100}%` }}>
+                  <Grow className={`h-full ${s.cls} [print-color-adjust:exact]`} delay={0.08} label={`${s.name} ${s.mw} MW`} />
+                </div>
               ))}
             </div>
             <span className="font-semibold text-ink">~1,550</span>
