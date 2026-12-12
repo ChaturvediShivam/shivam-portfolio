@@ -101,3 +101,24 @@
 @media (prefers-reduced-motion: no-preference) {
   .site .page-fade { animation: page-fade 200ms ease-out both; }
 }
+
+/* ---- Print (independent-analysis PDFs) -------------------------------------
+   Browsers drop backgrounds when printing, so dark-mode tokens would leave
+   pale ink on white paper. Force the light tokens, hide site chrome. */
+@page { size: A4; margin: 16mm 15mm; }
+@media print {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .dark .site, .site {
+    --paper: 255 255 255; --surface: 255 255 255; --ink: 28 24 18; --muted: 94 86 74;
+    --gold: 122 90 28; --gold-line: 160 124 44; --hair: 214 206 186;
+    background: #fff; color: rgb(28 24 18);
+  }
+  .site nav, .site footer:not(.work-article footer), .no-print, .site > div[class*="fixed"], .site button[aria-label*="top" i] { display: none !important; }
+  html, body { background: #fff !important; color-scheme: light !important; }
+  .work-page { padding: 0 !important; background: #fff !important; }
+  .work-article { max-width: none !important; padding: 0 !important; }
+  .work-article { font-size: 11pt; }
+  .work-article a { text-decoration: none; }
+  .work-article .overflow-x-auto { overflow: visible !important; }
+  .work-article table { min-width: 0 !important; }
+}
