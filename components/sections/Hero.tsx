@@ -25,9 +25,9 @@ export default function Hero() {
   const ease = EASE_CALM;
 
   const fadeUp: Variants = reduce
-    ? { hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.3 } } }
+    ? { hidden: { opacity: 0.01 }, show: { opacity: 1, transition: { duration: 0.3 } } }
     : {
-        hidden: { opacity: 0, y: 12 },
+        hidden: { opacity: 0.01, y: 12 },
         show: { opacity: 1, y: 0, transition: { duration: 0.36, ease } },
       };
 

@@ -73,9 +73,14 @@ function Node({
 
   const inner = (
     <>
-      <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold-line bg-paper font-display text-base text-ink">
+      {/* Only the marker dims until the line reaches it: label text stays at full
+          contrast (a dimmed label fails WCAG AA). */}
+      <motion.span
+        style={{ opacity }}
+        className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold-line bg-paper font-display text-base text-ink"
+      >
         {index + 1}
-      </span>
+      </motion.span>
       <span className="block pt-1.5 font-display text-xl leading-snug text-ink md:mt-4 md:max-w-[10rem] md:pt-0 md:text-lg">
         {stage.label}
       </span>
@@ -83,8 +88,7 @@ function Node({
   );
 
   return (
-    <motion.li
-      style={{ opacity }}
+    <li
       onMouseEnter={() => setHot(true)}
       onMouseLeave={() => setHot(false)}
       onFocus={() => setHot(true)}
@@ -118,7 +122,7 @@ function Node({
           <span className="mt-1 block">{stage.tip.body}</span>
         </span>
       )}
-    </motion.li>
+    </li>
   );
 }
 
