@@ -6,13 +6,9 @@ export const SITE_CONFIG = {
   // Research and intelligence are the identity; AI is the multiplier on top of
   // them. Stated in that order deliberately — the experience happened in that
   // order, and reversing it would describe a different person.
-  //
-  // NOTE: the CV PDF header still reads "AI Application Engineer | Strategic
-  // Research & AI" and states 4+ years. Site and CV disagree until one is
-  // updated — see the handover note.
-  title: "Shivam Chaturvedi | Strategic Research & Intelligence, Powered by AI",
+  title: "Shivam Chaturvedi | Research & AI Analyst | Market Intelligence + AI Applications",
   description:
-    "Shivam Chaturvedi — strategic research and intelligence professional with 4+ years across market research, competitive intelligence, business analysis and AML/KYC research, now combining that foundation with AI, LLM applications, automation and practical product development.",
+    "Research analyst with 4+ years of experience in market and competitive intelligence, business analysis and AML/KYC due diligence, who also builds AI tools for research workflows.",
   // The single canonical production origin. `www` is what the deployment
   // actually serves — the apex 308-redirects to it — so every canonical signal
   // (metadataBase, og:url, JSON-LD, sitemap, robots) has to name this exact
@@ -102,17 +98,17 @@ export const NAV_LINKS = [
 ];
 
 export const HERO_CONTENT = {
-  badge: "Strategic Research & Intelligence, Powered by AI",
-  headline: "Strategic Research & Intelligence, Powered by AI.",
+  badge: "Research & AI Analyst · Market Intelligence + AI Applications",
+  headline: "Research analyst who builds AI tools for research work.",
   subheadline:
-    "I turn market, competitive, and business data into actionable insights using AI-assisted research, automation, and analytical workflows.",
+    "4+ years in market and competitive intelligence, business analysis and AML/KYC due diligence: 40+ research engagements and 100+ intelligence reports.",
   /**
    * The credibility line sits directly under the subheadline. Research is the
    * foundation and AI is the multiplier — stated in that order, because that is
    * the order the experience actually happened in.
    */
   credibility:
-    "4+ years across market research, competitive intelligence, business analysis and intelligence research — now combined with AI, automation and applied product development.",
+    "I've built three AI apps end to end: a live resume-scoring tool, a full-stack career platform and a native macOS app. I start from the business problem and check every AI output against its source.",
   ctas: [
     {
       text: "View My Work",

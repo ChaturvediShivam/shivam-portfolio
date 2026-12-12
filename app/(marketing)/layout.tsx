@@ -31,7 +31,7 @@ const OG_IMAGE = {
   url: `${SITE_CONFIG.url}/og-image.png`,
   width: 1200,
   height: 630,
-  alt: `${SITE_CONFIG.name} — Strategic Research & Intelligence, Powered by AI`,
+  alt: `${SITE_CONFIG.name} — Research & AI Analyst | Market Intelligence + AI Applications`,
   type: "image/png",
 };
 
@@ -60,7 +60,7 @@ const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: SITE_CONFIG.name,
-  jobTitle: "Strategic Research & Intelligence Analyst",
+  jobTitle: "Research & AI Analyst",
   description: SITE_CONFIG.description,
   url: SITE_CONFIG.url,
   sameAs: [SITE_CONFIG.linkedin],

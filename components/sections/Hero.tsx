@@ -73,16 +73,16 @@ export default function Hero() {
               </span>
             </motion.div>
 
-            {/* Headline — two editorial lines (md+). "Research & Intelligence"
-                carries the accent, not "AI": the accent marks the core identity,
-                and AI is the qualifier that follows it. */}
+            {/* Headline — two editorial lines (md+). "Research analyst" carries the
+                accent: the accent marks the core identity, and building AI tools
+                is what that analyst does. */}
             <motion.h1
               variants={fadeUp}
               className="font-display mt-10 text-[1.875rem] sm:text-[2.25rem] md:text-[2.75rem] lg:text-[3.25rem] font-medium tracking-[-0.02em] leading-[1.15] text-ink max-w-[42rem] lg:max-w-none text-balance"
             >
-              Strategic <span className="text-gold">Research &amp; Intelligence</span>,{" "}
+              <span className="text-gold">Research analyst</span> who builds{" "}
               <br className="hidden md:block" />
-              Powered by <span className="text-gold">AI</span>.
+              AI tools for research work.
             </motion.h1>
 
             {/* Subheadline — reduced weight to sharpen headline dominance. */}
@@ -177,7 +177,7 @@ export default function Hero() {
                   // masked out: a blurred, desaturated copy of the same frame,
                   // revealed only away from the subject. No cutout, no matte.
                   src="/assets/profile-hero.jpg"
-                  alt="Shivam Chaturvedi — Strategic Research &amp; Intelligence, Powered by AI"
+                  alt="Shivam Chaturvedi — Research &amp; AI Analyst"
                   fill
                   sizes="(min-width: 1024px) 487px, (min-width: 640px) 448px, 90vw"
                   priority
