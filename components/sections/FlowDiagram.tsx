@@ -25,7 +25,7 @@ import { headingReveal } from "@/lib/motion";
  * diagram renders fully drawn with the dot parked at the end.
  *
  * Tooltips reuse text that already lives in constants/index.ts; nothing here is
- * new copy beyond the five stage labels.
+ * new copy beyond the five stage labels. Stage 5 intentionally has no tooltip.
  */
 
 const synth = RESEARCH_OS[4]; // "Synthesize"
@@ -46,10 +46,9 @@ const STAGES: { label: string; tip?: { title: string; body: string } }[] = [
     label: "AI Application",
     tip: { title: PROJECTS[0].name, body: PROJECTS[0].tagline },
   },
-  {
-    label: "Product / System",
-    tip: { title: PROJECTS[1].name, body: PROJECTS[1].tagline },
-  },
+  // No existing copy in constants/index.ts describes a product/system that fits this stage
+  // (Validate Before You Build has only its URLs there), so it carries no tooltip.
+  { label: "Product / System" },
 ];
 
 function Node({
