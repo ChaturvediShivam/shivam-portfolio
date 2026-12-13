@@ -214,7 +214,9 @@ Feature flags (`FEATURE_*`) default off. Turn on only what you are working on.
 - **Jobs:** [`drain-jobs.yml`](.github/workflows/drain-jobs.yml) calls
   `/api/jobs/run` every 5 minutes (best effort; handlers are idempotent).
 - **Database:** Vercel does not run migrations. Apply `supabase/migrations/`
-  separately (Supabase CLI or SQL editor); migrations are additive.
+  separately with `supabase db push` so the recorded version matches the file
+  name (see [migration conventions](docs/database/DATABASE_GUIDE.md#migration-conventions));
+  migrations are additive.
 - Runbook: [`docs/operations/RUNBOOK.md`](docs/operations/RUNBOOK.md).
 
 ---

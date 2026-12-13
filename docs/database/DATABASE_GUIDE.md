@@ -271,9 +271,19 @@ single-admin phase; revisit when multi-user lands.
    reviewed migration dedicated to that change.
 3. **File naming:** `supabase/migrations/<UTC timestamp>_<slug>.sql`
    (`YYYYMMDDHHMMSS`).
-4. **Apply out of band.** Run via the Supabase SQL Editor or CLI; Vercel does not
-   run migrations. Because migrations are additive/idempotent, apply order
-   relative to a deploy is not fragile.
+4. **Apply out of band, with the version matching the file.** Vercel does not
+   run migrations. Apply with `supabase db push` (after `supabase link` to the
+   right project ref): it records the filename's version in
+   `supabase_migrations.schema_migrations`, so history and repo agree. Do **not**
+   use the Supabase MCP `apply_migration` tool or the SQL Editor for a repo
+   migration: `apply_migration` records its own timestamp as the version, and
+   the SQL Editor records none. Either way the *Supabase Preview* check on
+   GitHub fails with "Remote migration versions not found in local migrations
+   directory" (this happened on the merge of PR #23). If a migration was applied
+   that way anyway, make the repo match the database, never the reverse: rename
+   the file to the version shown by `supabase migration list` (or the MCP
+   `list_migrations`), content unchanged. Because migrations are
+   additive/idempotent, apply order relative to a deploy is not fragile.
 5. **Verify after apply:** table/column existence (REST or SQL), and — where
    possible — object counts via `pg_tables` / `pg_type` / `pg_indexes` /
    `pg_trigger` / `pg_policies`.
