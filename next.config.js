@@ -1,4 +1,4 @@
-const { withSentryConfig } = require("@sentry/nextjs");
+const { withSentryConfig } = require("@sentry/nextjs/config");
 
 /**
  * `next dev` evaluates modules with eval() (React Refresh, source maps), so the

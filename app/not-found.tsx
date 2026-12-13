@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { inter } from "./fonts";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -47,7 +47,6 @@ export const metadata: Metadata = {
     "The page you were looking for could not be found. Return to the homepage to explore projects, case studies, and engineering work.",
 };
 
-const inter = Inter({ subsets: ["latin"] });
 
 /**
  * The routes actually worth offering someone who landed somewhere wrong.
