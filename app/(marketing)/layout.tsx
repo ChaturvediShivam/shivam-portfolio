@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Fraunces } from "next/font/google";
+import { inter, fraunces } from "../fonts";
 
 import "../globals.css";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
@@ -10,10 +10,6 @@ import MotionProvider from "@/components/motion/MotionProvider";
 import AuthFragmentRescue from "@/components/auth/AuthFragmentRescue";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE_CONFIG, KNOWS_ABOUT } from "@/constants";
-
-const inter = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-// Display serif for headlines only — two static weights keeps the payload small.
-const fraunces = Fraunces({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-display", display: "swap" });
 
 /**
  * The social share card.
