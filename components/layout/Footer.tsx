@@ -68,7 +68,10 @@ export default function Footer() {
 
         <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-hair gap-4">
           <p className="text-xs text-muted ">
-            © {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.
+            © {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.{" "}
+            <Link href="/privacy" className="underline underline-offset-2 hover:text-gold transition-colors duration-200 ease-calm">
+              Privacy
+            </Link>
           </p>
           <Link
             href={SITE_CONFIG.linkedin}
