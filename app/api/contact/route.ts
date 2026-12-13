@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { createServiceClient } from "@/lib/supabase/service";
-import { isRateLimited } from "@/lib/rateLimit";
+import { hasPriorInquiry, isIpRateLimited, isRateLimited, recordIpAttempt } from "@/lib/rateLimit";
 import { logActivity } from "@/lib/inquiries";
 
 // Environment configuration
@@ -23,6 +23,37 @@ interface ContactPayload {
   token: string;
 }
 
+/** The form's fields add up to well under 6 KB; this only stops oversized bodies early. */
+const MAX_BODY_BYTES = 32 * 1024;
+/** Outbound calls must not hold the function open if a provider hangs. */
+const EXTERNAL_TIMEOUT_MS = 8_000;
+
+/**
+ * Resend's SDK takes no abort signal, so the call is raced against a timer.
+ * A timeout is reported the same way as a provider error: the inquiry is already
+ * stored, so the visitor is told delivery failed and the lead is not lost.
+ */
+async function sendWithTimeout(
+  send: () => Promise<{ error: unknown }>,
+): Promise<{ error: unknown }> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      send(),
+      new Promise<{ error: unknown }>((resolve) => {
+        timer = setTimeout(() => resolve({ error: { message: "timed out" } }), EXTERNAL_TIMEOUT_MS);
+      }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function visitorAddress(request: NextRequest): string | null {
+  const forwarded = request.headers?.get("x-forwarded-for")?.split(",")[0]?.trim();
+  return forwarded || request.headers?.get("x-real-ip") || null;
+}
+
 function sanitize(input: unknown, maxLength = 4000): string {
   if (typeof input !== "string") return "";
   return input.trim().slice(0, maxLength);
@@ -37,22 +68,20 @@ function escapeHtml(input: string): string {
     .replace(/'/g, "&#039;");
 }
 
-async function verifyTurnstile(token: string): Promise<boolean> {
-  if (!TURNSTILE_SECRET) {
-    console.warn("CLOUDFLARE_TURNSTILE_SECRET_KEY is not set; skipping Turnstile verification.");
-    return true;
-  }
+async function verifyTurnstile(token: string, ip: string | null): Promise<boolean> {
+  if (!TURNSTILE_SECRET) return false;
 
   try {
+    const body = new URLSearchParams({ secret: TURNSTILE_SECRET, response: token });
+    if (ip) body.set("remoteip", ip);
     const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({
-        secret: TURNSTILE_SECRET,
-        response: token,
-      }),
+      body,
+      signal: AbortSignal.timeout(EXTERNAL_TIMEOUT_MS),
     });
 
+    if (!response.ok) return false;
     const data = await response.json();
     return data.success === true;
   } catch (err) {
@@ -107,14 +136,14 @@ async function sendNotificationEmail(params: {
     <p>${escapeHtml(message).replace(/\n/g, "<br />")}</p>
   `;
 
-  const { error } = await resend.emails.send({
+  const { error } = await sendWithTimeout(() => resend.emails.send({
     from: FROM_EMAIL,
-    to: CONTACT_RECIPIENT,
+    to: CONTACT_RECIPIENT as string,
     replyTo: email,
     subject,
     text: textBody,
     html: htmlBody,
-  });
+  }));
 
   if (error) {
     console.error("Resend error (notification):", error);
@@ -130,7 +159,7 @@ async function sendAcknowledgementEmail(params: { name: string; email: string })
   }
 
   const { name, email } = params;
-  const { error } = await resend.emails.send({
+  const { error } = await sendWithTimeout(() => resend.emails.send({
     from: FROM_EMAIL,
     to: email,
     subject: "Your inquiry has been received",
@@ -140,7 +169,7 @@ async function sendAcknowledgementEmail(params: { name: string; email: string })
       <p>Thank you. Your inquiry has been received. I will respond within 24 hours.</p>
       <p>— Shivam Chaturvedi</p>
     `,
-  });
+  }));
 
   // The visitor's own confirmation is a courtesy, not a delivery guarantee —
   // its failure shouldn't fail the whole submission, since the inquiry is
@@ -153,7 +182,20 @@ async function sendAcknowledgementEmail(params: { name: string; email: string })
 
 export async function POST(request: NextRequest) {
   try {
-    const body = (await request.json()) as Partial<ContactPayload>;
+    if (Number(request.headers?.get("content-length")) > MAX_BODY_BYTES) {
+      return NextResponse.json({ error: "Message is too large." }, { status: 413 });
+    }
+
+    let parsed: unknown;
+    try {
+      parsed = await request.json();
+    } catch {
+      return NextResponse.json({ error: "Body must be JSON." }, { status: 400 });
+    }
+    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+      return NextResponse.json({ error: "Body must be a JSON object." }, { status: 400 });
+    }
+    const body = parsed as Partial<ContactPayload>;
 
     const name = sanitize(body.name, 200);
     const email = sanitize(body.email, 320).toLowerCase();
@@ -177,7 +219,11 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Turnstile is optional when the secret key is not configured
+    // Turnstile is the only thing between an anonymous script and the owner's
+    // inbox plus an outbound email to any address. In production a missing
+    // secret therefore refuses the request instead of waving it through; local
+    // development keeps the permissive path so the form works without Cloudflare.
+    const ip = visitorAddress(request);
     if (TURNSTILE_SECRET) {
       if (!token) {
         return NextResponse.json(
@@ -186,19 +232,41 @@ export async function POST(request: NextRequest) {
         );
       }
 
-      const isHuman = await verifyTurnstile(token);
+      const isHuman = await verifyTurnstile(token, ip);
       if (!isHuman) {
         return NextResponse.json(
           { error: "Security verification failed. Please try again." },
           { status: 403 }
         );
       }
+    } else if (process.env.NODE_ENV === "production") {
+      console.error("[CONTACT FORM] CLOUDFLARE_TURNSTILE_SECRET_KEY is not set; refusing in production.");
+      return NextResponse.json(
+        { error: "The contact form is temporarily unavailable." },
+        { status: 503 }
+      );
+    } else {
+      console.warn("CLOUDFLARE_TURNSTILE_SECRET_KEY is not set; skipping Turnstile verification.");
     }
 
     let inquiryId: string | null = null;
+    // The acknowledgement goes to whatever address the form names, so it is sent
+    // only for the first message from that address, not on every submission.
+    let isFirstFromAddress = true;
 
     if (SUPABASE_CONFIGURED) {
       const supabase = createServiceClient();
+
+      // Per-address limit first: the per-email one below is bypassed by changing
+      // the email. Counted per attempt, not per success, so retrying cannot
+      // widen it. Fails open — a lead is worth more than a perfect limiter.
+      if (await isIpRateLimited(supabase, ip)) {
+        return NextResponse.json(
+          { error: "Too many inquiries from this network recently. Please try again later." },
+          { status: 429 }
+        );
+      }
+      await recordIpAttempt(supabase, ip);
 
       if (await isRateLimited(supabase, email)) {
         return NextResponse.json(
@@ -206,6 +274,8 @@ export async function POST(request: NextRequest) {
           { status: 429 }
         );
       }
+
+      isFirstFromAddress = !(await hasPriorInquiry(supabase, email));
 
       const { data, error } = await supabase
         .from("inquiries")
@@ -241,7 +311,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: notification.error }, { status: 500 });
     }
 
-    await sendAcknowledgementEmail({ name, email });
+    if (isFirstFromAddress) await sendAcknowledgementEmail({ name, email });
 
     return NextResponse.json({ success: true }, { status: 200 });
   } catch (err) {

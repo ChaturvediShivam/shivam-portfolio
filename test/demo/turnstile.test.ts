@@ -186,16 +186,16 @@ describe("verifyDemoTurnstile — the request it issues", () => {
   });
 });
 
-describe("the contact form's fail-open verifier is left alone", () => {
-  it("still returns true when the secret is unset", () => {
-    // A divergence guard, not a test of that route. These two verifiers differ
-    // on purpose: a spam row is cheap, a billed provider call is not. If you
-    // deliberately change app/api/contact/route.ts, update this test with it.
+describe("the contact form's verifier", () => {
+  it("skips verification only outside production", () => {
+    // A divergence guard, not a test of that route (its behaviour is covered in
+    // test/contact). The contact form used to skip Turnstile whenever the secret
+    // was unset; it now refuses in production and keeps the skip for local dev.
     const source = readFileSync(
       join(process.cwd(), "app", "api", "contact", "route.ts"),
       "utf8",
     );
     expect(source).toContain("skipping Turnstile verification");
-    expect(source).toMatch(/if \(!TURNSTILE_SECRET\) \{[\s\S]*?return true;/);
+    expect(source).toMatch(/else if \(process\.env\.NODE_ENV === "production"\)/);
   });
 });

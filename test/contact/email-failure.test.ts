@@ -28,7 +28,10 @@ const from = vi.fn(() => ({ insert }));
 vi.mock("@/lib/supabase/service", () => ({ createServiceClient: () => ({ from }) }));
 
 const isRateLimited = vi.fn(async () => false);
-vi.mock("@/lib/rateLimit", () => ({ isRateLimited }));
+const isIpRateLimited = vi.fn(async () => false);
+const recordIpAttempt = vi.fn(async () => {});
+const hasPriorInquiry = vi.fn(async () => false);
+vi.mock("@/lib/rateLimit", () => ({ isRateLimited, isIpRateLimited, recordIpAttempt, hasPriorInquiry }));
 
 const logActivity = vi.fn(async () => {});
 vi.mock("@/lib/inquiries", () => ({ logActivity }));
@@ -38,13 +41,14 @@ const VALID = {
   email: "dana@example.com",
   organization: "Meridian",
   message: "I would like to talk about a role.",
+  token: "turnstile-token",
 };
 
 /** The route reads its config into module constants, so each case re-imports. */
-async function post(body: Record<string, unknown> = VALID) {
+async function post(body: Record<string, unknown> = VALID, headers: Record<string, string> = {}) {
   vi.resetModules();
   const { POST } = await import("@/app/api/contact/route");
-  return POST({ json: async () => body } as never);
+  return POST({ json: async () => body, headers: new Headers(headers) } as never);
 }
 
 const ENV = [
@@ -60,9 +64,10 @@ let saved: Record<string, string | undefined>;
 beforeEach(() => {
   saved = {};
   for (const key of ENV) saved[key] = process.env[key];
-  // Turnstile stays unset so verification is skipped — this suite is about
-  // email, and the human check has its own coverage.
-  delete process.env.CLOUDFLARE_TURNSTILE_SECRET_KEY;
+  // Production now refuses without a Turnstile secret, so the suite configures
+  // one and answers Cloudflare's siteverify with success.
+  process.env.CLOUDFLARE_TURNSTILE_SECRET_KEY = "turnstile-secret";
+  vi.stubGlobal("fetch", vi.fn(async () => Response.json({ success: true })));
   process.env.NEXT_PUBLIC_SUPABASE_URL = "https://project.supabase.co";
   process.env.SUPABASE_SERVICE_ROLE_KEY = "service-role-key";
   process.env.RESEND_API_KEY = "re_test_key";
@@ -79,6 +84,7 @@ afterEach(() => {
     else process.env[key] = saved[key];
   }
   vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
   vi.restoreAllMocks();
   vi.clearAllMocks();
 });
@@ -235,5 +241,73 @@ describe("validation still runs before any of this", () => {
     expect(response.status).toBe(400);
     expect(insert).not.toHaveBeenCalled();
     expect(send).not.toHaveBeenCalled();
+  });
+});
+
+describe("abuse controls", () => {
+  it("answers 400, not 500, for a body that is not JSON", async () => {
+    vi.resetModules();
+    const { POST } = await import("@/app/api/contact/route");
+    const response = await POST({
+      json: async () => {
+        throw new SyntaxError("bad");
+      },
+      headers: new Headers(),
+    } as never);
+
+    expect(response.status).toBe(400);
+  });
+
+  it("refuses in production when the Turnstile secret is not configured", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    delete process.env.CLOUDFLARE_TURNSTILE_SECRET_KEY;
+
+    const response = await post();
+
+    expect(response.status).toBe(503);
+    expect(insert).not.toHaveBeenCalled();
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it("rejects a failed Turnstile challenge before touching the database", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json({ success: false })));
+
+    const response = await post();
+
+    expect(response.status).toBe(403);
+    expect(insert).not.toHaveBeenCalled();
+  });
+
+  it("returns 429 when the address has used its allowance", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    isIpRateLimited.mockResolvedValueOnce(true);
+
+    const response = await post(VALID, { "x-forwarded-for": "203.0.113.9, 10.0.0.1" });
+
+    expect(response.status).toBe(429);
+    expect(insert).not.toHaveBeenCalled();
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it("sends the visitor's address, first hop only, to the limiter", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+
+    await post(VALID, { "x-forwarded-for": "203.0.113.9, 10.0.0.1" });
+
+    expect(isIpRateLimited.mock.calls[0][1]).toBe("203.0.113.9");
+    expect(recordIpAttempt.mock.calls[0][1]).toBe("203.0.113.9");
+  });
+
+  it("sends no acknowledgement to an address that has written before", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    hasPriorInquiry.mockResolvedValueOnce(true);
+
+    const response = await post();
+
+    expect(response.status).toBe(200);
+    // Only the owner notification: the courtesy receipt is once per address.
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(send.mock.calls[0][0]).toMatchObject({ to: "owner@example.com" });
   });
 });
