@@ -42,13 +42,13 @@ export default function DemoPage() {
   return (
     <main className="section-container py-16 md:py-24">
       <header className="max-w-3xl">
-        <p className="text-xs font-mono uppercase tracking-widest text-consulting-slate dark:text-slate-400">
+        <p className="text-xs uppercase tracking-widest text-muted ">
           Live demo
         </p>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-consulting-navy dark:text-white md:text-4xl">
+        <h1 className="font-display mt-3 text-3xl font-medium tracking-tight text-ink md:text-4xl">
           Resume AI
         </h1>
-        <p className="mt-4 text-base leading-relaxed text-consulting-slate dark:text-slate-300">
+        <p className="mt-4 text-base leading-relaxed text-muted ">
           Score a resume against a job description. The match score is computed
           deterministically on the server — no model involved — and an AI review
           then explains the gaps. Try it with the bundled sample or your own file.
@@ -59,7 +59,7 @@ export default function DemoPage() {
         <DemoWorkspace siteKey={siteKey} />
       ) : (
         <p
-          className="mt-10 rounded-lg border border-slate-200 bg-slate-50 p-6 text-sm text-consulting-slate dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300"
+          className="mt-10 rounded-sm border border-hair bg-paper p-6 text-sm text-muted "
           role="status"
         >
           The live demo is not available right now. The write-up below covers how

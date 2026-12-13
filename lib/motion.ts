@@ -1,6 +1,7 @@
 "use client";
 
 import { useMotionValue, useSpring, useTransform } from "framer-motion";
+import { EASE_POINTS } from "@/lib/ease";
 
 // Single motion language for the entire site.
 // One easing curve, two reveal weights (heading / grid item), one image
@@ -16,7 +17,7 @@ import { useMotionValue, useSpring, useTransform } from "framer-motion";
 type Reduce = boolean | null | undefined;
 
 /** Calm, non-bouncing ease. Mirrors tailwind.config.js `ease-calm`. */
-export const EASE_CALM = [0.22, 1, 0.36, 1] as const;
+export const EASE_CALM = EASE_POINTS;
 
 /** Trigger reveals slightly before the element is fully in view so nothing pops in abruptly. */
 export const VIEWPORT_REVEAL = { once: true, margin: "-80px" } as const;
@@ -31,14 +32,14 @@ export function headingReveal(reduce: Reduce, delay = 0) {
         transition: { duration: 0.3, delay },
       }
     : {
-        initial: { opacity: 0, y: 18 },
+        initial: { opacity: 0, y: 12 },
         whileInView: { opacity: 1, y: 0 },
         viewport: VIEWPORT_REVEAL,
-        transition: { duration: 0.7, ease: EASE_CALM, delay },
+        transition: { duration: 0.36, ease: EASE_CALM, delay },
       };
 }
 
-/** Cards and list entries in a grid — shorter travel, shorter duration, stagger-friendly. */
+/** Cards and list entries in a grid — a top-down mask reveal, stagger-friendly. */
 export function itemReveal(reduce: Reduce, delay = 0) {
   return reduce
     ? {
@@ -48,14 +49,17 @@ export function itemReveal(reduce: Reduce, delay = 0) {
         transition: { duration: 0.3, delay },
       }
     : {
-        initial: { opacity: 0, y: 16 },
-        whileInView: { opacity: 1, y: 0 },
+        // Mask reveal: the card is uncovered top-down. `clipPath` is dropped
+        // (transitionEnd) afterwards so shadows, focus rings and hover lifts
+        // are never clipped.
+        initial: { opacity: 0, y: 12, clipPath: "inset(0% 0% 100% 0%)" },
+        whileInView: { opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0%)", transitionEnd: { clipPath: "none" } },
         viewport: VIEWPORT_REVEAL,
-        transition: { duration: 0.5, ease: EASE_CALM, delay },
+        transition: { duration: 0.32, ease: EASE_CALM, delay },
       };
 }
 
-/** Portraits, covers — depth via a faint scale, not a directional slide. */
+/** Portraits, covers — a left-to-right mask reveal. */
 export function imageReveal(reduce: Reduce, delay = 0) {
   return reduce
     ? {
@@ -65,10 +69,11 @@ export function imageReveal(reduce: Reduce, delay = 0) {
         transition: { duration: 0.4, delay },
       }
     : {
-        initial: { opacity: 0, y: 28, scale: 0.985 },
-        whileInView: { opacity: 1, y: 0, scale: 1 },
+        // Mask reveal, left to right, with a faint settle from 1.01.
+        initial: { opacity: 0, scale: 1.01, clipPath: "inset(0% 100% 0% 0%)" },
+        whileInView: { opacity: 1, scale: 1, clipPath: "inset(0% 0% 0% 0%)", transitionEnd: { clipPath: "none" } },
         viewport: VIEWPORT_REVEAL,
-        transition: { duration: 0.9, ease: EASE_CALM, delay },
+        transition: { duration: 0.4, ease: EASE_CALM, delay },
       };
 }
 
@@ -84,10 +89,11 @@ export function gridDelay(
   columns: number,
   opts: { base?: number; rowStep?: number; colStep?: number } = {}
 ) {
-  const { base = 0.15, rowStep = 0.12, colStep = 0.06 } = opts;
+  const { base = 0.05, rowStep = 0.06, colStep = 0.04 } = opts;
   const row = Math.floor(index / columns);
   const col = index % columns;
-  return base + row * rowStep + col * colStep;
+  // Capped so a late card never waits more than ~0.3s: reveals stay quick.
+  return Math.min(0.3, base + row * rowStep + col * colStep);
 }
 
 /**

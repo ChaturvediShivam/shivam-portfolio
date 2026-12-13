@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 /** Section heading — one definition so every block on the page aligns. */
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="text-[11px] font-mono uppercase tracking-[0.18em] text-consulting-royal dark:text-blue-400 font-semibold">
+    <h2 className="text-xs uppercase tracking-[0.16em] text-gold font-medium">
       {children}
     </h2>
   );
@@ -75,14 +75,14 @@ export default async function ProjectPage({ params }: PageProps) {
   const project = findProject(slug);
   if (!project) notFound();
 
-  const prose = "text-base text-consulting-slate dark:text-slate-300 leading-relaxed";
+  const prose = "text-base text-muted  leading-relaxed";
 
   return (
-    <article className="bg-white dark:bg-[#0B1120]">
+    <article className="bg-surface ">
       <div className="max-w-3xl mx-auto px-6 py-20 md:py-28">
         <Link
           href="/#projects"
-          className="group inline-flex items-center gap-1.5 text-sm font-medium text-consulting-slate/80 dark:text-slate-400 hover:text-consulting-royal transition-colors duration-200"
+          className="group inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-gold transition-colors duration-200"
         >
           <ArrowLeft
             size={15}
@@ -93,14 +93,14 @@ export default async function ProjectPage({ params }: PageProps) {
         </Link>
 
         <header className="mt-10 space-y-5">
-          <h1 className="text-4xl md:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-consulting-navy dark:text-[#F9FAFB]">
+          <h1 className="font-display text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink ">
             {project.name}
           </h1>
-          <p className="text-lg md:text-xl text-consulting-slate dark:text-slate-300 leading-relaxed">
+          <p className="text-lg md:text-xl text-muted leading-relaxed">
             {project.tagline}
           </p>
 
-          <dl className="flex flex-wrap gap-x-8 gap-y-3 pt-2 text-[11px] font-mono uppercase tracking-[0.12em] text-consulting-slate/70 dark:text-slate-400/70">
+          <dl className="flex flex-wrap gap-x-8 gap-y-3 pt-2 text-xs uppercase tracking-[0.12em] text-muted ">
             <div>
               <dt className="sr-only">Role</dt>
               <dd>{project.role}</dd>
@@ -121,7 +121,7 @@ export default async function ProjectPage({ params }: PageProps) {
                 href={project.liveUrl}
                 target={project.liveUrl.startsWith("http") ? "_blank" : undefined}
                 rel={project.liveUrl.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-consulting-royal hover:text-consulting-royal-dark transition-colors duration-200"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold hover:text-gold transition-colors duration-200"
               >
                 {project.liveLabel}
                 <ExternalLink size={14} aria-hidden="true" />
@@ -143,7 +143,7 @@ export default async function ProjectPage({ params }: PageProps) {
             <ul className="space-y-3">
               {project.built.map((item) => (
                 <li key={item} className={`${prose} flex gap-3`}>
-                  <span aria-hidden="true" className="mt-2.5 h-px w-4 shrink-0 bg-consulting-royal" />
+                  <span aria-hidden="true" className="mt-2.5 h-px w-4 shrink-0 bg-gold-line" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -165,7 +165,7 @@ export default async function ProjectPage({ params }: PageProps) {
               {project.stack.map((tech) => (
                 <li
                   key={tech}
-                  className="rounded-md bg-[#FBF8F2] dark:bg-white/[0.06] border border-slate-200 dark:border-white/10 px-3 py-1.5 text-sm text-consulting-slate dark:text-slate-300"
+                  className="rounded-sm bg-paper border border-hair px-3 py-1.5 text-sm text-muted "
                 >
                   {tech}
                 </li>
@@ -177,7 +177,7 @@ export default async function ProjectPage({ params }: PageProps) {
             <div className="space-y-8">
               {project.decisions.map((d) => (
                 <div key={d.title} className="space-y-2">
-                  <h3 className="text-lg font-semibold tracking-[-0.01em] text-consulting-navy dark:text-[#F9FAFB]">
+                  <h3 className="font-display text-lg font-medium tracking-[-0.01em] text-ink ">
                     {d.title}
                   </h3>
                   <p className={prose}>{d.detail}</p>
@@ -190,7 +190,7 @@ export default async function ProjectPage({ params }: PageProps) {
             <div className="space-y-8">
               {project.challenges.map((c) => (
                 <div key={c.title} className="space-y-2">
-                  <h3 className="text-lg font-semibold tracking-[-0.01em] text-consulting-navy dark:text-[#F9FAFB]">
+                  <h3 className="font-display text-lg font-medium tracking-[-0.01em] text-ink ">
                     {c.title}
                   </h3>
                   <p className={prose}>{c.detail}</p>
@@ -207,7 +207,7 @@ export default async function ProjectPage({ params }: PageProps) {
             <ul className="space-y-3">
               {project.talkingPoints.map((point) => (
                 <li key={point} className={`${prose} flex gap-3`}>
-                  <span aria-hidden="true" className="mt-2.5 h-px w-4 shrink-0 bg-consulting-royal" />
+                  <span aria-hidden="true" className="mt-2.5 h-px w-4 shrink-0 bg-gold-line" />
                   <span>{point}</span>
                 </li>
               ))}
@@ -215,23 +215,23 @@ export default async function ProjectPage({ params }: PageProps) {
           </Section>
         </div>
 
-        <footer className="mt-20 pt-10 border-t border-slate-200 dark:border-white/10 flex flex-wrap gap-x-8 gap-y-3">
+        <footer className="mt-20 pt-10 border-t border-hair flex flex-wrap gap-x-8 gap-y-3">
           <Link
             href="/#projects"
-            className="text-sm font-semibold text-consulting-royal hover:text-consulting-royal-dark transition-colors duration-200"
+            className="text-sm font-semibold text-gold hover:text-gold transition-colors duration-200"
           >
             All projects
           </Link>
           <a
             href={SITE_CONFIG.resumeUrl}
             download="Shivam-Chaturvedi-CV.pdf"
-            className="text-sm font-medium text-consulting-slate/80 dark:text-slate-400 hover:text-consulting-royal transition-colors duration-200"
+            className="text-sm font-medium text-muted hover:text-gold transition-colors duration-200"
           >
             Download CV
           </a>
           <Link
             href="/#contact"
-            className="text-sm font-medium text-consulting-slate/80 dark:text-slate-400 hover:text-consulting-royal transition-colors duration-200"
+            className="text-sm font-medium text-muted hover:text-gold transition-colors duration-200"
           >
             Get in touch
           </Link>

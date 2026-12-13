@@ -25,9 +25,9 @@ export const Button = ({
   ...props
 }: ButtonProps) => {
   const variants = {
-    primary: "bg-consulting-royal text-white hover:bg-consulting-royal-dark shadow-sm",
-    outline: "border-2 border-consulting-slate text-consulting-slate hover:border-consulting-royal hover:text-consulting-royal dark:border-slate-700 dark:text-slate-400",
-    ghost: "text-consulting-slate hover:text-consulting-royal dark:text-slate-400 dark:hover:text-consulting-royal",
+    primary: "bg-ink text-paper hover:bg-ink/90",
+    outline: "border-2 border-hair text-muted hover:border-gold-line hover:text-gold  ",
+    ghost: "text-muted hover:text-gold  ",
   };
 
   const sizes = {
@@ -37,7 +37,7 @@ export const Button = ({
   };
 
   const classes = cn(
-    "inline-flex items-center justify-center rounded-lg transition-all duration-200 ease-calm active:scale-[0.98] font-medium",
+    "inline-flex items-center justify-center rounded-sm transition-all duration-200 ease-calm active:scale-[0.98] font-medium",
     variants[variant],
     sizes[size],
     className

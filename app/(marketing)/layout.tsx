@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Fraunces } from "next/font/google";
 
 import "../globals.css";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import BackToTop from "@/components/ui/BackToTop";
+import MotionProvider from "@/components/motion/MotionProvider";
 import AuthFragmentRescue from "@/components/auth/AuthFragmentRescue";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE_CONFIG, KNOWS_ABOUT } from "@/constants";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+// Display serif for headlines only — two static weights keeps the payload small.
+const fraunces = Fraunces({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-display", display: "swap" });
 
 /**
  * The social share card.
@@ -29,7 +32,7 @@ const OG_IMAGE = {
   url: `${SITE_CONFIG.url}/og-image.png`,
   width: 1200,
   height: 630,
-  alt: `${SITE_CONFIG.name} — Strategic Research & Intelligence, Powered by AI`,
+  alt: `${SITE_CONFIG.name} — Research & AI Analyst | Market Intelligence + AI Applications`,
   type: "image/png",
 };
 
@@ -58,7 +61,7 @@ const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: SITE_CONFIG.name,
-  jobTitle: "Strategic Research & Intelligence Analyst",
+  jobTitle: "Research & AI Analyst",
   description: SITE_CONFIG.description,
   url: SITE_CONFIG.url,
   sameAs: [SITE_CONFIG.linkedin],
@@ -81,9 +84,10 @@ export default function MarketingLayout({
           }}
         />
       </head>
-      <body className={inter.className}>
+      <body className={`${inter.variable} ${fraunces.variable} site font-body antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <AuthFragmentRescue />
+          <MotionProvider />
           <Navbar />
           <main>{children}</main>
           <Footer />

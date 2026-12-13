@@ -45,39 +45,39 @@ const BUY_LABEL = "Get the Founding Version — $39";
 // Size classes are passed into the base rather than appended after it, so a
 // larger button never depends on Tailwind emitting px-8 after px-6.
 const btnBase = (size: string) =>
-  `group inline-flex items-center justify-center gap-2 ${size} text-center font-semibold rounded-lg transition-all duration-200 ease-calm active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2`;
+  `group inline-flex items-center justify-center gap-2 ${size} text-center font-semibold rounded-sm transition-all duration-200 ease-calm active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2`;
 const BTN = btnBase("px-6 py-3 min-h-12 text-sm");
 const PRIMARY_TONE =
-  "bg-consulting-navy hover:bg-consulting-navy-light text-white dark:bg-white dark:text-consulting-navy dark:hover:bg-slate-100 shadow-[0_8px_20px_-12px_rgba(10,25,47,0.50)] hover:shadow-[0_12px_28px_-12px_rgba(10,25,47,0.55)] hover:-translate-y-0.5 focus-visible:ring-consulting-royal/60 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#0B1120]";
+  "bg-ink hover:bg-ink/90 text-paper     hover: hover:-translate-y-0.5 focus-visible:ring-gold-line/60 focus-visible:ring-offset-paper ";
 const OUTLINE_TONE =
-  "border border-slate-300 dark:border-white/15 text-consulting-slate dark:text-[#CBD5E1] hover:border-consulting-royal hover:text-consulting-royal hover:-translate-y-0.5 focus-visible:ring-consulting-royal/60 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#0B1120]";
+  "border border-hair  text-muted  hover:border-gold-line hover:text-gold hover:-translate-y-0.5 focus-visible:ring-gold-line/60 focus-visible:ring-offset-paper ";
 const BTN_PRIMARY = `${BTN} ${PRIMARY_TONE}`;
 const BTN_OUTLINE = `${BTN} ${OUTLINE_TONE}`;
 // Hero only: the purchase is one size up so it reads as the page's action.
 const BTN_HERO_PRIMARY = `${btnBase("px-8 py-4 min-h-14 text-base")} ${PRIMARY_TONE}`;
 const BTN_HERO_SECONDARY = `${btnBase("px-6 py-4 min-h-14 text-sm")} ${OUTLINE_TONE}`;
-const BTN_ON_NAVY = `${BTN} bg-white hover:bg-slate-100 text-consulting-navy shadow-[0_8px_20px_-12px_rgba(0,0,0,0.35)] hover:-translate-y-0.5 focus-visible:ring-white/60 focus-visible:ring-offset-consulting-navy`;
+const BTN_ON_NAVY = `${BTN} bg-surface hover:bg-paper text-ink shadow-[0_8px_20px_-12px_rgba(0,0,0,0.35)] hover:-translate-y-0.5 focus-visible:ring-ink/60 focus-visible:ring-offset-surface`;
 
 const H2 =
-  "text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-consulting-navy dark:text-[#F9FAFB] text-balance";
-const LEAD = "text-base md:text-lg text-consulting-slate dark:text-slate-300 leading-relaxed";
+  "font-display text-3xl sm:text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink  text-balance";
+const LEAD = "text-base md:text-lg text-muted  leading-relaxed";
 const CONTAINER = "max-w-7xl mx-auto px-6";
-const SECTION_WHITE = "py-24 md:py-32 bg-white dark:bg-[#0B1120]";
-const SECTION_CREAM = "py-24 md:py-32 bg-[#FBF8F2] dark:bg-[#111827]";
+const SECTION_WHITE = "py-24 md:py-32 bg-surface ";
+const SECTION_CREAM = "py-24 md:py-32 bg-paper ";
 
 type VerdictLabel = "BUILD" | "TEST MORE" | "PARK" | "KILL";
 const VERDICTS: VerdictLabel[] = ["BUILD", "TEST MORE", "PARK", "KILL"];
 const VERDICT_TONE: Record<VerdictLabel, string> = {
-  BUILD: "border-emerald-600/30 bg-emerald-500/[0.08] text-emerald-700 dark:text-emerald-300",
-  "TEST MORE": "border-amber-600/30 bg-amber-500/[0.08] text-amber-700 dark:text-amber-300",
-  PARK: "border-slate-400/40 bg-slate-500/[0.08] text-slate-600 dark:text-slate-300",
-  KILL: "border-rose-600/30 bg-rose-500/[0.08] text-rose-700 dark:text-rose-300",
+  BUILD: "border-emerald-700/30 bg-emerald-500/[0.08] text-emerald-800 dark:border-emerald-400/40 dark:text-emerald-300",
+  "TEST MORE": "border-amber-700/30 bg-amber-500/[0.08] text-amber-800 dark:border-amber-400/40 dark:text-amber-300",
+  PARK: "border-hair/40 bg-muted/[0.08] text-muted ",
+  KILL: "border-rose-700/30 bg-rose-500/[0.08] text-rose-800 dark:border-rose-400/40 dark:text-rose-300",
 };
 const VERDICT_TONE_ON_NAVY: Record<VerdictLabel, string> = {
-  BUILD: "border-emerald-400/40 text-emerald-300",
-  "TEST MORE": "border-amber-400/40 text-amber-300",
-  PARK: "border-white/25 text-slate-300",
-  KILL: "border-rose-400/40 text-rose-300",
+  BUILD: "border-emerald-700/30 text-emerald-800 dark:border-emerald-400/40 dark:text-emerald-300",
+  "TEST MORE": "border-amber-700/30 text-amber-800 dark:border-amber-400/40 dark:text-amber-300",
+  PARK: "border-ink/25 text-muted",
+  KILL: "border-rose-700/30 text-rose-800 dark:border-rose-400/40 dark:text-rose-300",
 };
 
 const PROBLEM_ATTEMPTS = [
@@ -224,8 +224,8 @@ const FAQS = [
 function Eyebrow({ children, onNavy = false }: { children: React.ReactNode; onNavy?: boolean }) {
   return (
     <p
-      className={`text-[11px] font-mono uppercase tracking-[0.18em] font-semibold ${
-        onNavy ? "text-blue-300" : "text-consulting-royal dark:text-blue-400"
+      className={`text-xs uppercase tracking-[0.16em] font-semibold ${
+ onNavy ? "text-gold" : "text-gold "
       }`}
     >
       {children}
@@ -234,14 +234,14 @@ function Eyebrow({ children, onNavy = false }: { children: React.ReactNode; onNa
 }
 
 // `large` is for the sample artifacts, where the badge sits in body-size text.
-const BADGE_SIZE = { small: "px-2 py-1 text-[10px]", large: "px-2.5 py-1 text-xs" };
+const BADGE_SIZE = { small: "px-2 py-1 text-xs", large: "px-2.5 py-1 text-xs" };
 
 function Verdict({ label, onNavy = false, large = false }: { label: VerdictLabel; onNavy?: boolean; large?: boolean }) {
   return (
     <span
       className={`inline-flex items-center justify-center rounded border ${
-        large ? BADGE_SIZE.large : BADGE_SIZE.small
-      } font-mono font-semibold tracking-[0.14em] whitespace-nowrap ${(onNavy ? VERDICT_TONE_ON_NAVY : VERDICT_TONE)[label]}`}
+ large ? BADGE_SIZE.large : BADGE_SIZE.small
+ } font-semibold tracking-[0.14em] whitespace-nowrap ${(onNavy ? VERDICT_TONE_ON_NAVY : VERDICT_TONE)[label]}`}
     >
       {label}
     </span>
@@ -251,9 +251,9 @@ function Verdict({ label, onNavy = false, large = false }: { label: VerdictLabel
 function Unknown({ large = false }: { large?: boolean }) {
   return (
     <span
-      className={`inline-flex rounded border border-dashed border-amber-600/50 dark:border-amber-400/50 ${
-        large ? BADGE_SIZE.large : BADGE_SIZE.small
-      } font-mono font-semibold tracking-[0.14em] text-amber-700 dark:text-amber-300`}
+      className={`inline-flex rounded border border-dashed border-amber-700/50 dark:border-amber-400/50 ${
+ large ? BADGE_SIZE.large : BADGE_SIZE.small
+ } font-semibold tracking-[0.14em] text-amber-800 dark:text-amber-300 `}
     >
       UNKNOWN
     </span>
@@ -288,22 +288,22 @@ type ArtifactRow = { label: string; value: React.ReactNode };
 
 function Artifact({ kind, id, rows }: { kind: string; id: string; rows: ArtifactRow[] }) {
   return (
-    <article className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0B1120] overflow-hidden shadow-[0_8px_30px_-18px_rgba(10,25,47,0.25)]">
-      <header className="flex items-center justify-between gap-3 px-6 py-4 border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.02]">
-        <h3 className="text-xs sm:text-[13px] font-mono uppercase tracking-[0.14em] font-semibold text-consulting-navy dark:text-[#F9FAFB]">
+    <article className="rounded-sm border border-hair bg-surface overflow-hidden ">
+      <header className="flex items-center justify-between gap-3 px-6 py-4 border-b border-hair bg-paper ">
+        <h3 className="text-xs sm:text-[13px] uppercase tracking-[0.14em] font-medium text-ink ">
           {kind}
         </h3>
-        <span className="text-[11px] font-mono uppercase tracking-[0.12em] text-consulting-slate dark:text-slate-400">
+        <span className="text-xs uppercase tracking-[0.12em] text-muted ">
           Example · {id}
         </span>
       </header>
-      <dl className="divide-y divide-slate-100 dark:divide-white/[0.06]">
+      <dl className="divide-y divide-paper ">
         {rows.map((row) => (
           <div key={row.label} className="px-6 py-4">
-            <dt className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.12em] text-consulting-slate dark:text-slate-400">
+            <dt className="text-[11px] sm:text-xs uppercase tracking-[0.12em] text-muted ">
               {row.label}
             </dt>
-            <dd className="mt-2 text-[15px] sm:text-base leading-relaxed text-consulting-navy dark:text-slate-200">
+            <dd className="mt-2 text-[15px] sm:text-base leading-relaxed text-ink ">
               {row.value}
             </dd>
           </div>
@@ -319,16 +319,16 @@ function Flow({ steps, emphasis }: { steps: string[]; emphasis: boolean }) {
       {steps.map((step, idx) => (
         <li key={step} className="flex items-center gap-2">
           <span
-            className={`rounded-md border px-2.5 py-1.5 text-xs font-mono uppercase tracking-[0.1em] ${
-              emphasis
-                ? "border-consulting-royal/30 bg-consulting-royal/[0.06] text-consulting-navy dark:text-[#F9FAFB]"
-                : "border-slate-200 dark:border-white/10 text-consulting-slate dark:text-slate-400"
+            className={`rounded-sm border px-2.5 py-1.5 text-xs uppercase tracking-[0.1em] ${
+ emphasis
+ ? "border-gold-line/30 bg-gold-line/[0.06] text-ink "
+                : "border-hair  text-muted "
             }`}
           >
             {step}
           </span>
           {idx < steps.length - 1 && (
-            <ArrowRight size={14} aria-hidden="true" className="text-consulting-slate/60 dark:text-slate-500" />
+            <ArrowRight size={14} aria-hidden="true" className="text-muted " />
           )}
         </li>
       ))}
@@ -340,7 +340,7 @@ export default function ValidateBeforeYouBuildPage() {
   return (
     <div className="flex flex-col">
       {/* 1 · Hero */}
-      <section className="relative overflow-hidden bg-white dark:bg-[#0B1120]">
+      <section className="relative overflow-hidden bg-surface ">
         <div
           aria-hidden="true"
           className="absolute inset-0 pointer-events-none"
@@ -350,20 +350,20 @@ export default function ValidateBeforeYouBuildPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
             <div className="lg:col-span-7">
               <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="h-px w-8 bg-consulting-royal" />
-                <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-consulting-slate dark:text-[#CBD5E1]">
+                <span aria-hidden="true" className="h-px w-8 bg-gold-line" />
+                <span className="text-xs uppercase tracking-[0.16em] text-muted ">
                   Validate Before You Build
                 </span>
               </div>
-              <h1 className="mt-8 text-[2rem] sm:text-[2.5rem] md:text-[3rem] lg:text-[3.4rem] font-semibold tracking-[-0.025em] leading-[1.08] text-consulting-navy dark:text-[#F9FAFB] text-balance">
-                Find out if your idea deserves <span className="text-consulting-royal">the next month</span> before you
+              <h1 className="font-display mt-8 text-[2rem] sm:text-[2.5rem] md:text-[3rem] lg:text-[3.4rem] font-medium tracking-[-0.025em] leading-[1.08] text-ink text-balance">
+                Find out if your idea deserves <span className="text-gold">the next month</span> before you
                 build it.
               </h1>
               <p className={`mt-6 max-w-xl ${LEAD}`}>
                 A practical, evidence-first validation system for solo builders using AI, code, SaaS and digital
                 products.
               </p>
-              <p className="mt-4 max-w-xl text-base font-medium leading-relaxed text-consulting-navy dark:text-slate-200">
+              <p className="mt-4 max-w-xl text-base font-medium leading-relaxed text-ink ">
                 Find the assumption most likely to kill your idea, test it cheaply, and make a clear BUILD / TEST MORE /
                 PARK / KILL decision.
               </p>
@@ -373,7 +373,7 @@ export default function ValidateBeforeYouBuildPage() {
                   See How It Works
                 </a>
               </div>
-              <p className="mt-5 text-xs text-consulting-slate dark:text-slate-400">
+              <p className="mt-5 text-xs text-muted ">
                 One-time founding price · File delivered within 48 hours · 7-day refund
               </p>
             </div>
@@ -381,32 +381,32 @@ export default function ValidateBeforeYouBuildPage() {
             {/* The rules of the file — what makes this a decision system, stated
                 as the artifact states it, not as marketing. */}
             <div className="lg:col-span-5">
-              <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02] shadow-[0_8px_30px_-12px_rgba(10,25,47,0.18)] overflow-hidden">
-                <div className="flex items-center justify-between px-5 py-3 border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.02]">
-                  <span className="text-[11px] font-mono uppercase tracking-[0.16em] font-semibold text-consulting-navy dark:text-[#F9FAFB]">
+              <div className="rounded-sm border border-hair bg-surface  overflow-hidden">
+                <div className="flex items-center justify-between px-5 py-3 border-b border-hair bg-paper ">
+                  <span className="text-xs uppercase tracking-[0.16em] font-semibold text-ink ">
                     Validation File
                   </span>
-                  <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-consulting-slate dark:text-slate-400">
+                  <span className="text-xs uppercase tracking-[0.14em] text-muted ">
                     Ground rules
                   </span>
                 </div>
-                <dl className="divide-y divide-slate-100 dark:divide-white/[0.06] text-sm">
+                <dl className="divide-y divide-paper text-sm">
                   <div className="flex items-center justify-between gap-4 px-5 py-4">
-                    <dt className="text-consulting-slate dark:text-slate-400">AI-generated claim</dt>
-                    <dd className="font-medium text-consulting-navy dark:text-slate-200">Not evidence</dd>
+                    <dt className="text-muted ">AI-generated claim</dt>
+                    <dd className="font-medium text-ink ">Not evidence</dd>
                   </div>
                   <div className="flex items-center justify-between gap-4 px-5 py-4">
-                    <dt className="text-consulting-slate dark:text-slate-400">Unsupported claim</dt>
+                    <dt className="text-muted ">Unsupported claim</dt>
                     <dd>
                       <Unknown />
                     </dd>
                   </div>
                   <div className="flex items-center justify-between gap-4 px-5 py-4">
-                    <dt className="text-consulting-slate dark:text-slate-400">Riskiest assumption</dt>
-                    <dd className="font-medium text-consulting-navy dark:text-slate-200">Tested first</dd>
+                    <dt className="text-muted ">Riskiest assumption</dt>
+                    <dd className="font-medium text-ink ">Tested first</dd>
                   </div>
                   <div className="px-5 py-4">
-                    <dt className="text-consulting-slate dark:text-slate-400">Output</dt>
+                    <dt className="text-muted ">Output</dt>
                     <dd className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2">
                       {VERDICTS.map((v) => (
                         <Verdict key={v} label={v} />
@@ -427,28 +427,28 @@ export default function ValidateBeforeYouBuildPage() {
             <Eyebrow>The problem</Eyebrow>
             <h2 className={H2}>Before you build, answer one harder question.</h2>
             <p className={LEAD}>AI makes it easier than ever to build something.</p>
-            <p className="text-base md:text-lg font-semibold text-consulting-navy dark:text-[#F9FAFB]">
+            <p className="text-base md:text-lg font-semibold text-ink ">
               That doesn&apos;t make it easier to know whether you should.
             </p>
           </div>
           <div className="lg:col-span-7">
-            <ul className="border-t border-slate-300/70 dark:border-white/10">
+            <ul className="border-t border-hair/70 ">
               {PROBLEM_ATTEMPTS.map((line, idx) => (
                 <li
                   key={line}
-                  className="flex items-baseline gap-5 py-5 border-b border-slate-300/70 dark:border-white/10"
+                  className="flex items-baseline gap-5 py-5 border-b border-hair/70 "
                 >
-                  <span className="text-[11px] font-mono text-consulting-slate dark:text-slate-500">0{idx + 1}</span>
-                  <span className="text-lg md:text-xl text-consulting-navy dark:text-slate-200">{line}</span>
+                  <span className="text-xs text-muted ">0{idx + 1}</span>
+                  <span className="text-lg md:text-xl text-ink ">{line}</span>
                 </li>
               ))}
             </ul>
-            <p className="mt-10 text-2xl md:text-3xl font-medium tracking-[-0.015em] leading-snug text-consulting-navy dark:text-[#F9FAFB] text-balance">
+            <p className="mt-10 text-2xl md:text-3xl font-medium tracking-[-0.015em] leading-snug text-ink text-balance">
               And still not know whether the idea deserves another month of your time.
             </p>
-            <div className="mt-10 pl-6 border-l-2 border-consulting-royal space-y-3">
+            <div className="mt-10 pl-6 border-l-2 border-gold-line space-y-3">
               <p className={LEAD}>The problem isn&apos;t a lack of information.</p>
-              <p className="text-base md:text-lg font-semibold leading-relaxed text-consulting-navy dark:text-[#F9FAFB]">
+              <p className="text-base md:text-lg font-semibold leading-relaxed text-ink ">
                 It&apos;s knowing what evidence is actually strong enough to change your decision.
               </p>
             </div>
@@ -457,14 +457,14 @@ export default function ValidateBeforeYouBuildPage() {
       </section>
 
       {/* 3 · The core method */}
-      <section id="method" className="scroll-mt-24 py-24 md:py-32 bg-consulting-navy dark:bg-[#020C1B]">
+      <section id="method" className="scroll-mt-24 py-24 md:py-32 bg-surface border-y border-hair ">
         <div className={CONTAINER}>
           <div className="max-w-2xl space-y-4">
             <Eyebrow onNavy>The core method</Eyebrow>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-white">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink">
               Turn an idea into a decision.
             </h2>
-            <p className="text-base md:text-lg text-white/70 leading-relaxed">
+            <p className="text-base md:text-lg text-ink/70 leading-relaxed">
               Five stages, in order. Each one narrows what you believe down to what you can defend.
             </p>
           </div>
@@ -473,19 +473,19 @@ export default function ValidateBeforeYouBuildPage() {
             {METHOD.map((stage) => (
               <li
                 key={stage.n}
-                className="relative border-t border-white/15 pt-8 pb-10 lg:pb-0 lg:pr-6 lg:[&:not(:first-child)]:pl-6 lg:[&:not(:first-child)]:border-l lg:border-l-white/10"
+                className="relative border-t border-ink/15 pt-8 pb-10 lg:pb-0 lg:pr-6 lg:[&:not(:first-child)]:pl-6 lg:[&:not(:first-child)]:border-l lg:border-l-white/10"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute -top-[5px] left-0 lg:[li:not(:first-child)>&]:left-6 h-2.5 w-2.5 rounded-full bg-consulting-royal-light ring-4 ring-consulting-navy dark:ring-[#020C1B]"
+                  className="absolute -top-[5px] left-0 lg:[li:not(:first-child)>&]:left-6 h-2.5 w-2.5 rounded-full bg-gold-line ring-4 ring-surface "
                 />
-                <p className="text-[11px] font-mono tracking-[0.18em] text-blue-300">{stage.n}</p>
-                <h3 className="mt-3 text-sm font-mono font-semibold uppercase tracking-[0.16em] text-white">
+                <p className="text-xs tracking-[0.16em] text-gold">{stage.n}</p>
+                <h3 className="font-display mt-3 text-sm font-medium uppercase tracking-[0.16em] text-ink">
                   {stage.name}
                 </h3>
                 <div className="mt-4 space-y-2">
                   {stage.questions.map((q) => (
-                    <p key={q} className="text-sm leading-relaxed text-white/70">
+                    <p key={q} className="text-sm leading-relaxed text-ink/70">
                       {q}
                     </p>
                   ))}
@@ -510,27 +510,27 @@ export default function ValidateBeforeYouBuildPage() {
             <Eyebrow>What you get</Eyebrow>
             <h2 className={H2}>What the founding version gives you</h2>
             <p className={LEAD}>
-              Two things. The <strong className="font-semibold text-consulting-navy dark:text-slate-100">system</strong>{" "}
+              Two things. The <strong className="font-semibold text-ink ">system</strong>{" "}
               — a reusable workspace you keep and run on every future idea. And one{" "}
-              <strong className="font-semibold text-consulting-navy dark:text-slate-100">Validation File</strong> — one
+              <strong className="font-semibold text-ink ">Validation File</strong> — one
               of your ideas taken through that system by hand. These are the sections of that file.
             </p>
           </div>
-          <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px overflow-hidden rounded-xl border border-slate-200 dark:border-white/10 bg-slate-200 dark:bg-white/10">
+          <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px overflow-hidden rounded-sm border border-hair bg-hair ">
             {DELIVERABLES.map((item, idx) => {
               const isLast = idx === DELIVERABLES.length - 1;
               return (
                 <div
                   key={item.title}
-                  className={`bg-white dark:bg-[#0B1120] p-7 ${isLast ? "sm:col-span-2 lg:col-span-3" : ""}`}
+                  className={`bg-surface p-7 ${isLast ? "sm:col-span-2 lg:col-span-3" : ""}`}
                 >
-                  <p className="text-[11px] font-mono tracking-[0.18em] text-consulting-royal dark:text-blue-400">
+                  <p className="text-xs tracking-[0.16em] text-gold ">
                     {isLast ? "Throughout" : `0${idx + 1}`}
                   </p>
-                  <h3 className="mt-3 text-lg font-semibold tracking-[-0.01em] text-consulting-navy dark:text-[#F9FAFB]">
+                  <h3 className="font-display mt-3 text-lg font-medium tracking-[-0.01em] text-ink ">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-consulting-slate dark:text-slate-300 max-w-xl">
+                  <p className="mt-2 text-sm leading-relaxed text-muted max-w-xl">
                     {item.desc}
                   </p>
                 </div>
@@ -539,31 +539,31 @@ export default function ValidateBeforeYouBuildPage() {
           </div>
 
           {/* The reusable system — the half of the offer that is not done-for-you. */}
-          <div className="mt-6 rounded-xl border border-consulting-royal/25 dark:border-blue-400/25 bg-[#FBF8F2] dark:bg-[#111827] p-7 md:p-9">
-            <p className="text-[11px] font-mono tracking-[0.18em] text-consulting-royal dark:text-blue-400">
+          <div className="mt-6 rounded-sm border border-gold-line/25 bg-paper p-7 md:p-9">
+            <p className="text-xs tracking-[0.16em] text-gold ">
               And the system itself
             </p>
-            <h3 className="mt-3 text-lg font-semibold tracking-[-0.01em] text-consulting-navy dark:text-[#F9FAFB]">
+            <h3 className="font-display mt-3 text-lg font-medium tracking-[-0.01em] text-ink ">
               The reusable validation workspace — yours to keep
             </h3>
-            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-consulting-slate dark:text-slate-300">
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted ">
               A 62-file Markdown workspace, downloaded at purchase. It opens as an Obsidian vault, or in any text
               editor. The method itself, so you can run it again without me on every idea after this one.
             </p>
-            <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm text-consulting-slate dark:text-slate-300">
+            <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm text-muted ">
               {[
                 ["13 folders", "One per stage, from defining the idea to the decision"],
                 ["9 templates", "Blank, copyable versions of every artifact"],
                 ["5 worked examples", "One per decision, plus one full Validation File"],
                 ["7-day sprint", "A structured week, if you want a schedule"],
               ].map(([label, desc]) => (
-                <li key={label} className="rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0B1120] p-4">
-                  <span className="block font-semibold text-consulting-navy dark:text-slate-100">{label}</span>
+                <li key={label} className="rounded-sm border border-hair bg-surface p-4">
+                  <span className="block font-semibold text-ink ">{label}</span>
                   <span className="mt-1 block text-[13px] leading-relaxed">{desc}</span>
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-[13px] leading-relaxed text-consulting-slate dark:text-slate-400">
+            <p className="mt-5 text-[13px] leading-relaxed text-muted ">
               No plugins, no accounts, no subscription. Several of the worked examples end in KILL.
             </p>
           </div>
@@ -594,7 +594,7 @@ export default function ValidateBeforeYouBuildPage() {
                 { label: "Strength", value: "None yet" },
                 {
                   label: "Risk",
-                  value: <span className="font-semibold text-rose-700 dark:text-rose-300">High</span>,
+                  value: <span className="font-semibold text-rose-800 dark:text-rose-300 ">High</span>,
                 },
                 {
                   label: "What would change my mind?",
@@ -646,16 +646,16 @@ export default function ValidateBeforeYouBuildPage() {
           </div>
 
           <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-xl border border-dashed border-slate-300 dark:border-white/15 p-7">
-              <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-consulting-slate dark:text-slate-400">
+            <div className="rounded-sm border border-dashed border-hair p-7">
+              <p className="text-xs uppercase tracking-[0.16em] text-muted ">
                 Generic AI validator
               </p>
               <div className="mt-6">
                 <Flow steps={["Idea", "AI analysis", "Score", "Report"]} emphasis={false} />
               </div>
             </div>
-            <div className="rounded-xl border border-consulting-royal/40 bg-consulting-royal/[0.03] dark:bg-consulting-royal/[0.06] p-7">
-              <p className="text-[11px] font-mono uppercase tracking-[0.18em] font-semibold text-consulting-royal dark:text-blue-400">
+            <div className="rounded-sm border border-gold-line/40 bg-gold-line/[0.03] p-7">
+              <p className="text-xs uppercase tracking-[0.16em] font-semibold text-gold ">
                 Validate Before You Build
               </p>
               <div className="mt-6">
@@ -667,31 +667,31 @@ export default function ValidateBeforeYouBuildPage() {
           <div className="mt-16 grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div className="lg:col-span-5 space-y-3">
               <p className={LEAD}>An AI can generate a convincing explanation for almost anything.</p>
-              <p className="text-base md:text-lg font-semibold text-consulting-navy dark:text-[#F9FAFB]">
+              <p className="text-base md:text-lg font-semibold text-ink ">
                 That doesn&apos;t make the explanation evidence.
               </p>
             </div>
             <div className="lg:col-span-7">
-              <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-consulting-slate dark:text-slate-400">
+              <p className="text-xs uppercase tracking-[0.16em] text-muted ">
                 This system separates
               </p>
-              <ol className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-px overflow-hidden rounded-xl border border-slate-200 dark:border-white/10 bg-slate-200 dark:bg-white/10">
+              <ol className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-px overflow-hidden rounded-sm border border-hair bg-hair ">
                 {[
                   { label: "What you think", desc: "Assumptions, beliefs and AI-generated claims." },
                   { label: "What you know", desc: "Evidence with a source and a strength." },
                   { label: "What you need to test", desc: "The riskiest gap between the two." },
                 ].map((col) => (
-                  <li key={col.label} className="bg-white dark:bg-[#0B1120] p-5">
-                    <p className="text-xs font-mono font-semibold uppercase tracking-[0.14em] text-consulting-navy dark:text-[#F9FAFB]">
+                  <li key={col.label} className="bg-surface p-5">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink ">
                       {col.label}
                     </p>
-                    <p className="mt-2 text-sm leading-relaxed text-consulting-slate dark:text-slate-400">{col.desc}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted ">{col.desc}</p>
                   </li>
                 ))}
               </ol>
-              <p className="mt-6 text-sm md:text-base leading-relaxed text-consulting-slate dark:text-slate-300">
+              <p className="mt-6 text-sm md:text-base leading-relaxed text-muted ">
                 AI helps process and challenge the work.{" "}
-                <span className="font-semibold text-consulting-navy dark:text-[#F9FAFB]">
+                <span className="font-semibold text-ink ">
                   It does not get to manufacture proof.
                 </span>
               </p>
@@ -706,28 +706,28 @@ export default function ValidateBeforeYouBuildPage() {
           <div className="lg:col-span-7 space-y-6">
             <Eyebrow>The AI principle</Eyebrow>
             <h2 className={H2}>AI can challenge the idea. It can&apos;t become the evidence.</h2>
-            <p className="text-sm font-semibold text-consulting-navy dark:text-[#F9FAFB]">Use AI to:</p>
+            <p className="text-sm font-semibold text-ink ">Use AI to:</p>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
               {AI_USES.map((use) => (
-                <li key={use} className="flex items-start gap-3 text-base text-consulting-slate dark:text-slate-300">
-                  <Check size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-consulting-royal" />
+                <li key={use} className="flex items-start gap-3 text-base text-muted ">
+                  <Check size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-gold" />
                   {use}
                 </li>
               ))}
             </ul>
           </div>
           <div className="lg:col-span-5">
-            <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0B1120] p-8">
-              <p className="text-xl md:text-2xl font-semibold tracking-[-0.01em] leading-snug text-consulting-navy dark:text-[#F9FAFB]">
+            <div className="rounded-sm border border-hair bg-surface p-8">
+              <p className="text-xl md:text-2xl font-semibold tracking-[-0.01em] leading-snug text-ink ">
                 Don&apos;t use AI output as proof of demand.
               </p>
-              <p className="mt-4 text-sm md:text-base leading-relaxed text-consulting-slate dark:text-slate-300">
+              <p className="mt-4 text-sm md:text-base leading-relaxed text-muted ">
                 If a claim cannot be supported by actual evidence, mark it:
               </p>
-              <p className="mt-6 inline-flex rounded-md border-2 border-dashed border-amber-600/50 dark:border-amber-400/50 px-4 py-2 text-lg font-mono font-semibold tracking-[0.18em] text-amber-700 dark:text-amber-300">
+              <p className="mt-6 inline-flex rounded-sm border-2 border-dashed border-amber-700/50 dark:border-amber-400/50 px-4 py-2 text-lg font-semibold tracking-[0.16em] text-amber-800 dark:text-amber-300 ">
                 UNKNOWN.
               </p>
-              <p className="mt-6 pt-6 border-t border-slate-200 dark:border-white/10 text-xs font-mono uppercase tracking-[0.14em] text-consulting-slate dark:text-slate-400">
+              <p className="mt-6 pt-6 border-t border-hair text-xs uppercase tracking-[0.14em] text-muted ">
                 This is a core principle of the product.
               </p>
             </div>
@@ -743,26 +743,26 @@ export default function ValidateBeforeYouBuildPage() {
             <h2 className={H2}>Built for builders who are about to commit serious time.</h2>
           </div>
           <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-xl border border-slate-200 dark:border-white/10 p-7">
-              <h3 className="text-[11px] font-mono uppercase tracking-[0.18em] font-semibold text-consulting-royal dark:text-blue-400">
+            <div className="rounded-sm border border-hair p-7">
+              <h3 className="text-xs uppercase tracking-[0.16em] font-medium text-gold ">
                 Good fit
               </h3>
               <ul className="mt-6 space-y-4">
                 {GOOD_FIT.map((line) => (
-                  <li key={line} className="flex items-start gap-3 text-base text-consulting-navy dark:text-slate-200">
-                    <Check size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-consulting-royal" />
+                  <li key={line} className="flex items-start gap-3 text-base text-ink ">
+                    <Check size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-gold" />
                     {line}
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.02] p-7">
-              <h3 className="text-[11px] font-mono uppercase tracking-[0.18em] font-semibold text-consulting-slate dark:text-slate-400">
+            <div className="rounded-sm border border-hair bg-paper p-7">
+              <h3 className="text-xs uppercase tracking-[0.16em] font-medium text-muted ">
                 Not the best fit
               </h3>
               <ul className="mt-6 space-y-4">
                 {NOT_A_FIT.map((line) => (
-                  <li key={line} className="flex items-start gap-3 text-base text-consulting-slate dark:text-slate-400">
+                  <li key={line} className="flex items-start gap-3 text-base text-muted ">
                     <Minus size={18} aria-hidden="true" className="mt-0.5 shrink-0" />
                     {line}
                   </li>
@@ -791,8 +791,8 @@ export default function ValidateBeforeYouBuildPage() {
             <Eyebrow>About the creator</Eyebrow>
             <h2 className={H2}>Built from an evidence-first research discipline.</h2>
             <div>
-              <p className="text-lg font-semibold text-consulting-navy dark:text-[#F9FAFB]">{SITE_CONFIG.name}</p>
-              <p className="text-sm font-mono uppercase tracking-[0.14em] text-consulting-slate dark:text-slate-400">
+              <p className="text-lg font-semibold text-ink ">{SITE_CONFIG.name}</p>
+              <p className="text-sm uppercase tracking-[0.14em] text-muted ">
                 Strategic Research Consultant
               </p>
             </div>
@@ -801,17 +801,17 @@ export default function ValidateBeforeYouBuildPage() {
               mapping and AI-assisted research. The discipline is the same every time — verify before asserting,
               triangulate before trusting, and say plainly what is still unknown.
             </p>
-            <blockquote className="pl-6 border-l-2 border-consulting-royal text-lg md:text-xl font-medium leading-relaxed text-consulting-navy dark:text-[#F9FAFB]">
+            <blockquote className="pl-6 border-l-2 border-gold-line text-lg md:text-xl font-medium leading-relaxed text-ink ">
               &ldquo;I built this from the same evidence-first research discipline I use in strategic research — and
               I&apos;m applying it to product ideas.&rdquo;
             </blockquote>
-            <p className="text-sm leading-relaxed text-consulting-slate dark:text-slate-400">
+            <p className="text-sm leading-relaxed text-muted ">
               Validate Before You Build is new. This founding version is its first release, and it will be shaped by
               the people who use it first.
             </p>
             <Link
               href="/#about"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-consulting-slate dark:text-slate-400 hover:text-consulting-royal dark:hover:text-consulting-royal transition-colors duration-200 ease-calm"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-gold transition-colors duration-200 ease-calm"
             >
               More about my research work
               <ArrowUpRight size={15} aria-hidden="true" />
@@ -830,16 +830,16 @@ export default function ValidateBeforeYouBuildPage() {
               <p>This is the first release of Validate Before You Build.</p>
               <p>The founding version is intentionally small.</p>
               <p>You submit your idea and the evidence you already have.</p>
-              <p className="font-medium text-consulting-navy dark:text-slate-200">
+              <p className="font-medium text-ink ">
                 I prepare your initial Validation File manually and deliver it within 48 hours.
               </p>
             </div>
             <div>
-              <p className="text-sm font-semibold text-consulting-navy dark:text-[#F9FAFB]">Your file focuses on:</p>
+              <p className="text-sm font-semibold text-ink ">Your file focuses on:</p>
               <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
                 {FILE_FOCUS.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-base text-consulting-slate dark:text-slate-300">
-                    <Check size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-consulting-royal" />
+                  <li key={item} className="flex items-start gap-3 text-base text-muted ">
+                    <Check size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-gold" />
                     {item}
                   </li>
                 ))}
@@ -848,17 +848,17 @@ export default function ValidateBeforeYouBuildPage() {
           </div>
 
           <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02] p-6 sm:p-8 shadow-[0_8px_30px_-12px_rgba(10,25,47,0.18)]">
-              <p className="text-[11px] font-mono uppercase tracking-[0.18em] font-semibold text-consulting-royal dark:text-blue-400">
+            <div className="rounded-sm border border-hair bg-surface p-6 sm:p-8 ">
+              <p className="text-xs uppercase tracking-[0.16em] font-semibold text-gold ">
                 Founding Version
               </p>
               <p className="mt-4 flex items-baseline gap-2">
-                <span className="text-5xl font-semibold tracking-tight tabular-nums text-consulting-navy dark:text-[#F9FAFB]">
+                <span className="text-5xl font-semibold tracking-tight tabular-nums text-ink ">
                   $39
                 </span>
-                <span className="text-sm text-consulting-slate dark:text-slate-400">one-time · one idea</span>
+                <span className="text-sm text-muted ">one-time · one idea</span>
               </p>
-              <p className="mt-6 text-[11px] font-mono uppercase tracking-[0.16em] text-consulting-slate dark:text-slate-400">
+              <p className="mt-6 text-xs uppercase tracking-[0.16em] text-muted ">
                 How it works
               </p>
               <ol className="mt-4">
@@ -867,21 +867,21 @@ export default function ValidateBeforeYouBuildPage() {
                     {idx < DELIVERY_STEPS.length - 1 && (
                       <span
                         aria-hidden="true"
-                        className="absolute left-3 top-6 bottom-0 w-px bg-slate-200 dark:bg-white/10"
+                        className="absolute left-3 top-6 bottom-0 w-px bg-hair "
                       />
                     )}
-                    <span className="relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-consulting-royal/30 bg-white dark:bg-[#0B1120] text-[11px] font-mono font-semibold text-consulting-royal dark:text-blue-400">
+                    <span className="relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-gold-line/30 bg-surface text-xs font-semibold text-gold ">
                       {idx + 1}
                     </span>
-                    <span className="pt-0.5 text-sm font-medium text-consulting-navy dark:text-slate-200">
+                    <span className="pt-0.5 text-sm font-medium text-ink ">
                       {step.title}
                     </span>
                   </li>
                 ))}
               </ol>
               <BuyLink className={`${BTN_PRIMARY} mt-8 w-full`} />
-              <p className="mt-6 pt-6 border-t border-slate-200 dark:border-white/10 text-sm leading-relaxed text-consulting-slate dark:text-slate-400">
-                <span className="font-semibold text-consulting-navy dark:text-slate-200">7-day refund</span> if the
+              <p className="mt-6 pt-6 border-t border-hair text-sm leading-relaxed text-muted ">
+                <span className="font-semibold text-ink ">7-day refund</span> if the
                 delivered file doesn&apos;t provide a clear, useful decision about what to do next. The refund covers
                 the usefulness of the file — no outcome for your idea is guaranteed.
               </p>
@@ -901,11 +901,11 @@ export default function ValidateBeforeYouBuildPage() {
             {DELIVERY_STEPS.map((step, idx) => (
               <li
                 key={step.title}
-                className="flex flex-col rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0B1120] p-7"
+                className="flex flex-col rounded-sm border border-hair bg-surface p-7"
               >
-                <p className="text-3xl font-semibold tabular-nums text-consulting-royal">0{idx + 1}</p>
-                <h3 className="mt-4 text-lg font-semibold text-consulting-navy dark:text-[#F9FAFB]">{step.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-consulting-slate dark:text-slate-300">
+                <p className="text-3xl font-semibold tabular-nums text-gold">0{idx + 1}</p>
+                <h3 className="font-display mt-4 text-lg font-medium text-ink ">{step.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted ">
                   {step.desc}
                 </p>
                 {idx === 0 && <BuyLink className={`${BTN_PRIMARY} mt-6 w-full`}>Get Started — $39</BuyLink>}
@@ -923,18 +923,18 @@ export default function ValidateBeforeYouBuildPage() {
             <Eyebrow>FAQ</Eyebrow>
             <h2 className={H2}>Questions, answered plainly.</h2>
           </div>
-          <div className="mt-12 border-t border-slate-200 dark:border-white/10">
+          <div className="mt-12 border-t border-hair ">
             {FAQS.map((faq) => (
-              <details key={faq.q} className="group border-b border-slate-200 dark:border-white/10">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base md:text-lg font-medium text-consulting-navy dark:text-[#F9FAFB] [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-consulting-royal/60 rounded">
+              <details key={faq.q} className="group border-b border-hair ">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base md:text-lg font-medium text-ink [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-line/60 rounded">
                   {faq.q}
                   <ChevronDown
                     size={18}
                     aria-hidden="true"
-                    className="shrink-0 text-consulting-slate transition-transform duration-200 group-open:rotate-180"
+                    className="shrink-0 text-muted transition-transform duration-200 group-open:rotate-180"
                   />
                 </summary>
-                <p className="pb-6 pr-10 text-base leading-relaxed text-consulting-slate dark:text-slate-300">
+                <p className="pb-6 pr-10 text-base leading-relaxed text-muted ">
                   {faq.a}
                 </p>
               </details>
@@ -944,23 +944,23 @@ export default function ValidateBeforeYouBuildPage() {
       </section>
 
       {/* 13 · Final CTA */}
-      <section className="py-24 md:py-32 bg-consulting-navy dark:bg-[#020C1B]">
+      <section className="py-24 md:py-32 bg-surface border-y border-hair ">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-white text-balance">
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink text-balance">
             Before you build the next thing, find out what needs to be true.
           </h2>
-          <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 text-left">
+          <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-sm border border-ink/10 bg-surface/10 text-left">
             {["One idea.", "One riskiest assumption.", "One cheap test.", "One clearer decision."].map((line) => (
-              <li key={line} className="bg-consulting-navy dark:bg-[#020C1B] px-5 py-4 text-sm font-medium text-white/80">
+              <li key={line} className="bg-surface px-5 py-4 text-sm font-medium text-ink/80">
                 {line}
               </li>
             ))}
           </ul>
           <div className="mt-12 flex flex-col items-center gap-5">
             <BuyLink className={`${BTN_ON_NAVY} w-full sm:w-auto`} />
-            <p className="text-sm text-white/60">
+            <p className="text-sm text-ink/60">
               Already purchased?{" "}
-              <TallyLink className="inline-flex items-center gap-1 font-semibold text-white underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors" />
+              <TallyLink className="inline-flex items-center gap-1 font-semibold text-ink underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors" />
             </p>
           </div>
         </div>

@@ -8,17 +8,17 @@ export default function About() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="about" className="py-24 md:py-32 bg-[#FBF8F2] dark:bg-[#111827] overflow-hidden">
+    <section id="about" className="py-24 md:py-32 bg-paper overflow-hidden">
       <div className="max-w-4xl mx-auto px-6 text-center">
         {/* The manifesto — philosophy is the point, not the career chronology beneath it. */}
         <motion.div {...headingReveal(reduce)} className="space-y-6">
-          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-consulting-royal dark:text-blue-400 font-semibold">
+          <span className="text-xs uppercase tracking-[0.16em] text-gold font-semibold">
             The Evolution
           </span>
-          <h2 className="text-lg md:text-xl font-semibold tracking-[-0.01em] text-consulting-slate dark:text-[#CBD5E1]">
+          <h2 className="font-display text-lg md:text-xl font-medium tracking-[-0.01em] text-muted ">
             {ABOUT_CONTENT.title}
           </h2>
-          <p className="mt-2 text-4xl md:text-[3.25rem] font-medium tracking-[-0.025em] leading-[1.18] text-consulting-navy dark:text-[#F9FAFB] text-balance">
+          <p className="mt-2 text-4xl md:text-[3.25rem] font-medium tracking-[-0.025em] leading-[1.18] text-ink text-balance">
             &ldquo;{ABOUT_CONTENT.philosophy}&rdquo;
           </p>
         </motion.div>
@@ -31,15 +31,15 @@ export default function About() {
             <motion.div
               key={idx}
               {...itemReveal(reduce, idx * 0.1)}
-              className="space-y-2 pt-7 border-t border-slate-200 dark:border-white/10"
+              className="space-y-2 pt-7 border-t border-hair "
             >
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-sm font-bold text-consulting-navy dark:text-[#F9FAFB]">{item.era}</span>
-                <span className="text-[10px] font-mono uppercase text-consulting-slate dark:text-[#CBD5E1] bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">
+                <span className="text-sm font-bold text-ink ">{item.era}</span>
+                <span className="text-xs uppercase text-muted bg-paper px-2 py-0.5 rounded">
                   {item.role}
                 </span>
               </div>
-              <p className="text-sm text-consulting-slate dark:text-slate-400 leading-relaxed">{item.text}</p>
+              <p className="text-sm text-muted leading-relaxed">{item.text}</p>
             </motion.div>
           ))}
         </div>

@@ -28,7 +28,7 @@ export function DemoJdInput({ value, disabled, error, onChange }: DemoJdInputPro
 
   return (
     <section aria-labelledby="demo-jd-heading" className="flex flex-col gap-3">
-      <h2 id="demo-jd-heading" className="text-sm font-semibold text-consulting-navy dark:text-white">
+      <h2 id="demo-jd-heading" className="text-sm font-medium text-ink ">
         2 · Job description
       </h2>
 
@@ -49,7 +49,7 @@ export function DemoJdInput({ value, disabled, error, onChange }: DemoJdInputPro
           const next = event.target.value;
           onChange(next.trim() === "" ? null : next);
         }}
-        className="w-full rounded-lg border border-slate-300 bg-white p-3 text-sm leading-relaxed text-consulting-navy placeholder:text-slate-400 focus:border-consulting-royal focus:outline-none focus:ring-2 focus:ring-consulting-royal/30 disabled:opacity-60 dark:border-white/15 dark:bg-white/[0.03] dark:text-slate-100"
+        className="w-full rounded-sm border border-hair bg-surface p-3 text-sm leading-relaxed text-ink placeholder:text-muted focus:border-gold-line focus:outline-none focus:ring-2 focus:ring-gold-line/30 disabled:opacity-60 "
       />
 
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -57,7 +57,7 @@ export function DemoJdInput({ value, disabled, error, onChange }: DemoJdInputPro
           type="button"
           onClick={() => onChange(null)}
           disabled={disabled || usingSample}
-          className="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-medium text-consulting-slate transition-colors hover:bg-slate-100 disabled:opacity-50 dark:border-white/15 dark:text-slate-300 dark:hover:bg-white/[0.06]"
+          className="rounded-sm border border-hair px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:bg-paper disabled:opacity-50 "
         >
           Use the sample posting
         </button>
@@ -68,8 +68,8 @@ export function DemoJdInput({ value, disabled, error, onChange }: DemoJdInputPro
           aria-live="polite"
           className={
             error || overLimit
-              ? "text-xs text-red-600 dark:text-red-400"
-              : "text-xs text-consulting-slate dark:text-slate-400"
+              ? "text-xs text-red-600 "
+              : "text-xs text-muted "
           }
         >
           {error

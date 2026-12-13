@@ -87,7 +87,7 @@ const Navbar = () => {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => closeMenu(true)}
-            className="md:hidden fixed inset-0 z-40 bg-consulting-navy/30 dark:bg-black/50"
+            className="md:hidden fixed inset-0 z-40 bg-ink/30 "
             aria-hidden="true"
           />
         )}
@@ -95,13 +95,13 @@ const Navbar = () => {
       <nav
         ref={navRef}
         className={`fixed top-0 inset-x-0 z-50 px-4 sm:px-6 transition-[padding] duration-300 ease-calm ${
-          scrolled ? 'pt-3' : 'pt-6'
-        }`}
+ scrolled ? 'pt-3' : 'pt-6'
+ }`}
       >
         <div
           className={`mx-auto flex justify-between items-center transition-all duration-300 ease-calm ${
-            scrolled
-              ? `max-w-4xl rounded-full border border-slate-200/70 dark:border-white/10 bg-white/80 dark:bg-[#0B1120]/80 backdrop-blur-md px-6 py-3 ${ELEVATION_FLOATING}`
+ scrolled
+ ? `max-w-5xl rounded-full border border-hair/70  bg-surface/95 backdrop-blur-md px-6 py-3 ${ELEVATION_FLOATING}`
               : 'max-w-7xl px-2 py-2'
           }`}
         >
@@ -111,12 +111,12 @@ const Navbar = () => {
           transition={{ duration: 0.5, ease: EASE_CALM }}
           className="flex items-center gap-2"
         >
-          <Link href="/" className="text-xl font-bold tracking-tight text-consulting-navy dark:text-[#F9FAFB]">
+          <Link href="/" className="whitespace-nowrap text-xl font-bold tracking-tight text-ink ">
             {SITE_CONFIG.name}
           </Link>
-          <div className="h-4 w-px bg-slate-300 dark:bg-slate-600 mx-2 hidden sm:block" />
-          <span className="hidden sm:block text-xs font-mono uppercase tracking-widest text-consulting-slate dark:text-[#CBD5E1]">
-            Research & Intelligence
+          <div className="h-4 w-px bg-hair mx-2 hidden lg:block" />
+          <span className="hidden whitespace-nowrap lg:block text-xs uppercase tracking-widest text-muted ">
+            Research & AI
           </span>
         </motion.div>
 
@@ -126,7 +126,7 @@ const Navbar = () => {
             <Link
               key={link.name}
               href={link.href}
-              className="text-sm font-medium text-consulting-slate dark:text-[#CBD5E1] hover:text-consulting-royal dark:hover:text-consulting-royal transition-colors duration-200 ease-calm"
+              className="text-sm font-medium text-muted hover:text-gold transition-colors duration-200 ease-calm"
             >
               {link.name}
             </Link>
@@ -140,7 +140,7 @@ const Navbar = () => {
           <button
             ref={toggleButtonRef}
             onClick={() => setIsOpen((v) => !v)}
-            className="p-2 text-consulting-navy dark:text-[#F9FAFB]"
+            className="p-2 text-ink "
             aria-label="Toggle Menu"
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
@@ -159,7 +159,7 @@ const Navbar = () => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: EASE_CALM }}
-            className="md:hidden relative z-50 bg-white dark:bg-[#111827] border-b border-slate-200 dark:border-slate-700/50 overflow-hidden"
+            className="md:hidden relative z-50 bg-surface border-b border-hair overflow-hidden"
           >
             <div className="px-6 py-6 flex flex-col gap-4">
               {NAV_LINKS.map((link) => (
@@ -167,7 +167,7 @@ const Navbar = () => {
                   key={link.name}
                   href={link.href}
                   onClick={() => setIsOpen(false)}
-                  className="text-lg font-medium text-consulting-slate dark:text-[#CBD5E1] hover:text-consulting-royal dark:hover:text-consulting-royal transition-colors duration-200 ease-calm"
+                  className="text-lg font-medium text-muted hover:text-gold transition-colors duration-200 ease-calm"
                 >
                   {link.name}
                 </Link>

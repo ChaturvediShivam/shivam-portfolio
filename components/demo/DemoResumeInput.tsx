@@ -78,7 +78,7 @@ export function DemoResumeInput({ value, label, disabled, onChange }: DemoResume
     <section aria-labelledby="demo-resume-heading" className="flex flex-col gap-3">
       <h2
         id="demo-resume-heading"
-        className="text-sm font-semibold text-consulting-navy dark:text-white"
+        className="text-sm font-medium text-ink "
       >
         1 · Resume
       </h2>
@@ -103,7 +103,7 @@ export function DemoResumeInput({ value, label, disabled, onChange }: DemoResume
             onChange({ text: null, label: SAMPLE_LABEL });
           }}
           disabled={disabled || usingSample}
-          className="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-medium text-consulting-slate transition-colors hover:bg-slate-100 disabled:opacity-50 dark:border-white/15 dark:text-slate-300 dark:hover:bg-white/[0.06]"
+          className="rounded-sm border border-hair px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:bg-paper disabled:opacity-50 "
         >
           Use the sample resume
         </button>
@@ -117,8 +117,8 @@ export function DemoResumeInput({ value, label, disabled, onChange }: DemoResume
         aria-live="polite"
         className={
           error
-            ? "text-xs text-red-600 dark:text-red-400"
-            : "text-xs text-consulting-slate dark:text-slate-400"
+            ? "text-xs text-red-600 "
+            : "text-xs text-muted "
         }
       >
         {error

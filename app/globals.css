@@ -26,3 +26,132 @@
     @apply max-w-7xl mx-auto px-6 py-24 md:py-32;
   }
 }
+
+/* ---- Marketing theme (gold editorial) -------------------------------------
+   Scoped to `.site` (set on the marketing <body>) so admin/auth, which share
+   this stylesheet, keep their own look. Values are space-separated RGB so
+   Tailwind can apply opacity. Contrast (WCAG): ink 16:1, muted 6.7:1,
+   gold text 5.9:1 on paper (light) / 8.6:1 (dark); gold-line is for graphics
+   only (3.6:1 light). */
+.site {
+  --paper: 250 246 236;      /* #FAF6EC */
+  --surface: 255 253 247;    /* #FFFDF7 */
+  --ink: 28 24 18;           /* #1C1812 */
+  --muted: 94 86 74;         /* #5E564A */
+  --gold: 122 90 28;         /* #7A5A1C  bronze — text */
+  --gold-line: 160 124 44;   /* #A07C2C  lines, icons, dot */
+  --hair: 228 220 200;       /* #E4DCC8 */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1); /* the one easing: see lib/ease.ts */
+  background-color: rgb(var(--paper));
+  color: rgb(var(--ink));
+}
+.dark .site {
+  --paper: 15 13 10;         /* #0F0D0A */
+  --surface: 23 20 15;       /* #17140F */
+  --ink: 242 237 227;        /* #F2EDE3 */
+  --muted: 163 155 139;      /* #A39B8B */
+  --gold: 201 169 97;        /* #C9A961  champagne */
+  --gold-line: 201 169 97;
+  --hair: 44 39 30;          /* #2C271E */
+  /* A legacy `.dark body` rule (admin navy #0B1120) out-ranks `.site`; restate the
+     page colours here so the body paints the gold theme, not the old navy. */
+  background-color: rgb(var(--paper));
+  color: rgb(var(--ink));
+}
+.site [class*="transition"] { transition-timing-function: var(--ease-calm); }
+.site ::selection { background: rgb(var(--gold-line) / 0.3); }
+.site :focus-visible { outline: 2px solid rgb(var(--gold-line)); outline-offset: 3px; }
+
+/* ---- Case Studies: pinned horizontal scroll ---------------------------------
+   Layout is decided here, in CSS only (never from JS), so server and client
+   render identically and nothing shifts. Pinned mode needs a roomy viewport and
+   no reduced-motion preference; everywhere else the cards are a normal stack. */
+.site .hs-track { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+@media (min-width: 1024px) { .site .hs-track { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+.site .hs-progress { display: none; }
+@media (max-width: 1023px), (max-height: 719px), (prefers-reduced-motion: reduce) {
+  .site .hs-track { transform: none !important; }
+}
+@media (min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .site .hs-outer { height: 240vh; }
+  .site .hs-sticky {
+    position: sticky; top: 0; height: 100vh; overflow: clip;
+    display: flex; flex-direction: column; justify-content: center; gap: 1.25rem;
+    padding-top: 6rem; padding-bottom: 1.25rem;
+  }
+  .site .hs-track {
+    display: flex; flex-direction: row; gap: 2rem; width: max-content;
+    padding-left: max(1.5rem, calc((100vw - 80rem) / 2 + 1.5rem));
+    padding-right: max(1.5rem, calc((100vw - 80rem) / 2 + 1.5rem));
+    will-change: transform;
+  }
+  .site .hs-card { width: min(44rem, 56vw); max-height: calc(100vh - 17rem); overflow-y: auto; }
+  .site .hs-progress { display: flex; }
+}
+/* In pinned mode the sticky frame is short; the heading block gives up its section padding. */
+@media (min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .site .hs-head {
+    padding-top: 0; padding-bottom: 0; max-width: none;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 3rem;
+  }
+  .site .hs-head > * { margin: 0; }
+  .site .hs-head p { max-width: 26rem; font-size: 0.95rem; }
+  .site .hs-head h2 { font-size: 2.5rem; }
+}
+@media not all and (min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .site .hs-track-wrap { padding: 0 1.5rem 4rem; max-width: 80rem; margin: 0 auto; width: 100%; }
+}
+
+/* 200ms page fade (marketing template). Disabled for reduced motion. */
+@keyframes page-fade { from { opacity: 0.01; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .site .page-fade { animation: page-fade 200ms var(--ease-calm) both; }
+}
+
+/* ---- Print (independent-analysis PDFs) -------------------------------------
+   Browsers drop backgrounds when printing, so dark-mode tokens would leave
+   pale ink on white paper. Force the light tokens, hide site chrome. */
+@page { size: A4; margin: 16mm 15mm; }
+@media print {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .dark .site, .site {
+    --paper: 255 255 255; --surface: 255 255 255; --ink: 28 24 18; --muted: 94 86 74;
+    --gold: 122 90 28; --gold-line: 160 124 44; --hair: 214 206 186;
+    background: #fff; color: rgb(28 24 18);
+  }
+  .site nav, .site footer:not(.work-article footer), .no-print, .site > div[class*="fixed"], .site button[aria-label*="top" i] { display: none !important; }
+  html, body { background: #fff !important; color-scheme: light !important; }
+  [data-reveal], .split-line { opacity: 1 !important; transform: none !important; }
+  .work-article svg path { stroke-dashoffset: 0 !important; stroke-dasharray: none !important; }
+  .work-page { padding: 0 !important; background: #fff !important; }
+  .work-article { max-width: none !important; padding: 0 !important; }
+  .work-article { font-size: 11pt; }
+  /* Tighter vertical rhythm on paper (type size untouched). */
+  .work-article h2 { margin-top: 1.4rem !important; }
+  .work-article p, .work-article ul, .work-article ol { margin-top: 0.55rem !important; margin-bottom: 0.55rem !important; }
+  .work-article li { margin-top: 0.3rem !important; }
+  .work-article section, .work-article footer { margin-top: 0.9rem !important; padding-top: 0.6rem !important; }
+  .work-article figure, .work-article .my-8, .work-article .my-10 { margin-top: 1.1rem !important; margin-bottom: 1.1rem !important; }
+  .work-article a { text-decoration: none; }
+  .work-article .overflow-x-auto { overflow: visible !important; }
+  .work-article table { min-width: 0 !important; }
+}
+
+/* ---- Scroll engine (GSAP + Lenis) ------------------------------------------ */
+/* Hero headline: CSS-only reveal, so the H1 is in the server HTML and animates
+   with no JS. Starts at opacity .01 (not 0) so it stays the LCP candidate. */
+@keyframes hero-rise { from { opacity: 0.01; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .site .hero-rise { animation: hero-rise 0.36s var(--ease-calm) 0.05s both; }
+}
+/* SplitText line masks: keep descenders (g, j, p) from being clipped. */
+.site .split-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
+/* If the engine fails to load (data-motion="off"), the pinned section falls back to the plain stack. */
+html[data-motion="off"] .site .hs-outer { height: auto; }
+html[data-motion="off"] .site .hs-sticky { position: static; height: auto; overflow: visible; display: block; padding: 0; }
+html[data-motion="off"] .site .hs-track { display: grid; grid-template-columns: 1fr; width: auto; padding: 0; gap: 1.5rem; transform: none !important; }
+@media (min-width: 1024px) { html[data-motion="off"] .site .hs-track { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+html[data-motion="off"] .site .hs-card { width: auto; max-height: none; overflow: visible; }
+html[data-motion="off"] .site .hs-progress { display: none; }
+html[data-motion="off"] .site .hs-head { display: block; padding-top: 6rem; max-width: 42rem; }
+html[data-motion="off"] .site .hs-track-wrap { padding: 0 1.5rem 4rem; max-width: 80rem; margin: 0 auto; width: 100%; }

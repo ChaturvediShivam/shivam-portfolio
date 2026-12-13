@@ -98,17 +98,17 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 md:py-32 bg-[#F8FAFC] dark:bg-[#0B1120]">
+    <section id="contact" className="py-24 md:py-32 bg-paper ">
       <div className="max-w-3xl mx-auto px-6">
         {/* Conversion headline */}
         <motion.div {...headingReveal(reduce)} className="text-center mb-12 space-y-4">
-          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-consulting-royal dark:text-blue-400 font-semibold">
+          <span className="text-xs uppercase tracking-[0.16em] text-gold font-semibold">
             Get in Touch
           </span>
-          <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.02em] leading-[1.1] text-consulting-navy dark:text-[#F9FAFB]">
+          <h2 data-split-lines className="font-display text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.1] text-ink ">
             Need strategic intelligence, competitive insights, or due diligence support?
           </h2>
-          <p className="text-base md:text-lg text-consulting-slate dark:text-slate-300 leading-relaxed max-w-2xl mx-auto">
+          <p className="text-base md:text-lg text-muted leading-relaxed max-w-2xl mx-auto">
             Let&apos;s discuss how structured research can support better decisions.
           </p>
         </motion.div>
@@ -117,17 +117,17 @@ export default function Contact() {
             quality as the Case Study cards, instead of a generic bordered box. */}
         <motion.div
           {...headingReveal(reduce, 0.1)}
-          className="bg-white dark:bg-[#111827] rounded-xl border border-slate-200 dark:border-white/10 overflow-hidden"
+          className="bg-surface rounded-sm border border-hair overflow-hidden"
         >
-          <div aria-hidden="true" className="h-1 w-full bg-consulting-royal" />
+          <div aria-hidden="true" className="h-1 w-full bg-gold-line" />
           <div className="p-6 md:p-10">
           {status === "success" ? (
             <div role="status" className="text-center py-10 space-y-4">
-              <div className="w-16 h-16 rounded-full bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 flex items-center justify-center mx-auto">
+              <div className="w-16 h-16 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto">
                 <CheckCircle size={32} aria-hidden="true" />
               </div>
-              <h3 className="text-2xl font-bold text-consulting-navy dark:text-[#F9FAFB]">Inquiry sent</h3>
-              <p className="text-consulting-slate dark:text-[#CBD5E1]">
+              <h3 className="font-display text-2xl font-medium text-ink ">Inquiry sent</h3>
+              <p className="text-muted ">
                 Thank you. Your inquiry has been received. I will respond within 24 hours.
               </p>
               <Button
@@ -172,7 +172,7 @@ export default function Contact() {
               />
 
               <div className="space-y-2">
-                <label htmlFor="message" className="text-sm font-semibold dark:text-slate-300">
+                <label htmlFor="message" className="text-sm font-semibold ">
                   Message *
                 </label>
                 <textarea
@@ -183,7 +183,7 @@ export default function Contact() {
                   value={form.message}
                   onChange={handleChange}
                   placeholder="Tell me about the research challenge, decision, or engagement you need support with."
-                  className="w-full px-4 py-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 outline-none focus:ring-2 focus:ring-consulting-royal transition-all dark:text-white resize-none"
+                  className="w-full px-4 py-3 rounded-sm border border-hair bg-paper outline-none focus:ring-2 focus:ring-gold-line transition-all resize-none"
                 />
               </div>
 
@@ -223,7 +223,7 @@ export default function Contact() {
               )}
 
               {status === "error" && (
-                <div role="alert" className="flex items-center gap-2 text-sm text-red-700 bg-red-50 p-3 rounded-lg">
+                <div role="alert" className="flex items-center gap-2 text-sm text-red-700 bg-red-50 p-3 rounded-sm">
                   <AlertCircle size={16} aria-hidden="true" />
                   <span>{errorMsg}</span>
                 </div>
@@ -234,7 +234,7 @@ export default function Contact() {
                 variant="primary"
                 size="lg"
                 disabled={status === "loading"}
-                className="group inline-flex items-center justify-center w-full px-6 h-12 text-sm font-semibold whitespace-nowrap rounded-lg transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-consulting-royal/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#0B1120] bg-consulting-navy hover:bg-consulting-navy-light text-white shadow-[0_8px_20px_-12px_rgba(10,25,47,0.50)] hover:shadow-[0_12px_28px_-12px_rgba(10,25,47,0.55)] hover:-translate-y-0.5 disabled:opacity-70 disabled:hover:translate-y-0 disabled:cursor-not-allowed"
+                className="group inline-flex items-center justify-center w-full px-6 h-12 text-sm font-semibold whitespace-nowrap rounded-sm transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-line/60 focus-visible:ring-offset-2 focus-visible:ring-offset-paper bg-ink hover:bg-ink/90 text-paper  hover: hover:-translate-y-0.5 disabled:opacity-70 disabled:hover:translate-y-0 disabled:cursor-not-allowed"
               >
                 {status === "loading" ? (
                   <>
@@ -262,27 +262,27 @@ export default function Contact() {
             href={SITE_CONFIG.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-4 p-5 rounded-xl bg-white dark:bg-white/[0.02] border border-slate-200 dark:border-white/10 hover:border-consulting-royal/40 hover:shadow-[0_16px_32px_-20px_rgba(10,25,47,0.18)] dark:hover:shadow-[0_16px_32px_-20px_rgba(0,0,0,0.55)] hover:-translate-y-0.5 transition-all duration-300 ease-calm group"
+            className="flex items-center gap-4 p-5 rounded-sm bg-surface border border-hair hover:border-gold-line/40 hover: dark: hover:-translate-y-0.5 transition-all duration-300 ease-calm group"
           >
-            <div className="flex items-center justify-center w-11 h-11 rounded-lg border border-slate-200 dark:border-white/10 bg-consulting-royal/[0.06] dark:bg-white/[0.03] text-consulting-royal group-hover:bg-consulting-royal/10 transition-colors flex-shrink-0">
+            <div className="flex items-center justify-center w-11 h-11 rounded-sm border border-hair bg-gold-line/[0.06] text-gold group-hover:bg-gold-line/10 transition-colors flex-shrink-0">
               <LinkedinIcon size={20} aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-mono uppercase text-slate-600 dark:text-slate-400">LinkedIn</p>
-              <p className="text-consulting-navy dark:text-[#F9FAFB] font-medium break-words">
+              <p className="text-xs uppercase text-muted ">LinkedIn</p>
+              <p className="text-ink font-medium break-words">
                 linkedin.com/in/<wbr />shivamchaturvedi96
                 <span className="sr-only"> (opens in a new tab)</span>
               </p>
             </div>
           </a>
 
-          <div className="flex items-center gap-4 p-5 rounded-xl bg-white dark:bg-white/[0.02] border border-slate-200 dark:border-white/10">
-            <div className="flex items-center justify-center w-11 h-11 rounded-lg border border-slate-200 dark:border-white/10 bg-consulting-royal/[0.06] dark:bg-white/[0.03] text-consulting-royal flex-shrink-0">
+          <div className="flex items-center gap-4 p-5 rounded-sm bg-surface border border-hair ">
+            <div className="flex items-center justify-center w-11 h-11 rounded-sm border border-hair bg-gold-line/[0.06] text-gold flex-shrink-0">
               <MapPin size={20} aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-mono uppercase text-slate-600 dark:text-slate-400">Location</p>
-              <p className="text-consulting-navy dark:text-[#F9FAFB] font-medium break-words">{CONTACT_INFO.location}</p>
+              <p className="text-xs uppercase text-muted ">Location</p>
+              <p className="text-ink font-medium break-words">{CONTACT_INFO.location}</p>
             </div>
           </div>
         </motion.div>
