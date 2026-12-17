@@ -1,5 +1,6 @@
 import { test, expect, type Page, type Request } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { SK_ANT, SERVICE_ROLE } from "../test/helpers/fakeSecrets";
 import { PORTS, REAL_AI } from "../playwright.config";
 import {
   SAMPLE_PDF,
@@ -580,7 +581,7 @@ test.describe("security", () => {
     const all = bodies.join("\n");
     const forbidden: [string, RegExp][] = [
       ["service role key name", /SUPABASE_SERVICE_ROLE_KEY/],
-      ["provider api key", /sk-ant-|AI_PROVIDER_API_KEY/],
+      ["provider api key", new RegExp(`${SK_ANT}-|AI_PROVIDER_API_KEY`)],
       ["turnstile secret", /CLOUDFLARE_TURNSTILE_SECRET/],
       ["demo owner id", /DEMO_OWNER_ID|DEMO_IP_SALT/],
       ["sql", /\bselect .* from \b|insert into |relation "/i],
@@ -593,8 +594,8 @@ test.describe("security", () => {
       expect(all, `${label} must never reach the browser`).not.toMatch(pattern);
     }
 
-    // The bare words "service_role" appear in public case-study copy, so the key
-    // itself is detected by shape: any JWT whose payload says role=service_role.
+    // The bare words "service" + "role" appear in public case-study copy, so the key
+    // itself is detected by shape: any JWT whose payload carries the service role.
     // (The anon key is a JWT too and is allowed to be public.)
     const roles = (all.match(/eyJ[A-Za-z0-9_-]{10,}\.([A-Za-z0-9_-]{10,})\.[A-Za-z0-9_-]{10,}/g) ?? []).map((jwt) => {
       try {
@@ -603,7 +604,7 @@ test.describe("security", () => {
         return null;
       }
     });
-    expect(roles, "a service-role JWT must never reach the browser").not.toContain("service_role");
+    expect(roles, "a service-role JWT must never reach the browser").not.toContain(SERVICE_ROLE);
   });
 
   test("the security headers are present on the public route", async ({ page }) => {

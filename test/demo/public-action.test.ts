@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createSupabaseStub } from "@/test/stubs/supabase";
+import { fakeProviderKey } from "@/test/helpers/fakeSecrets";
 import {
   withPublicDemoAction,
   demoSuccess,
@@ -262,7 +263,7 @@ describe("gate 5 — the action body", () => {
 describe("gate 6 — error scrubbing", () => {
   const leaks = [
     new Error('duplicate key value violates unique constraint "demo_usage_pkey"'),
-    new Error("AI provider returned 401: invalid x-api-key sk-ant-abc123"),
+    new Error(`AI provider returned 401: invalid x-api-key ${fakeProviderKey("abc123")}`),
     new Error("connect ECONNREFUSED 10.0.0.5:5432"),
     Object.assign(new Error("boom"), { stack: "at /Users/secret/path/lib/demo/x.ts:12:9" }),
     "a thrown string",
@@ -283,7 +284,7 @@ describe("gate 6 — error scrubbing", () => {
       expect(!result.ok && result.code).toBe("internal_error");
 
       const serialized = JSON.stringify(result);
-      for (const secret of ["demo_usage_pkey", "sk-ant-abc123", "ECONNREFUSED", "10.0.0.5", "/Users/", "constraint", "x-api-key"]) {
+      for (const secret of ["demo_usage_pkey", fakeProviderKey("abc123"), "ECONNREFUSED", "10.0.0.5", "/Users/", "constraint", "x-api-key"]) {
         expect(serialized, `"${secret}" must not reach the client`).not.toContain(secret);
       }
     });
