@@ -3,6 +3,7 @@ import { createSupabaseStub } from "@/test/stubs/supabase";
 import { logDemoEvent } from "@/lib/demo/telemetry";
 import { withPublicDemoAction, demoSuccess, demoFailure } from "@/lib/demo/publicAction";
 import { DEMO_VISITOR_LIMIT } from "@/lib/demo/config";
+import { SK_ANT } from "@/test/helpers/fakeSecrets";
 
 /**
  * Every failure the demo can produce, and the event it leaves behind.
@@ -235,7 +236,10 @@ describe("failure results never carry internals", () => {
     for (const result of results) {
       const serialized = JSON.stringify(result);
       expect(serialized).not.toMatch(
-        /supabase|postgres|anthropic|sk-ant|DEMO_OWNER_ID|DEMO_IP_SALT|test-salt|FEATURE_|203\.0\.113/i,
+        new RegExp(
+          `${/supabase|postgres|anthropic|DEMO_OWNER_ID|DEMO_IP_SALT|test-salt|FEATURE_|203\.0\.113/.source}|${SK_ANT}`,
+          "i",
+        ),
       );
     }
   });

@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createSupabaseStub } from "@/test/stubs/supabase";
+import { SK_ANT, SERVICE_ROLE } from "@/test/helpers/fakeSecrets";
 import { withPublicDemoAction, demoSuccess } from "@/lib/demo/publicAction";
 import { demoConfigured, demoDailyTokenBudget } from "@/lib/demo/config";
 
@@ -176,9 +177,9 @@ describe(".env.example is a template, not a leak", () => {
   it("carries no real secret", () => {
     // Shapes, not names: a placeholder may be called anything, but a live key
     // looks like a live key.
-    expect(example).not.toMatch(/sk-ant-[A-Za-z0-9]{10,}/);
+    expect(example).not.toMatch(new RegExp(`${SK_ANT}-[A-Za-z0-9]{10,}`));
     expect(example).not.toMatch(/eyJ[A-Za-z0-9_-]{20,}\./); // a JWT, e.g. a Supabase key
-    expect(example).not.toMatch(/service_role.*eyJ/);
+    expect(example).not.toMatch(new RegExp(`${SERVICE_ROLE}.*eyJ`));
     // The demo owner is a real uuid in .env.local and must stay a placeholder here.
     expect(example).not.toMatch(
       /DEMO_OWNER_ID=[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/,

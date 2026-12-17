@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import type { AiCapabilities, AiCompletion, AiRequest, AiTaskClass, AiUsage } from "@/types/ai";
 import type { AiProvider } from "@/lib/ai/providers/provider";
 import { createSupabaseStub, type SupabaseStub } from "@/test/stubs/supabase";
+import { fakeProviderKey } from "@/test/helpers/fakeSecrets";
 import { AI_UNAVAILABLE_NOTE } from "@/lib/demo/analysis";
 
 /**
@@ -387,13 +388,13 @@ describe("every AI failure degrades to the deterministic score", () => {
     const stub = stubClient();
     resolveClient.mockReturnValue(stub.client);
     resolveProvider.mockReturnValue(
-      new StubProvider([new Error("401 invalid x-api-key sk-ant-secret123")]),
+      new StubProvider([new Error(`401 invalid x-api-key ${fakeProviderKey("secret123")}`)]),
     );
 
     const result = await analyzeDemoAction(SAMPLE_INPUT);
 
     const serialized = JSON.stringify(result);
-    expect(serialized).not.toContain("sk-ant-secret123");
+    expect(serialized).not.toContain(fakeProviderKey("secret123"));
     expect(serialized).not.toContain("x-api-key");
     expect(serialized).not.toContain("401");
   });

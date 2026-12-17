@@ -3,6 +3,7 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { DemoActionResult } from "@/lib/demo/publicAction";
 import type { DemoAnalysisData } from "@/lib/demo/analysis";
+import { SK_ANT } from "@/test/helpers/fakeSecrets";
 
 /**
  * The demo's UI, driven through the real components.
@@ -328,7 +329,10 @@ describe("gate failures render safe copy only", () => {
       expect(alert).toHaveTextContent(message);
       // Nothing from the machine room, in any failure.
       expect(document.body.textContent).not.toMatch(
-        /supabase|postgres|anthropic|sk-ant|FEATURE_|DEMO_[A-Z]|Error:|stack trace|\bat .*\.tsx?:\d/i,
+        new RegExp(
+          `${/supabase|postgres|anthropic|FEATURE_|DEMO_[A-Z]|Error:|stack trace|\bat .*\.tsx?:\d/.source}|${SK_ANT}`,
+          "i",
+        ),
       );
     });
   }
