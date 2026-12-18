@@ -151,6 +151,17 @@ describe("homepage case-file content", () => {
     expect(src).not.toMatch(/opacity: 0\.\d/); // no half-faded leftovers
   });
 
+  it("keeps fixed UI out of the way: no separate corner counter beside back-to-top, pill hidden on small screens, padded footer", () => {
+    const css = readFileSync(join(process.cwd(), "app/dossier.css"), "utf8");
+    expect(css).not.toContain(".dsr-corner");
+    expect(css).toMatch(/@media \(max-width: 640px\) \{ \.site \.dsr-hud \{ display: none; \} \}/);
+    expect(css).toMatch(/\.site footer \{ padding-bottom: 4\.5rem; \}/);
+    expect(css).toContain('.dsr-hud[data-hide="1"]');
+    const hud = readFileSync(join(process.cwd(), "components/dossier/Hud.tsx"), "utf8");
+    expect(hud).toContain('querySelector("footer")'); // steps aside over the footer
+    expect(hud).not.toContain("dsr-corner");
+  });
+
   it("pins only when JavaScript is on, so a no-JS visitor gets a plain stack", () => {
     const css = readFileSync(join(process.cwd(), "app/dossier.css"), "utf8");
     expect(css).toContain('html[data-js="1"] .site .dsr-tl-sticky {');

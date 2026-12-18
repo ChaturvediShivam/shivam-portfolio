@@ -117,11 +117,13 @@ html[data-loader="1"] .site nav { visibility: hidden; }
 .site .dsr-hud-sec { position: relative; display: grid; }
 .site .dsr-hud-sec > span { grid-area: 1 / 1; white-space: nowrap; opacity: 0; transform: translateY(6px); transition: opacity 0.3s var(--ease-calm), transform 0.3s var(--ease-calm); }
 .site .dsr-hud-sec > span[data-on="1"] { opacity: 1; transform: none; }
-.site .dsr-corner {
-  position: fixed; right: 4.75rem; bottom: 1.35rem; z-index: 45; text-align: right; pointer-events: none;
-  font-variant-numeric: tabular-nums;
-}
-@media (max-width: 640px) { .site .dsr-corner { display: none; } .site .dsr-hud-sec .dsr-lbl-muted { display: none; } }
+.site .dsr-hud-read { display: flex; gap: 0.35rem; align-items: baseline; padding-left: 0.7rem; border-left: 1px solid rgb(var(--hair)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.site .dsr-hud { background: rgb(var(--surface) / 0.94); transition: opacity 0.3s var(--ease-calm), transform 0.3s var(--ease-calm); }
+.site .dsr-hud[data-hide="1"] { opacity: 0; transform: translateY(8px); pointer-events: none; }
+/* Small screens: the top progress bar says it all; no pill to sit over the content. */
+@media (max-width: 640px) { .site .dsr-hud { display: none; } }
+/* Room under the last line of the footer for the back-to-top button and the pill. */
+.site footer { padding-bottom: 4.5rem; }
 
 /* ---- 02 Hero ---------------------------------------------------------------- */
 .site .dsr-hero { min-height: 100svh; display: grid; place-items: center; padding: 6.5rem 1.25rem 3rem; overflow: clip; }
@@ -345,4 +347,4 @@ html[data-motion="off"] .site .dsr-tl-photo { display: none; }
   display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.1rem; font-size: 0.9rem; font-weight: 600; text-decoration: none; border: 1px solid rgb(var(--ink) / 0.35); color: rgb(var(--ink));
 }
 .site .dsr-btn-primary { background: rgb(var(--acc)); border-color: rgb(var(--acc)); color: rgb(var(--paper)); }
-@media print { .site .dsr-hud, .site .dsr-progress, .site .dsr-corner, .site .dsr-loader, .site .dsr-case { display: none !important; } }
+@media print { .site .dsr-hud, .site .dsr-progress, .site .dsr-loader, .site .dsr-case { display: none !important; } }

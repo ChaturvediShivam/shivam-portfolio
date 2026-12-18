@@ -7,7 +7,7 @@ import { SECTIONS, pad2 } from "@/constants/dossier";
  * The always-on HUD: initials badge, current section name and number, a thin
  * progress bar across the top, and a corner counter.
  *
- * The corner counter reads "file read", the share of the page scrolled. There
+ * The counter (inside the pill) reads "% read", the share of the page scrolled. There
  * is no honest "sources checked" figure anywhere in the work, so none is
  * invented. Everything here is decorative duplication of the headings, so it is
  * hidden from assistive tech. Only transforms and text are updated, one rAF per
@@ -17,6 +17,7 @@ export default function Hud() {
   const bar = useRef<HTMLDivElement>(null);
   const read = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState(0);
+  const [atEnd, setAtEnd] = useState(false);
 
   useEffect(() => {
     let raf = 0;
@@ -47,10 +48,16 @@ export default function Hud() {
       const el = document.getElementById(s.id);
       if (el) io.observe(el);
     });
+
+    // Step aside while the footer is on screen, so the pill never covers its text.
+    const footer = document.querySelector("footer");
+    const endIo = new IntersectionObserver(([e]) => setAtEnd(e.isIntersecting), { threshold: 0 });
+    if (footer) endIo.observe(footer);
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       io.disconnect();
+      endIo.disconnect();
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);
@@ -59,7 +66,7 @@ export default function Hud() {
   return (
     <div data-acc={accent} aria-hidden="true">
       <div ref={bar} className="dsr-progress" />
-      <div className="dsr-hud">
+      <div className="dsr-hud" data-hide={atEnd ? "1" : "0"}>
         <span className="dsr-badge">SC</span>
         <span className="dsr-hud-sec">
           {SECTIONS.map((s, i) => (
@@ -69,11 +76,10 @@ export default function Hud() {
             </span>
           ))}
         </span>
-      </div>
-      <div className="dsr-corner">
-        <span className="dsr-lbl dsr-lbl-muted">File read </span>
-        <span className="dsr-lbl dsr-mono" ref={read}>000</span>
-        <span className="dsr-lbl dsr-lbl-muted">%</span>
+        <span className="dsr-hud-read">
+          <span className="dsr-lbl dsr-mono" ref={read}>000</span>
+          <span className="dsr-lbl dsr-lbl-muted">% read</span>
+        </span>
       </div>
     </div>
   );
