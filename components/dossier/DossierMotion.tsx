@@ -14,8 +14,9 @@ import { easeCalm } from "@/lib/ease";
  * reduced motion or a failed engine load: then nothing here runs and the page is
  * the plain, fully visible stack.
  *
- *   desktop (>=1024w, >=720h): hero drift, career timeline, diagonal wipes
- *   anything else:            simple fade/slide for [data-m-reveal], wipes
+ *   desktop (>=1024w, >=720h): hero drift, career timeline
+ *   mouse or trackpad:        ribbon drift (touch devices keep the ribbons still)
+ *   anything else:            simple fade/slide for [data-m-reveal]
  */
 export default function DossierMotion() {
   useEffect(() => {
@@ -29,7 +30,10 @@ export default function DossierMotion() {
       mm = gsap.matchMedia();
 
       // Diagonal banners: the text track drifts sideways as the band passes.
-      mm.add("(min-width: 0px)", () => {
+      // Mouse and trackpad only. Touch scrolling runs on the compositor while a
+      // scrub runs on the main thread, so on a phone the drift lags the page and
+      // reads as flicker: there the ribbons stay still.
+      mm.add("(hover: hover) and (pointer: fine)", () => {
         q("[data-wipe-track]").forEach((track) => {
           gsap.fromTo(
             track,

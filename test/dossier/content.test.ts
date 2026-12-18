@@ -163,6 +163,19 @@ describe("homepage case-file content", () => {
     expect(hud).not.toContain("dsr-corner");
   });
 
+  it("keeps the ribbons from jittering on phones", () => {
+    const css = readFileSync(join(process.cwd(), "app/dossier.css"), "utf8");
+    const motion = readFileSync(join(process.cwd(), "components/dossier/DossierMotion.tsx"), "utf8");
+    const engine = readFileSync(join(process.cwd(), "lib/motion-engine.ts"), "utf8");
+    expect(engine).toContain("ScrollTrigger.config({ ignoreMobileResize: true })"); // address bar must not refresh scrubs
+    expect(motion).toContain('mm.add("(hover: hover) and (pointer: fine)"'); // ribbon drift: mouse only
+    expect(css).toMatch(/@media \(hover: hover\) and \(pointer: fine\) \{ \.site \.dsr-wipe-track \{ will-change: transform; \} \}/);
+    expect(css).not.toMatch(/^\.site \.dsr-wipe-track \{[^}]*will-change/m); // never a permanent layer on the static ribbons
+    expect(css).not.toContain("backdrop-filter"); // no blur layer over scrolling content on iOS
+    // Pinned stages use the small viewport height, so the iPad toolbar can't clip them.
+    expect((css.match(/height: 100svh;/g) ?? []).length).toBeGreaterThanOrEqual(2);
+  });
+
   it("pins only when JavaScript is on, so a no-JS visitor gets a plain stack", () => {
     const css = readFileSync(join(process.cwd(), "app/dossier.css"), "utf8");
     expect(css).toContain('html[data-js="1"] .site .dsr-tl-sticky {');

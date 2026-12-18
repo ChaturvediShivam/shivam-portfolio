@@ -96,7 +96,9 @@ html[data-loader="1"] .site nav { visibility: hidden; }
   position: absolute; left: -6%; right: -6%; top: 50%; height: 2.6rem; display: flex; align-items: center;
   background: rgb(var(--acc)); color: rgb(var(--paper)); transform: translateY(-50%) rotate(-1.6deg);
 }
-.site .dsr-wipe-track { display: flex; gap: 2.5rem; white-space: nowrap; padding-left: 2rem; will-change: transform; }
+.site .dsr-wipe-track { display: flex; gap: 2.5rem; white-space: nowrap; padding-left: 2rem; }
+/* Only the element that actually moves gets a layer, and only where it moves (mouse/trackpad). */
+@media (hover: hover) and (pointer: fine) { .site .dsr-wipe-track { will-change: transform; } }
 .site .dsr-wipe-track span { font-family: var(--font-mono), monospace; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 700; }
 
 /* ---- HUD -------------------------------------------------------------------- */
@@ -107,7 +109,7 @@ html[data-loader="1"] .site nav { visibility: hidden; }
 .site .dsr-hud {
   position: fixed; left: 1rem; bottom: 1rem; z-index: 45; display: flex; align-items: center; gap: 0.7rem;
   padding: 0.35rem 0.9rem 0.35rem 0.35rem; border-radius: 999px; border: 1px solid rgb(var(--hair));
-  background: rgb(var(--surface) / 0.88); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  background: rgb(var(--surface) / 0.94);
 }
 .site .dsr-badge {
   display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 999px; position: relative;
@@ -161,7 +163,7 @@ html[data-loader="1"] .site nav { visibility: hidden; }
 }
 @media (min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
   html[data-js="1"] .site .dsr-hero-outer { height: 185vh; }
-  html[data-js="1"] .site .dsr-hero { position: sticky; top: 0; height: 100vh; min-height: 0; padding-top: 5.5rem; padding-bottom: 1.5rem; }
+  html[data-js="1"] .site .dsr-hero { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0; padding-top: 5.5rem; padding-bottom: 1.5rem; }
   html[data-js="1"] .site .dsr-hero-inner { --ph: min(37vh, 25rem); }
   html[data-js="1"] .site .dsr-hero { padding-top: 5rem; }
   html[data-js="1"] .site .dsr-hero-value { margin-top: 1rem; font-size: clamp(1.6rem, min(2.6vw, 4.2vh), 2.5rem); }
@@ -205,7 +207,7 @@ html[data-loader="1"] .site nav { visibility: hidden; }
   html[data-js="1"] .site .dsr-career { padding: 0; }
   html[data-js="1"] .site .dsr-tl-outer { height: calc(80vh + var(--n, 3) * 130vh); } /* 3 cards = 470vh */
   html[data-js="1"] .site .dsr-tl-sticky {
-    position: sticky; top: 0; height: 100vh; overflow: clip; max-width: none; margin: 0; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; max-width: none; margin: 0; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     align-items: center; gap: 3rem; padding: 6.5rem max(1.5rem, calc((100vw - 80rem) / 2 + 1.5rem)) 2rem;
   }
   html[data-js="1"] .site .dsr-tl-photo { display: block; position: relative; height: min(50vh, 32rem); border: 1px solid rgb(var(--acc) / 0.55); padding: 0.35rem; background: rgb(var(--surface)); }

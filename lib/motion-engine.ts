@@ -47,6 +47,10 @@ export async function bootMotion() {
       import("lenis"),
     ]);
     gsap.registerPlugin(ScrollTrigger, SplitText);
+    // On phones the address bar sliding in and out fires `resize`. Without this,
+    // ScrollTrigger re-measures and resets every scrubbed tween each time, which
+    // is what made the section ribbons jump. Width changes (rotation) still refresh.
+    ScrollTrigger.config({ ignoreMobileResize: true });
     // Lenis smooths the wheel; programmatic jumps (anchors, goTo) use the site curve.
     const lenis = new Lenis({ anchors: { duration: 0.8, easing: easeCalm }, autoRaf: false });
     lenis.on("scroll", ScrollTrigger.update);
