@@ -7,7 +7,7 @@
  * estimated or rounded up. Where a case has no real figure, `findings` is left
  * out and the page skips that block.
  */
-import { SITE_CONFIG, PROJECTS, NOTCH_PROJECT, EBOOK_DATA, SKILLS_EVIDENCE_MAP, HERO_CONTENT } from "@/constants";
+import { SITE_CONFIG, PROJECTS, NOTCH_PROJECT, EBOOK_DATA, SKILLS_EVIDENCE_MAP, HERO_CONTENT, SERVICES } from "@/constants";
 import { INDEPENDENT_ANALYSIS } from "@/constants/independent-analysis";
 
 /* ───────────────────────── sections / HUD ───────────────────────── */
@@ -21,6 +21,7 @@ export const SECTIONS = [
   { id: "methods", label: "Method", accent: "bronze" },
   { id: "files", label: "Case files", accent: "champagne" },
   { id: "writing", label: "Writing", accent: "amber" },
+  { id: "services", label: "Services", accent: "bronze" },
   { id: "contact", label: "Contact", accent: "gold" },
 ] as const satisfies readonly { id: string; label: string; accent: Accent }[];
 
@@ -33,29 +34,46 @@ export const DOSSIER_HERO = {
   last: "Chaturvedi",
   tag: "CLASS: RESEARCH ANALYST · STYLE: RESEARCH + AI",
   photo: "/assets/profile-hero.jpg",
-  photoAlt: "Portrait of Shivam Chaturvedi",
+  photoAlt: "Portrait of Shivam Chaturvedi in a dark blazer, in a bright office",
+  /** The one-sentence pitch, shown large under the name. */
+  value: "Research analyst who builds AI tools for research work",
   /** The CV's own summary line, already used as the old hero's subheadline. */
   line: HERO_CONTENT.subheadline,
 };
 
 /* ───────────────────────── career ───────────────────────── */
 
-export type Role = {
-  no: string;
+/**
+ * THE one place to edit the career timeline.
+ *
+ *  - `end` is the last day ("YYYY-MM-DD"). Until that day is over the job reads
+ *    "… – Present", is marked Current and owns the "Current role" banner. After
+ *    it, the dates become "… – Dec 2026" and the banner moves on by itself (the
+ *    home page is re-rendered hourly, so no redeploy is needed).
+ *  - The `kind: "next"` entry is a placeholder. It stays hidden while a job is
+ *    current and appears once none is. To fill it in: set `title`, `org`,
+ *    `start`, `bullets`, and change `kind` to "job". Nothing here is invented.
+ *  - `kind: "independent"` entries (the AI builder work) never take the banner.
+ */
+type RoleSource = {
   title: string;
   org: string;
-  dates: string;
-  current?: boolean;
+  /** "YYYY", "YYYY-MM" or "YYYY-MM-DD" */
+  start?: string;
+  /** Last day, "YYYY-MM" or "YYYY-MM-DD". Omit while the role is open-ended. */
+  end?: string;
+  kind: "job" | "independent" | "next";
   bullets: string[];
 };
 
 /** CV, "Professional Experience" and "AI Projects", in date order. */
-export const ROLES: Role[] = [
+const ROLE_SOURCES: RoleSource[] = [
   {
-    no: "01",
     title: "Research Analyst",
     org: "ZIGRAM",
-    dates: "Nov 2021 – Jan 2024",
+    start: "2021-11",
+    end: "2024-01",
+    kind: "job",
     bullets: [
       "Conducted AML/KYC research, due diligence and intelligence investigations across structured and unstructured information.",
       "Produced 100+ intelligence reports supporting compliance, risk analysis and investigative workflows.",
@@ -63,11 +81,11 @@ export const ROLES: Role[] = [
     ],
   },
   {
-    no: "02",
     title: "Senior Research Associate",
     org: "Robin & Berry (formerly Jasper Colin Research)",
-    dates: "Sep 2024 – Present",
-    current: true,
+    start: "2024-09",
+    end: "2026-12-24", // last day
+    kind: "job",
     bullets: [
       "Deliver market intelligence and competitive research engagements across healthcare, BFSI, technology, industrial and other sectors.",
       "Conduct secondary research, market sizing, competitor benchmarking and structured business analysis.",
@@ -75,16 +93,68 @@ export const ROLES: Role[] = [
     ],
   },
   {
-    no: "03",
     title: "AI builder",
     org: "Independent projects",
-    dates: "2026 – Present",
+    start: "2026",
+    kind: "independent",
     bullets: [
       "Shipped 3 AI applications end to end: a live GenAI tool, a full-stack AI career platform and a native macOS AI app.",
       "Start from the business problem, then use AI to solve it, and validate every AI output.",
     ],
   },
+  // Placeholder for what comes next. Fill in later (see the note above).
+  { title: "Next role", org: "To be announced", kind: "next", bullets: [] },
 ];
+
+export type Role = {
+  no: string;
+  title: string;
+  org: string;
+  dates: string;
+  /** A job that has not ended yet. At most the one that owns the banner. */
+  current: boolean;
+  placeholder: boolean;
+  bullets: string[];
+};
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const fmt = (d: string) => {
+  const [y, m] = d.split("-");
+  return m ? `${MONTHS[Number(m) - 1]} ${y}` : y;
+};
+/** True once the whole last day has passed (a bare "YYYY-MM" means the end of that month). */
+const hasEnded = (end: string | undefined, now: Date) => {
+  if (!end) return false;
+  const [y, m, d] = end.split("-").map(Number);
+  const lastMoment = d ? new Date(y, m - 1, d + 1) : new Date(y, m, 1);
+  return now.getTime() >= lastMoment.getTime();
+};
+
+/** The timeline as of `now`: dates, the current flag and the placeholder all follow ROLE_SOURCES. */
+export function getRoles(now: Date = new Date()): Role[] {
+  const jobOpen = ROLE_SOURCES.some((r) => r.kind === "job" && !hasEnded(r.end, now));
+  return ROLE_SOURCES.filter((r) => r.kind !== "next" || !jobOpen).map((r, i) => {
+    const ended = hasEnded(r.end, now);
+    const placeholder = r.kind === "next";
+    return {
+      no: pad2(i + 1),
+      title: r.title,
+      org: r.org,
+      dates: placeholder ? "Details to follow" : `${fmt(r.start!)} – ${r.end && ended ? fmt(r.end) : "Present"}`,
+      current: r.kind === "job" && !ended,
+      placeholder,
+      bullets: r.bullets,
+    };
+  });
+}
+
+/** What the diagonal banner says, and which card it sits on. Never names a past employer. */
+export function getBanner(roles: Role[]): { index: number; text: string } | null {
+  const cur = roles.findIndex((r) => r.current);
+  if (cur >= 0) return { index: cur, text: `Current role · ${roles[cur].org.split(" (")[0]}` };
+  const next = roles.findIndex((r) => r.placeholder);
+  return next >= 0 ? { index: next, text: "Next role · to be announced" } : null;
+}
 
 /** The CV's own numbers (the hero metrics) plus its "3 AI applications". */
 export const CAREER_STATS = [
@@ -107,11 +177,12 @@ export type MethodRow = { key: string; label: string; steps: { skill: string; me
 
 /** One row per skill group in SKILLS_EVIDENCE_MAP; one step per skill in it. */
 export const METHOD_ROWS: MethodRow[] = (Object.keys(METHOD_LABELS) as (keyof typeof METHOD_LABELS)[]).map((key) => {
-  const group = SKILLS_EVIDENCE_MAP[key] as readonly { skill: string; source: string; meaning: string; usage: string }[];
+  // Five groups name each entry `skill`; researchInfrastructure names it `tool`.
+  const group = SKILLS_EVIDENCE_MAP[key] as readonly { skill?: string; tool?: string; source: string; meaning: string; usage: string }[];
   return {
     key,
     label: METHOD_LABELS[key],
-    steps: group.map(({ skill, meaning, usage }) => ({ skill, meaning, usage })),
+    steps: group.map(({ skill, tool, meaning, usage }) => ({ skill: (skill ?? tool ?? "").trim(), meaning, usage })),
     sources: [...new Set(group.flatMap((g) => g.source.split(/\s*[&/]\s*/)))],
   };
 });
@@ -135,7 +206,11 @@ export type CaseFile = {
   story: string[];
   findings?: { figure: string; text: string }[];
   tools: string[];
-  /** First image is the tile/preview image. Empty = typographic cover. */
+  /**
+ * Real artefacts only: a PDF cover page or a real app screen. Never a photo of one
+ * of this site's own report pages. First image is the tile/preview image. Empty =
+ * typographic cover.
+ */
   images: CaseImage[];
   links: CaseLink[];
   /** Page <title>/description for the non-report cases. */
@@ -178,11 +253,7 @@ export const CASES: CaseFile[] = [
       { figure: "856,299", text: "employees shown for Tata Trusts, a sum of the Tata Group's companies listed as direct children." },
     ],
     tools: ["Sumble", "Company LinkedIn pages", "Careers pages", "Public sources"],
-    images: [
-      shot("sumble-1", "The Sumble audit page: scope, method and the first findings.", 1155, 650),
-      shot("sumble-2", "The Sumble audit: the headcount and parent-linking finding.", 1155, 650),
-      page("sumble-3", "First page of the Sumble India data-quality audit PDF."),
-    ],
+    images: [page("sumble-3", "First page of the Sumble India data-quality audit PDF: title, scope and the first findings.")],
     links: [reportLink, ...pdfLink("sumble-india-data-quality-audit")],
     description: piece("sumble-india-data-quality-audit").standfirst,
   },
@@ -205,11 +276,7 @@ export const CASES: CaseFile[] = [
       { figure: "1991 vs 1977", text: "“Founding year” shows the incorporation date; the business dates from 1977." },
     ],
     tools: ["Comparables.ai", "UN ISIC Rev.4", "India NIC-2008", "Company registry data"],
-    images: [
-      shot("comparables-1", "The Comparables.ai report: a marketing entity coded as a photocopy shop.", 1155, 650),
-      shot("comparables-2", "The Comparables.ai report: the industry-code finding.", 1155, 650),
-      shot("comparables-3", "The Comparables.ai report: the founding-year finding."),
-    ],
+    images: [],
     links: [reportLink],
     description: piece("comparables-india-data-spot-check").standfirst,
   },
@@ -231,11 +298,7 @@ export const CASES: CaseFile[] = [
       { figure: "3 engines", text: "put Abacum first on “alternatives to Pigment”." },
     ],
     tools: ["Google AI Mode", "ChatGPT", "Perplexity", "G2"],
-    images: [
-      shot("drivetrain-1", "The Drivetrain memo: Exhibit 1, Drivetrain's position by question and engine.", 1155, 650),
-      shot("drivetrain-2", "The Drivetrain memo page: summary and method.", 1155, 650),
-      page("drivetrain-3", "First page of the Drivetrain AI search memo PDF."),
-    ],
+    images: [page("drivetrain-3", "First page of the Drivetrain AI search memo PDF: summary and method.")],
     links: [reportLink, ...pdfLink("drivetrain-ai-search-memo")],
     description: piece("drivetrain-ai-search-memo").standfirst,
   },
@@ -257,11 +320,7 @@ export const CASES: CaseFile[] = [
       { figure: "38 vs 116", text: "listed data centres in Hyderabad against Mumbai and Navi Mumbai combined." },
     ],
     tools: ["Government capacity figures", "Company announcements", "Public data"],
-    images: [
-      shot("datacentre-1", "The India data-centre insight: installed capacity against Hyderabad's announced pipeline.", 1155, 650),
-      shot("datacentre-2", "The India data-centre insight: what the numbers mean for compute estimates.", 1155, 650),
-      page("datacentre-3", "First page of the India AI data-centre insight PDF."),
-    ],
+    images: [page("datacentre-3", "First page of the India AI data-centre insight PDF: installed capacity against Hyderabad's announced pipeline.")],
     links: [reportLink, ...pdfLink("india-ai-data-centre-insight")],
     description: piece("india-ai-data-centre-insight").standfirst,
   },
@@ -276,11 +335,8 @@ export const CASES: CaseFile[] = [
     story: [careercrm.problem, careercrm.solution],
     findings: [{ figure: "19", text: "pipeline stages, from draft through offer, negotiation and acceptance." }],
     tools: [...careercrm.stack],
-    images: [
-      shot("careercrm-1", "The CareerCRM project page: summary and what was built."),
-      shot("careercrm-2", "The CareerCRM project page: the Resume AI workflow and the public demo."),
-      shot("careercrm-3", "The CareerCRM project page: architecture and design decisions."),
-    ],
+    // The repo holds no real CareerCRM app screens (only its write-up), so no gallery.
+    images: [],
     links: [
       { label: "Try the Resume AI demo", href: "/demo" },
       { label: "Technical write-up", href: "/projects/careercrm" },
@@ -300,10 +356,7 @@ export const CASES: CaseFile[] = [
       "It is protected with bot checks and usage caps. The demo is public and anonymous, throttled per visitor and bounded by its own token budget, so anyone can try it without an account.",
     ],
     tools: ["Next.js", "TypeScript", "Anthropic API", "Cloudflare Turnstile", "Supabase", "Vercel"],
-    images: [
-      shot("resumeai-1", "The Resume AI demo: upload a resume and paste a job description."),
-      shot("resumeai-2", "The Resume AI demo page."),
-    ],
+    images: [shot("resumeai-1", "The live Resume AI Builder demo: a resume upload box beside a job-description field and an Analyze button.")],
     links: [{ label: "Try the live demo", href: "/demo" }],
     description: "Resume AI Builder: a live GenAI tool that scores a resume against a job description.",
   },
@@ -360,6 +413,21 @@ export const WRITING: WritingItem[] = [
     cta: "Download the PDF",
   },
 ];
+
+/* ───────────────────────── services ───────────────────────── */
+
+/**
+ * "What I can do for you": four of the site's existing SERVICES, by title, with
+ * their own descriptions. Competitive Intelligence is the competitor teardowns,
+ * Market & Industry Research the market sizing, Company & Competitor Analysis the
+ * company and industry profiles, AI-Assisted Research the AI workflows.
+ */
+const SERVICE_TITLES = ["Competitive Intelligence", "Market & Industry Research", "Company & Competitor Analysis", "AI-Assisted Research"] as const;
+export const SERVICE_PICKS = SERVICE_TITLES.map((title, i) => {
+  const s = SERVICES.find((x) => x.title === title);
+  if (!s) throw new Error(`dossier: unknown service ${title}`);
+  return { no: pad2(i + 1), title: s.title, desc: s.desc };
+});
 
 /* ───────────────────────── contact ───────────────────────── */
 

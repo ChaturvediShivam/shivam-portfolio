@@ -1,0 +1,74 @@
+[
+ {
+  "profile": "desktop",
+  "steps": {
+   "countdownGone": true,
+   "emptySubmit": "Please fill in all required fields.",
+   "nameFieldMarkedInvalid": "false",
+   "chipCount": 3,
+   "chipAfterClick": [
+    "false",
+    "true",
+    "false"
+   ],
+   "chipSelectedColor": "rgba(0, 0, 0, 0) / ::before rgb(201, 169, 97)",
+   "invalidEmailReachedApi": true,
+   "invalidEmailResult": "success shown",
+   "success": true,
+   "payloadKeys": "email,message,name,organization,token",
+   "payloadMessageStart": "Topic: Hire me\n\nMock",
+   "payloadTokenIsStub": true,
+   "error429": "Too many requests. Please try again later.",
+   "errorNetwork": "Failed to fetch",
+   "turnstileStubbed": true
+  }
+ },
+ {
+  "profile": "iphone14",
+  "steps": {
+   "countdownGone": true,
+   "emptySubmit": "Please fill in all required fields.",
+   "nameFieldMarkedInvalid": "false",
+   "chipCount": 3,
+   "chipAfterClick": [
+    "false",
+    "true",
+    "false"
+   ],
+   "chipSelectedColor": "rgba(0, 0, 0, 0) / ::before rgb(201, 169, 97)",
+   "invalidEmailReachedApi": true,
+   "invalidEmailResult": "success shown",
+   "success": true,
+   "payloadKeys": "email,message,name,organization,token",
+   "payloadMessageStart": "Topic: Hire me\n\nMock",
+   "payloadTokenIsStub": true,
+   "error429": "Too many requests. Please try again later.",
+   "errorNetwork": "Load failed",
+   "turnstileStubbed": true
+  }
+ },
+ {
+  "profile": "pixel7",
+  "steps": {
+   "countdownGone": true,
+   "emptySubmit": "Please fill in all required fields.",
+   "nameFieldMarkedInvalid": "false",
+   "chipCount": 3,
+   "chipAfterClick": [
+    "false",
+    "true",
+    "false"
+   ],
+   "chipSelectedColor": "rgba(0, 0, 0, 0) / ::before rgb(201, 169, 97)",
+   "invalidEmailReachedApi": true,
+   "invalidEmailResult": "success shown",
+   "success": true,
+   "payloadKeys": "email,message,name,organization,token",
+   "payloadMessageStart": "Topic: Hire me\n\nMock",
+   "payloadTokenIsStub": true,
+   "error429": "Too many requests. Please try again later.",
+   "errorNetwork": "Failed to fetch",
+   "turnstileStubbed": true
+  }
+ }
+]

@@ -6,6 +6,7 @@ import Timeline from "@/components/dossier/Timeline";
 import MethodTable from "@/components/dossier/MethodTable";
 import CaseGrid from "@/components/dossier/CaseGrid";
 import Writing from "@/components/dossier/Writing";
+import Services from "@/components/dossier/Services";
 import ContactDossier from "@/components/dossier/ContactDossier";
 import Wipe from "@/components/dossier/Wipe";
 
@@ -17,6 +18,13 @@ import Wipe from "@/components/dossier/Wipe";
  * return visitors. Reduced motion never sets it.
  */
 const LOADER_GATE = `var d=document.documentElement;d.dataset.js="1";try{if(!location.hash&&!localStorage.getItem("dossier:seen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.dataset.loader="1"}catch(e){}`;
+
+/**
+ * Re-render at most hourly so the career timeline (which depends on today's
+ * date: see getRoles in constants/dossier.ts) moves on after a role's last day
+ * without a redeploy.
+ */
+export const revalidate = 3600;
 
 export default function HomePage() {
   return (
@@ -35,6 +43,8 @@ export default function HomePage() {
       <Wipe to={4} />
       <Writing />
       <Wipe to={5} />
+      <Services />
+      <Wipe to={6} />
       <ContactDossier />
     </>
   );

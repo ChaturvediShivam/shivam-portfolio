@@ -1,0 +1,9 @@
+{
+ "perf": 100,
+ "a11y": 100,
+ "bestPractices": 96,
+ "seo": 100,
+ "lcp": "0.3 s",
+ "cls": "0",
+ "tbt": "0 ms"
+}

@@ -10,6 +10,8 @@ import EscBack from "@/components/dossier/EscBack";
 import Loader from "@/components/dossier/Loader";
 import ContactDossier from "@/components/dossier/ContactDossier";
 import CaseFilePage from "@/components/dossier/CaseFilePage";
+import Hero from "@/components/dossier/Hero";
+import Services from "@/components/dossier/Services";
 import { CASES, getCase } from "@/constants/dossier";
 
 class FakeIO {
@@ -164,6 +166,34 @@ describe("contact chips", () => {
     expect(JSON.parse(fetchMock.mock.calls[0][1].body).message).toBe("A question.");
   });
 
+  it("rejects a malformed email before it reaches the API, and marks the field", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    render(<ContactDossier />);
+    await userEvent.type(screen.getByLabelText(/name \*/i), "Ada");
+    await userEvent.type(screen.getByLabelText(/email \*/i), "not-an-email");
+    await userEvent.type(screen.getByLabelText(/message \*/i), "A question.");
+    await userEvent.click(screen.getByRole("button", { name: /open the file/i }));
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(await screen.findByRole("alert")).toHaveTextContent(/valid email/i);
+    const email = screen.getByLabelText(/email \*/i);
+    expect(email).toHaveAttribute("aria-invalid", "true");
+    expect(email).toHaveFocus();
+    expect(screen.getByText(/like you@company\.com/i)).toBeInTheDocument();
+    // Fixing it clears the mark and lets the send through.
+    await userEvent.clear(email);
+    expect(email).toHaveAttribute("aria-invalid", "false");
+  });
+
+  it("marks every empty required field and focuses the first", async () => {
+    vi.stubGlobal("fetch", vi.fn());
+    render(<ContactDossier />);
+    await userEvent.click(screen.getByRole("button", { name: /open the file/i }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(/fill in all required fields/i);
+    for (const re of [/name \*/i, /email \*/i, /message \*/i]) expect(screen.getByLabelText(re)).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByLabelText(/name \*/i)).toHaveFocus();
+  });
+
   it("shows the server's error and keeps the form", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, json: async () => ({ error: "Too many requests." }) }));
     render(<ContactDossier />);
@@ -178,7 +208,7 @@ describe("case page", () => {
   it("renders story, findings, tools, gallery and links for a case that has them", () => {
     render(<CaseFilePage c={getCase("sumble-india-data-quality-audit")!} />);
     expect(screen.getByRole("heading", { level: 1, name: "Sumble" })).toBeInTheDocument();
-    for (const h of ["Story", "Key findings", "Tools", "Screenshots"]) expect(screen.getByRole("heading", { name: h })).toBeInTheDocument();
+    for (const h of ["Story", "Key findings", "Tools", "Artefact"]) expect(screen.getByRole("heading", { name: h })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /read the full report/i })).toHaveAttribute("href", "#report");
     expect(screen.getByRole("link", { name: /download the pdf/i })).toHaveAttribute("href", expect.stringMatching(/\.pdf$/));
     expect(screen.getByText(/esc/i, { selector: "kbd" })).toBeInTheDocument();
@@ -186,11 +216,45 @@ describe("case page", () => {
 
   it("skips findings and screenshots when there are none", () => {
     const { unmount } = render(<CaseFilePage c={getCase("notch-for-mac")!} />);
-    expect(screen.queryByRole("heading", { name: "Screenshots" })).toBeNull(); // no screenshots exist
+    expect(screen.queryByRole("heading", { name: /artefact/i })).toBeNull(); // no real artefact exists
+    expect(screen.getByRole("img", { name: /cover for the notch for mac case file/i })).toBeInTheDocument(); // typographic cover instead
     expect(screen.getByRole("heading", { name: "Key findings" })).toBeInTheDocument();
     unmount();
     render(<CaseFilePage c={getCase("resume-ai-builder")!} />);
     expect(screen.queryByRole("heading", { name: "Key findings" })).toBeNull(); // no real figure exists
-    expect(screen.getByRole("heading", { name: "Screenshots" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Artefact" })).toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: /^cover for/i })).toBeNull(); // has a real screen, so no cover
+  });
+
+  it("links to the previous and next case, wrapping around at both ends", () => {
+    const { unmount } = render(<CaseFilePage c={CASES[0]} />);
+    const nav = screen.getByRole("navigation", { name: /other case files/i });
+    expect(nav.querySelector('a[rel="prev"]')).toHaveAttribute("href", `/work/${CASES[CASES.length - 1].slug}`);
+    expect(nav.querySelector('a[rel="next"]')).toHaveAttribute("href", `/work/${CASES[1].slug}`);
+    unmount();
+    render(<CaseFilePage c={CASES[CASES.length - 1]} />);
+    const nav2 = screen.getByRole("navigation", { name: /other case files/i });
+    expect(nav2.querySelector('a[rel="next"]')).toHaveAttribute("href", `/work/${CASES[0].slug}`);
+    expect(nav2.querySelector('a[rel="prev"]')).toHaveAttribute("href", `/work/${CASES[CASES.length - 2].slug}`);
+  });
+});
+
+describe("hero", () => {
+  it("shows the value line as visible text under the name, and the name as the h1", () => {
+    render(<Hero />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveAccessibleName("Shivam Chaturvedi");
+    const value = screen.getByText("Research analyst who builds AI tools for research work");
+    expect(value).toBeVisible();
+    expect(value.tagName).toBe("P"); // visible text, not only an aria-label
+    expect(screen.getByRole("img", { name: /portrait of shivam chaturvedi/i })).toBeInTheDocument();
+  });
+});
+
+describe("services", () => {
+  it("lists four services and points to the contact section", () => {
+    render(<Services />);
+    expect(screen.getByRole("heading", { level: 2, name: /what i can do for you/i })).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(4);
+    expect(screen.getByRole("link", { name: /start a file with me/i })).toHaveAttribute("href", "#contact");
   });
 });

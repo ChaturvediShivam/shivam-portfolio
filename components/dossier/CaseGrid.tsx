@@ -4,18 +4,8 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { CASES, pad2, type CaseFile } from "@/constants/dossier";
-
-/** A typographic stand-in for a case with no real screenshot (no image is invented). */
-function Cover({ c }: { c: CaseFile }) {
-  return (
-    <div className="dsr-cover">
-      <span className="dsr-lbl">{c.no} · {c.kind} · {c.year}</span>
-      <span className="dsr-cover-title">{c.name}</span>
-      <span className="dsr-lbl dsr-lbl-muted">{c.tools.slice(0, 3).join(" · ")}</span>
-    </div>
-  );
-}
+import { CASES, pad2 } from "@/constants/dossier";
+import Cover from "./Cover";
 
 /**
  * 04 Case files. Desktop: a large preview on the left follows whichever tile is

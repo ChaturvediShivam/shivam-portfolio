@@ -1,15 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Download } from "lucide-react";
-import type { CaseFile } from "@/constants/dossier";
+import { CASES, type CaseFile } from "@/constants/dossier";
 import EscBack from "./EscBack";
+import Cover from "./Cover";
 
 /**
  * The case page: big title, one-line hook, STORY, KEY FINDINGS, TOOLS, a
- * screenshot gallery, links and "ESC · back to files". Blocks with no real
- * content (no findings, no screenshots) are skipped, not padded.
+ * gallery of real artefacts (a PDF cover page or a real app screen; never a
+ * photo of a report page), links, previous/next case and "ESC · back to files".
+ * Blocks with no real content (no findings, no artefacts) are skipped, not
+ * padded; a case with no artefact gets a typographic cover instead.
  */
 export default function CaseFilePage({ c }: { c: CaseFile }) {
+  const at = CASES.findIndex((x) => x.slug === c.slug);
+  const prev = CASES[(at - 1 + CASES.length) % CASES.length];
+  const next = CASES[(at + 1) % CASES.length];
   return (
     <article className="dsr-case dsr-dots no-print" data-acc="champagne" aria-labelledby="case-h">
       <div className="dsr-case-wipe" aria-hidden="true" />
@@ -22,6 +28,12 @@ export default function CaseFilePage({ c }: { c: CaseFile }) {
         <p className="dsr-lbl" style={{ marginTop: "2.5rem" }}>{c.no} · {c.kind} · {c.year}</p>
         <h1 id="case-h" className="dsr-case-title">{c.name}</h1>
         <p className="text-muted" style={{ fontSize: "1.2rem", maxWidth: "40rem", lineHeight: 1.5 }}>{c.hook}</p>
+
+        {c.images.length === 0 && (
+          <div className="dsr-case-cover">
+            <Cover c={c} labelled />
+          </div>
+        )}
 
         <div className="dsr-case-cols">
           <section aria-labelledby="story-h">
@@ -60,7 +72,7 @@ export default function CaseFilePage({ c }: { c: CaseFile }) {
 
         {c.images.length > 0 && (
           <section aria-labelledby="gal-h" style={{ marginTop: "3.5rem" }}>
-            <h2 id="gal-h" className="dsr-lbl">Screenshots</h2>
+            <h2 id="gal-h" className="dsr-lbl">{c.images.length > 1 ? "Artefacts" : "Artefact"}</h2>
             <div className="dsr-gallery">
               {c.images.map((im, i) => (
                 <figure key={im.src}>
@@ -89,6 +101,17 @@ export default function CaseFilePage({ c }: { c: CaseFile }) {
             );
           })}
         </div>
+
+        <nav aria-label="Other case files" className="dsr-case-nav">
+          <Link href={`/work/${prev.slug}`} rel="prev">
+            <span className="dsr-lbl dsr-lbl-muted">← Previous case</span>
+            <span className="dsr-case-nav-name">{prev.name}</span>
+          </Link>
+          <Link href={`/work/${next.slug}`} rel="next" style={{ textAlign: "right" }}>
+            <span className="dsr-lbl dsr-lbl-muted">Next case →</span>
+            <span className="dsr-case-nav-name">{next.name}</span>
+          </Link>
+        </nav>
       </div>
     </article>
   );
