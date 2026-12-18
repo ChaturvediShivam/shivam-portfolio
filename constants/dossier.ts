@@ -136,7 +136,11 @@ export type CaseFile = {
   story: string[];
   findings?: { figure: string; text: string }[];
   tools: string[];
-  /** First image is the tile/preview image. Empty = typographic cover. */
+  /**
+ * Real artefacts only: a PDF cover page or a real app screen. Never a photo of one
+ * of this site's own report pages. First image is the tile/preview image. Empty =
+ * typographic cover.
+ */
   images: CaseImage[];
   links: CaseLink[];
   /** Page <title>/description for the non-report cases. */
@@ -179,11 +183,7 @@ export const CASES: CaseFile[] = [
       { figure: "856,299", text: "employees shown for Tata Trusts, a sum of the Tata Group's companies listed as direct children." },
     ],
     tools: ["Sumble", "Company LinkedIn pages", "Careers pages", "Public sources"],
-    images: [
-      shot("sumble-1", "The Sumble audit page: scope, method and the first findings.", 1155, 650),
-      shot("sumble-2", "The Sumble audit: the headcount and parent-linking finding.", 1155, 650),
-      page("sumble-3", "First page of the Sumble India data-quality audit PDF."),
-    ],
+    images: [page("sumble-3", "First page of the Sumble India data-quality audit PDF: title, scope and the first findings.")],
     links: [reportLink, ...pdfLink("sumble-india-data-quality-audit")],
     description: piece("sumble-india-data-quality-audit").standfirst,
   },
@@ -206,11 +206,7 @@ export const CASES: CaseFile[] = [
       { figure: "1991 vs 1977", text: "“Founding year” shows the incorporation date; the business dates from 1977." },
     ],
     tools: ["Comparables.ai", "UN ISIC Rev.4", "India NIC-2008", "Company registry data"],
-    images: [
-      shot("comparables-1", "The Comparables.ai report: a marketing entity coded as a photocopy shop.", 1155, 650),
-      shot("comparables-2", "The Comparables.ai report: the industry-code finding.", 1155, 650),
-      shot("comparables-3", "The Comparables.ai report: the founding-year finding."),
-    ],
+    images: [],
     links: [reportLink],
     description: piece("comparables-india-data-spot-check").standfirst,
   },
@@ -232,11 +228,7 @@ export const CASES: CaseFile[] = [
       { figure: "3 engines", text: "put Abacum first on “alternatives to Pigment”." },
     ],
     tools: ["Google AI Mode", "ChatGPT", "Perplexity", "G2"],
-    images: [
-      shot("drivetrain-1", "The Drivetrain memo: Exhibit 1, Drivetrain's position by question and engine.", 1155, 650),
-      shot("drivetrain-2", "The Drivetrain memo page: summary and method.", 1155, 650),
-      page("drivetrain-3", "First page of the Drivetrain AI search memo PDF."),
-    ],
+    images: [page("drivetrain-3", "First page of the Drivetrain AI search memo PDF: summary and method.")],
     links: [reportLink, ...pdfLink("drivetrain-ai-search-memo")],
     description: piece("drivetrain-ai-search-memo").standfirst,
   },
@@ -258,11 +250,7 @@ export const CASES: CaseFile[] = [
       { figure: "38 vs 116", text: "listed data centres in Hyderabad against Mumbai and Navi Mumbai combined." },
     ],
     tools: ["Government capacity figures", "Company announcements", "Public data"],
-    images: [
-      shot("datacentre-1", "The India data-centre insight: installed capacity against Hyderabad's announced pipeline.", 1155, 650),
-      shot("datacentre-2", "The India data-centre insight: what the numbers mean for compute estimates.", 1155, 650),
-      page("datacentre-3", "First page of the India AI data-centre insight PDF."),
-    ],
+    images: [page("datacentre-3", "First page of the India AI data-centre insight PDF: installed capacity against Hyderabad's announced pipeline.")],
     links: [reportLink, ...pdfLink("india-ai-data-centre-insight")],
     description: piece("india-ai-data-centre-insight").standfirst,
   },
@@ -277,11 +265,8 @@ export const CASES: CaseFile[] = [
     story: [careercrm.problem, careercrm.solution],
     findings: [{ figure: "19", text: "pipeline stages, from draft through offer, negotiation and acceptance." }],
     tools: [...careercrm.stack],
-    images: [
-      shot("careercrm-1", "The CareerCRM project page: summary and what was built."),
-      shot("careercrm-2", "The CareerCRM project page: the Resume AI workflow and the public demo."),
-      shot("careercrm-3", "The CareerCRM project page: architecture and design decisions."),
-    ],
+    // The repo holds no real CareerCRM app screens (only its write-up), so no gallery.
+    images: [],
     links: [
       { label: "Try the Resume AI demo", href: "/demo" },
       { label: "Technical write-up", href: "/projects/careercrm" },
@@ -301,10 +286,7 @@ export const CASES: CaseFile[] = [
       "It is protected with bot checks and usage caps. The demo is public and anonymous, throttled per visitor and bounded by its own token budget, so anyone can try it without an account.",
     ],
     tools: ["Next.js", "TypeScript", "Anthropic API", "Cloudflare Turnstile", "Supabase", "Vercel"],
-    images: [
-      shot("resumeai-1", "The Resume AI demo: upload a resume and paste a job description."),
-      shot("resumeai-2", "The Resume AI demo page."),
-    ],
+    images: [shot("resumeai-1", "The live Resume AI Builder demo: a resume upload box beside a job-description field and an Analyze button.")],
     links: [{ label: "Try the live demo", href: "/demo" }],
     description: "Resume AI Builder: a live GenAI tool that scores a resume against a job description.",
   },

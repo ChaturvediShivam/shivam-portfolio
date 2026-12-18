@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { CASES, ROLES, CAREER_STATS, SECTIONS, WRITING, METHOD_ROWS, CONTACT_TOPICS, DOSSIER_HERO, getCase } from "@/constants/dossier";
 import { INDEPENDENT_ANALYSIS } from "@/constants/independent-analysis";
@@ -46,6 +46,20 @@ describe("homepage case-file content", () => {
     // Notch has no screenshots and no write-up: a cover, not an invented image.
     expect(getCase("notch-for-mac")!.images).toEqual([]);
     expect(getCase("resume-ai-builder")!.findings).toBeUndefined();
+  });
+
+  it("shows real artefacts only: a PDF cover page or a real app screen, never a photo of a report page", () => {
+    const allowed = new Set(["/dossier/sumble-3.webp", "/dossier/drivetrain-3.webp", "/dossier/datacentre-3.webp", "/dossier/resumeai-1.webp"]);
+    const used = CASES.flatMap((c) => c.images.map((i) => i.src));
+    for (const src of used) expect(allowed.has(src), src).toBe(true);
+    // The PDF covers belong to cases that really have a PDF.
+    for (const c of CASES) if (c.images.some((i) => /-3\.webp$/.test(i.src))) expect(c.links.some((l) => l.download), c.slug).toBe(true);
+    // No orphaned image files left in public/dossier.
+    const files = readdirSync(pub("dossier"));
+    for (const f of files) expect(allowed.has("/dossier/" + f), f).toBe(true);
+    // Every image has real alt text (a sentence), never empty.
+    for (const c of CASES) for (const i of c.images) expect(i.alt.length, i.src).toBeGreaterThan(30);
+    expect(getCase("careercrm")!.images).toEqual([]);
   });
 
   it("uses only the CV's own career numbers", () => {

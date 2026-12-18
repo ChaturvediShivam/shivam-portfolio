@@ -178,7 +178,7 @@ describe("case page", () => {
   it("renders story, findings, tools, gallery and links for a case that has them", () => {
     render(<CaseFilePage c={getCase("sumble-india-data-quality-audit")!} />);
     expect(screen.getByRole("heading", { level: 1, name: "Sumble" })).toBeInTheDocument();
-    for (const h of ["Story", "Key findings", "Tools", "Screenshots"]) expect(screen.getByRole("heading", { name: h })).toBeInTheDocument();
+    for (const h of ["Story", "Key findings", "Tools", "Artefact"]) expect(screen.getByRole("heading", { name: h })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /read the full report/i })).toHaveAttribute("href", "#report");
     expect(screen.getByRole("link", { name: /download the pdf/i })).toHaveAttribute("href", expect.stringMatching(/\.pdf$/));
     expect(screen.getByText(/esc/i, { selector: "kbd" })).toBeInTheDocument();
@@ -186,11 +186,25 @@ describe("case page", () => {
 
   it("skips findings and screenshots when there are none", () => {
     const { unmount } = render(<CaseFilePage c={getCase("notch-for-mac")!} />);
-    expect(screen.queryByRole("heading", { name: "Screenshots" })).toBeNull(); // no screenshots exist
+    expect(screen.queryByRole("heading", { name: /artefact/i })).toBeNull(); // no real artefact exists
+    expect(screen.getByRole("img", { name: /cover for the notch for mac case file/i })).toBeInTheDocument(); // typographic cover instead
     expect(screen.getByRole("heading", { name: "Key findings" })).toBeInTheDocument();
     unmount();
     render(<CaseFilePage c={getCase("resume-ai-builder")!} />);
     expect(screen.queryByRole("heading", { name: "Key findings" })).toBeNull(); // no real figure exists
-    expect(screen.getByRole("heading", { name: "Screenshots" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Artefact" })).toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: /^cover for/i })).toBeNull(); // has a real screen, so no cover
+  });
+
+  it("links to the previous and next case, wrapping around at both ends", () => {
+    const { unmount } = render(<CaseFilePage c={CASES[0]} />);
+    const nav = screen.getByRole("navigation", { name: /other case files/i });
+    expect(nav.querySelector('a[rel="prev"]')).toHaveAttribute("href", `/work/${CASES[CASES.length - 1].slug}`);
+    expect(nav.querySelector('a[rel="next"]')).toHaveAttribute("href", `/work/${CASES[1].slug}`);
+    unmount();
+    render(<CaseFilePage c={CASES[CASES.length - 1]} />);
+    const nav2 = screen.getByRole("navigation", { name: /other case files/i });
+    expect(nav2.querySelector('a[rel="next"]')).toHaveAttribute("href", `/work/${CASES[0].slug}`);
+    expect(nav2.querySelector('a[rel="prev"]')).toHaveAttribute("href", `/work/${CASES[CASES.length - 2].slug}`);
   });
 });

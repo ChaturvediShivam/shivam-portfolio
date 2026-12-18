@@ -327,6 +327,12 @@ html[data-motion="off"] .site .dsr-tl-photo { display: none; }
 .site .dsr-case-title { font-family: var(--font-display), Georgia, serif; font-weight: 500; font-size: clamp(2.6rem, 7.5vw, 6rem); line-height: 0.98; letter-spacing: -0.03em; margin: 0.7rem 0 1rem; }
 .site .dsr-case-cols { display: grid; gap: 2.75rem; margin-top: 3rem; }
 @media (min-width: 1024px) { .site .dsr-case-cols { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4rem; } }
+.site .dsr-case-cover { position: relative; aspect-ratio: 21 / 8; min-height: 11rem; max-height: 20rem; margin-top: 2.5rem; }
+.site .dsr-case-cover .dsr-cover-title { font-size: clamp(2rem, 6vw, 4.6rem); }
+.site .dsr-case-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid rgb(var(--hair)); }
+.site .dsr-case-nav a { display: grid; gap: 0.35rem; align-content: start; min-height: 3.5rem; padding: 0.4rem 0; text-decoration: none; color: inherit; }
+.site .dsr-case-nav-name { font-family: var(--font-display), Georgia, serif; font-size: clamp(1.15rem, 3.4vw, 1.7rem); line-height: 1.15; }
+.site .dsr-case-nav a:hover .dsr-case-nav-name, .site .dsr-case-nav a:focus-visible .dsr-case-nav-name { color: rgb(var(--acc)); }
 .site .dsr-find { border: 1px solid rgb(var(--hair)); background: rgb(var(--surface)); padding: 1.1rem 1.2rem; }
 .site .dsr-find-n { font-family: var(--font-display), Georgia, serif; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1; color: rgb(var(--acc)); }
 .site .dsr-tool { display: inline-block; padding: 0.35rem 0.7rem; border: 1px solid rgb(var(--acc) / 0.6); font-family: var(--font-mono), monospace; font-size: 0.72rem; letter-spacing: 0.06em; }
