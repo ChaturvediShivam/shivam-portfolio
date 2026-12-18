@@ -1,0 +1,22 @@
+import { SECTIONS, pad2, type Accent } from "@/constants/dossier";
+
+/**
+ * The diagonal banner between two sections. Static markup: a gold band cut at
+ * an angle, carrying the next file's number and name. On desktop with motion on,
+ * DossierMotion slides the text track sideways as it scrolls past.
+ */
+export default function Wipe({ to }: { to: number }) {
+  const s = SECTIONS[to];
+  const text = `FILE ${pad2(to + 1)} — ${s.label}`;
+  return (
+    <div className="dsr-wipe" data-acc={s.accent satisfies Accent} aria-hidden="true">
+      <div className="dsr-wipe-band">
+        <div className="dsr-wipe-track" data-wipe-track>
+          {Array.from({ length: 10 }, (_, i) => (
+            <span key={i}>{text}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

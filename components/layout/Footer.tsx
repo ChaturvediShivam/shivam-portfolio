@@ -31,8 +31,8 @@ export default function Footer() {
               Quick Links
             </p>
             <ul className="space-y-2.5 text-sm text-muted ">
-              <li><Link href="/#about" className="hover:text-gold transition-colors duration-200 ease-calm">About</Link></li>
-              <li><Link href="/#portfolio" className="hover:text-gold transition-colors duration-200 ease-calm">Case Studies</Link></li>
+              <li><Link href="/#career" className="hover:text-gold transition-colors duration-200 ease-calm">Career</Link></li>
+              <li><Link href="/#files" className="hover:text-gold transition-colors duration-200 ease-calm">Case files</Link></li>
               <li><Link href="/validate-before-you-build" className="hover:text-gold transition-colors duration-200 ease-calm">Validate Before You Build</Link></li>
               {/* Research Notes (/blog) is withheld while its three notes are
                   unwritten — see the note above NAV_LINKS in constants/index.ts.

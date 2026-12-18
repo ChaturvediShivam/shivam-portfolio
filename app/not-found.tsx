@@ -57,8 +57,8 @@ export const metadata: Metadata = {
  * help. Restore it alongside those two when the section ships.
  */
 const DESTINATIONS = [
-  { href: "/#projects", label: "Projects", hint: "Applications I designed and built" },
-  { href: "/#portfolio", label: "Research", hint: "Selected research engagements" },
+  { href: "/#files", label: "Projects", hint: "Applications I designed and built" },
+  { href: "/#writing", label: "Research", hint: "Selected research engagements" },
   { href: "/#contact", label: "Contact", hint: "Start a conversation" },
 ];
 

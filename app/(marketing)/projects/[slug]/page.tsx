@@ -81,7 +81,7 @@ export default async function ProjectPage({ params }: PageProps) {
     <article className="bg-surface ">
       <div className="max-w-3xl mx-auto px-6 py-20 md:py-28">
         <Link
-          href="/#projects"
+          href="/#files"
           className="group inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-gold transition-colors duration-200"
         >
           <ArrowLeft
@@ -217,7 +217,7 @@ export default async function ProjectPage({ params }: PageProps) {
 
         <footer className="mt-20 pt-10 border-t border-hair flex flex-wrap gap-x-8 gap-y-3">
           <Link
-            href="/#projects"
+            href="/#files"
             className="text-sm font-semibold text-gold hover:text-gold transition-colors duration-200"
           >
             All projects

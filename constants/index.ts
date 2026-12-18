@@ -90,10 +90,10 @@ export const KNOWS_ABOUT = [
 //   { name: "Research Notes", href: "/blog" },
 // and re-adding the footer quick link plus the /blog entry in sitemap.xml.
 export const NAV_LINKS = [
-  { name: "Work", href: "/#projects" },
-  { name: "Capabilities", href: "/#services" },
-  { name: "AI Research", href: "/#ai-research" },
-  { name: "About", href: "/#about" },
+  { name: "Case files", href: "/#files" },
+  { name: "Career", href: "/#career" },
+  { name: "Methods", href: "/#methods" },
+  { name: "Writing", href: "/#writing" },
   { name: "Contact", href: "/#contact" },
 ];
 

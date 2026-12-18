@@ -1,33 +1,41 @@
-"use client";
+import Loader from "@/components/dossier/Loader";
+import Hud from "@/components/dossier/Hud";
+import DossierMotion from "@/components/dossier/DossierMotion";
+import Hero from "@/components/dossier/Hero";
+import Timeline from "@/components/dossier/Timeline";
+import MethodTable from "@/components/dossier/MethodTable";
+import CaseGrid from "@/components/dossier/CaseGrid";
+import Writing from "@/components/dossier/Writing";
+import ContactDossier from "@/components/dossier/ContactDossier";
+import Wipe from "@/components/dossier/Wipe";
 
-import Hero from "@/components/sections/Hero";
-import FlowDiagram from "@/components/sections/FlowDiagram";
-import About from "@/components/sections/About";
-import Projects from "@/components/sections/Projects";
-import CaseStudies from "@/components/sections/CaseStudies";
-import IndependentAnalysis from "@/components/sections/IndependentAnalysis";
-import Ebook from "@/components/sections/Ebook";
-import Skills from "@/components/sections/Skills";
-import WhoIHelp from "@/components/sections/WhoIHelp";
-import AIResearch from "@/components/sections/AIResearch";
-import CTA from "@/components/sections/CTA";
-import Contact from "@/components/sections/Contact";
+/**
+ * Runs before first paint. Always marks html[data-js], which the pinned layouts
+ * in app/dossier.css require, so with JavaScript off the page is a plain stack
+ * instead of piled-up cards. On a first visit (motion allowed, no #hash target)
+ * it also sets html[data-loader], so the CSS shows the loader with no flash for
+ * return visitors. Reduced motion never sets it.
+ */
+const LOADER_GATE = `var d=document.documentElement;d.dataset.js="1";try{if(!location.hash&&!localStorage.getItem("dossier:seen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.dataset.loader="1"}catch(e){}`;
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col">
+    <>
+      <script dangerouslySetInnerHTML={{ __html: LOADER_GATE }} />
+      <Loader />
+      <Hud />
+      <DossierMotion />
       <Hero />
-      <FlowDiagram />
-      <Projects />
-      <AIResearch />
-      <About />
-      <CaseStudies />
-      <IndependentAnalysis />
-      <Skills />
-      <WhoIHelp />
-      <Ebook />
-      <CTA />
-      <Contact />
-    </div>
+      <Wipe to={1} />
+      <Timeline />
+      <Wipe to={2} />
+      <MethodTable />
+      <Wipe to={3} />
+      <CaseGrid />
+      <Wipe to={4} />
+      <Writing />
+      <Wipe to={5} />
+      <ContactDossier />
+    </>
   );
 }
