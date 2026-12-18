@@ -810,7 +810,7 @@ export default function ValidateBeforeYouBuildPage() {
               the people who use it first.
             </p>
             <Link
-              href="/#about"
+              href="/#career"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-gold transition-colors duration-200 ease-calm"
             >
               More about my research work

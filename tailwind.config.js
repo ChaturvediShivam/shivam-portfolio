@@ -13,6 +13,7 @@ module.exports = {
         // app/(marketing)/layout.tsx, so admin/auth (which don't set them) are unaffected.
         display: ["var(--font-display)", "Georgia", "serif"],
         body: ["var(--font-body)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       colors: {
         // Marketing theme tokens — CSS variables defined under `.site` in globals.css,
@@ -24,6 +25,8 @@ module.exports = {
         gold: "rgb(var(--gold) / <alpha-value>)",
         "gold-line": "rgb(var(--gold-line) / <alpha-value>)",
         hair: "rgb(var(--hair) / <alpha-value>)",
+        // Per-section accent inside the gold family (see app/dossier.css).
+        acc: "rgb(var(--acc) / <alpha-value>)",
         consulting: {
           navy: {
             DEFAULT: "#0A192F",
