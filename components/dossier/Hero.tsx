@@ -9,26 +9,24 @@ import { SITE_CONFIG } from "@/constants";
  * drifts the lines apart as you scroll; everywhere else it is a plain screen.
  */
 export default function Hero() {
-  const { first, last, tag, photo, photoAlt, line } = DOSSIER_HERO;
+  const { first, last, tag, photo, photoAlt, value, line } = DOSSIER_HERO;
   return (
     <section id="top" data-acc="gold" className="dsr-sec dsr-dots dsr-hero-outer" data-hero="outer">
       <div className="dsr-hero">
         <div className="dsr-hero-inner">
           <p className="dsr-lbl dsr-hero-tag">{tag}</p>
           <div className="dsr-stage">
-            <h1
-              className="dsr-name"
-              aria-label={`${first} ${last}, research analyst who builds AI tools for research work`}
-            >
+            <h1 className="dsr-name" aria-label={`${first} ${last}`}>
               <span className="dsr-name-line first" aria-hidden="true"><span><span data-hero="l" style={{ display: "block" }}>{first}</span></span></span>
               <span className="dsr-name-line last" aria-hidden="true"><span><span data-hero="r" style={{ display: "block" }}>{last}</span></span></span>
             </h1>
             <div className="dsr-hero-photo" data-hero="photo">
               <span>
-                <Image src={photo} alt={photoAlt} fill priority sizes="(min-width: 1024px) 18rem, 46vw" />
+                <Image src={photo} alt={photoAlt} fill priority sizes="(min-width: 1024px) 22rem, 46vw" />
               </span>
             </div>
           </div>
+          <p className="dsr-hero-value">{value}</p>
           <p className="dsr-hero-line">{line}</p>
           <div className="dsr-hero-cta">
             <a href="#files" className="dsr-btn dsr-btn-primary">Open the case files</a>

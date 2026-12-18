@@ -33,7 +33,9 @@ export const DOSSIER_HERO = {
   last: "Chaturvedi",
   tag: "CLASS: RESEARCH ANALYST · STYLE: RESEARCH + AI",
   photo: "/assets/profile-hero.jpg",
-  photoAlt: "Portrait of Shivam Chaturvedi",
+  photoAlt: "Portrait of Shivam Chaturvedi in a dark blazer, in a bright office",
+  /** The one-sentence pitch, shown large under the name. */
+  value: "Research analyst who builds AI tools for research work",
   /** The CV's own summary line, already used as the old hero's subheadline. */
   line: HERO_CONTENT.subheadline,
 };

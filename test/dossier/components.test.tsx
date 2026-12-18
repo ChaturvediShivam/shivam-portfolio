@@ -10,6 +10,7 @@ import EscBack from "@/components/dossier/EscBack";
 import Loader from "@/components/dossier/Loader";
 import ContactDossier from "@/components/dossier/ContactDossier";
 import CaseFilePage from "@/components/dossier/CaseFilePage";
+import Hero from "@/components/dossier/Hero";
 import { CASES, getCase } from "@/constants/dossier";
 
 class FakeIO {
@@ -206,5 +207,16 @@ describe("case page", () => {
     const nav2 = screen.getByRole("navigation", { name: /other case files/i });
     expect(nav2.querySelector('a[rel="next"]')).toHaveAttribute("href", `/work/${CASES[0].slug}`);
     expect(nav2.querySelector('a[rel="prev"]')).toHaveAttribute("href", `/work/${CASES[CASES.length - 2].slug}`);
+  });
+});
+
+describe("hero", () => {
+  it("shows the value line as visible text under the name, and the name as the h1", () => {
+    render(<Hero />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveAccessibleName("Shivam Chaturvedi");
+    const value = screen.getByText("Research analyst who builds AI tools for research work");
+    expect(value).toBeVisible();
+    expect(value.tagName).toBe("P"); // visible text, not only an aria-label
+    expect(screen.getByRole("img", { name: /portrait of shivam chaturvedi/i })).toBeInTheDocument();
   });
 });
