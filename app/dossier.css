@@ -346,11 +346,12 @@ html[data-motion="off"] .site .dsr-tl-photo { display: none; }
 
 /* ---- Touch targets: at least 44px on touch screens (WCAG 2.5.5 / Apple HIG) ------- */
 @media (pointer: coarse) {
-  .site nav a, .site nav button, .site footer a, .site .dsr-case a, .site .dsr-esc, .site .work-page a, .site main a.inline-flex {
-    display: inline-flex; align-items: center; min-height: 44px;
+  /* Only standalone links and buttons: links inside running text stay inline. */
+  .site nav a, .site nav button, .site footer a, .site .dsr-case a, .site .dsr-esc, .site .work-page > .no-print a, .site main a.inline-flex {
+    display: inline-flex; align-items: center; min-height: 2.8rem;
   }
-  .site nav button, .site nav a[aria-label], .site .dsr-esc { min-width: 44px; justify-content: center; }
-  .site footer a { padding-block: 0.25rem; }
+  .site nav button, .site nav a[aria-label], .site footer a, .site .dsr-esc { min-width: 2.8rem; }
+  .site nav button, .site nav a[aria-label], .site .dsr-esc { justify-content: center; }
 }
 
 /* ---- Case page (/work/[slug]) ----------------------------------------------- */

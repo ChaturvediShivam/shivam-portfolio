@@ -1,0 +1,44 @@
+[
+ {
+  "profile": "iphone14",
+  "label": "after",
+  "frames": 791,
+  "ribbonDocTopRange": null,
+  "ribbonHeightChanges": 0,
+  "docHeightChanges": 56,
+  "hudGapChanges": 0,
+  "trackJumps": 0,
+  "resizes": 56,
+  "ribbonTopMovedPx": [
+   12.5,
+   12.5,
+   12.5,
+   12.5,
+   12.5,
+   12.5
+  ],
+  "maxRibbonTopMovedPx": 12.5,
+  "ribbonRelayouts": 336
+ },
+ {
+  "profile": "pixel7",
+  "label": "after",
+  "frames": 729,
+  "ribbonDocTopRange": null,
+  "ribbonHeightChanges": 0,
+  "docHeightChanges": 54,
+  "hudGapChanges": 0,
+  "trackJumps": 0,
+  "resizes": 54,
+  "ribbonTopMovedPx": [
+   14,
+   14,
+   14,
+   14,
+   14,
+   14
+  ],
+  "maxRibbonTopMovedPx": 14,
+  "ribbonRelayouts": 324
+ }
+]
