@@ -11,6 +11,7 @@ import Loader from "@/components/dossier/Loader";
 import ContactDossier from "@/components/dossier/ContactDossier";
 import CaseFilePage from "@/components/dossier/CaseFilePage";
 import Hero from "@/components/dossier/Hero";
+import Services from "@/components/dossier/Services";
 import { CASES, getCase } from "@/constants/dossier";
 
 class FakeIO {
@@ -218,5 +219,14 @@ describe("hero", () => {
     expect(value).toBeVisible();
     expect(value.tagName).toBe("P"); // visible text, not only an aria-label
     expect(screen.getByRole("img", { name: /portrait of shivam chaturvedi/i })).toBeInTheDocument();
+  });
+});
+
+describe("services", () => {
+  it("lists four services and points to the contact section", () => {
+    render(<Services />);
+    expect(screen.getByRole("heading", { level: 2, name: /what i can do for you/i })).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(4);
+    expect(screen.getByRole("link", { name: /start a file with me/i })).toHaveAttribute("href", "#contact");
   });
 });

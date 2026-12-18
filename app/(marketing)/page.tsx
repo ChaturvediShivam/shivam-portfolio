@@ -6,6 +6,7 @@ import Timeline from "@/components/dossier/Timeline";
 import MethodTable from "@/components/dossier/MethodTable";
 import CaseGrid from "@/components/dossier/CaseGrid";
 import Writing from "@/components/dossier/Writing";
+import Services from "@/components/dossier/Services";
 import ContactDossier from "@/components/dossier/ContactDossier";
 import Wipe from "@/components/dossier/Wipe";
 
@@ -42,6 +43,8 @@ export default function HomePage() {
       <Wipe to={4} />
       <Writing />
       <Wipe to={5} />
+      <Services />
+      <Wipe to={6} />
       <ContactDossier />
     </>
   );

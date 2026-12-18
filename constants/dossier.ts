@@ -7,7 +7,7 @@
  * estimated or rounded up. Where a case has no real figure, `findings` is left
  * out and the page skips that block.
  */
-import { SITE_CONFIG, PROJECTS, NOTCH_PROJECT, EBOOK_DATA, SKILLS_EVIDENCE_MAP, HERO_CONTENT } from "@/constants";
+import { SITE_CONFIG, PROJECTS, NOTCH_PROJECT, EBOOK_DATA, SKILLS_EVIDENCE_MAP, HERO_CONTENT, SERVICES } from "@/constants";
 import { INDEPENDENT_ANALYSIS } from "@/constants/independent-analysis";
 
 /* ───────────────────────── sections / HUD ───────────────────────── */
@@ -21,6 +21,7 @@ export const SECTIONS = [
   { id: "methods", label: "Method", accent: "bronze" },
   { id: "files", label: "Case files", accent: "champagne" },
   { id: "writing", label: "Writing", accent: "amber" },
+  { id: "services", label: "Services", accent: "bronze" },
   { id: "contact", label: "Contact", accent: "gold" },
 ] as const satisfies readonly { id: string; label: string; accent: Accent }[];
 
@@ -412,6 +413,21 @@ export const WRITING: WritingItem[] = [
     cta: "Download the PDF",
   },
 ];
+
+/* ───────────────────────── services ───────────────────────── */
+
+/**
+ * "What I can do for you": four of the site's existing SERVICES, by title, with
+ * their own descriptions. Competitive Intelligence is the competitor teardowns,
+ * Market & Industry Research the market sizing, Company & Competitor Analysis the
+ * company and industry profiles, AI-Assisted Research the AI workflows.
+ */
+const SERVICE_TITLES = ["Competitive Intelligence", "Market & Industry Research", "Company & Competitor Analysis", "AI-Assisted Research"] as const;
+export const SERVICE_PICKS = SERVICE_TITLES.map((title, i) => {
+  const s = SERVICES.find((x) => x.title === title);
+  if (!s) throw new Error(`dossier: unknown service ${title}`);
+  return { no: pad2(i + 1), title: s.title, desc: s.desc };
+});
 
 /* ───────────────────────── contact ───────────────────────── */
 

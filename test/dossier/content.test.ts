@@ -1,7 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { CASES, getRoles, getBanner, CAREER_STATS, SECTIONS, WRITING, METHOD_ROWS, CONTACT_TOPICS, DOSSIER_HERO, getCase } from "@/constants/dossier";
+import { SERVICES } from "@/constants";
+import { CASES, SERVICE_PICKS, getRoles, getBanner, CAREER_STATS, SECTIONS, WRITING, METHOD_ROWS, CONTACT_TOPICS, DOSSIER_HERO, getCase } from "@/constants/dossier";
 import { INDEPENDENT_ANALYSIS } from "@/constants/independent-analysis";
 import { HERO_CONTENT, RESEARCH_NOTES } from "@/constants";
 
@@ -138,7 +139,7 @@ describe("homepage case-file content", () => {
 
   it("keeps every section accent inside the gold family", () => {
     const allowed = new Set(["gold", "amber", "bronze", "champagne"]);
-    expect(SECTIONS).toHaveLength(6);
+    expect(SECTIONS).toHaveLength(7);
     for (const s of SECTIONS) expect(allowed.has(s.accent), s.id).toBe(true);
     const css = readFileSync(join(process.cwd(), "app/dossier.css"), "utf8");
     for (const a of allowed) expect(css).toContain(`[data-acc="${a}"]`);
@@ -170,6 +171,21 @@ describe("homepage case-file content", () => {
     expect(css).not.toMatch(/\n  \.site \.dsr-(tl-sticky|hero) \{[^}]*position: sticky/);
     const home = readFileSync(join(process.cwd(), "app/(marketing)/page.tsx"), "utf8");
     expect(home).toContain('d.dataset.js="1"');
+  });
+
+  it("offers four services, each one of the site's existing SERVICES with its own wording", () => {
+    expect(SERVICE_PICKS).toHaveLength(4);
+    for (const p of SERVICE_PICKS) expect(SERVICES.some((s) => s.title === p.title && s.desc === p.desc), p.title).toBe(true);
+    expect(SERVICE_PICKS.map((p) => p.no)).toEqual(["01", "02", "03", "04"]);
+  });
+
+  it("orders the sections Subject, Career, Method, Case files, Writing, Services, Contact, and the home page matches", () => {
+    expect(SECTIONS.map((s) => s.id)).toEqual(["top", "career", "methods", "files", "writing", "services", "contact"]);
+    const home = readFileSync(join(process.cwd(), "app/(marketing)/page.tsx"), "utf8");
+    const order = [...home.matchAll(/<(Hero|Timeline|MethodTable|CaseGrid|Writing|Services|ContactDossier) \/>/g)].map((m) => m[1]);
+    expect(order).toEqual(["Hero", "Timeline", "MethodTable", "CaseGrid", "Writing", "Services", "ContactDossier"]);
+    // Each banner announces the section that follows it.
+    expect([...home.matchAll(/<Wipe to=\{(\d)\} \/>/g)].map((m) => Number(m[1]))).toEqual([1, 2, 3, 4, 5, 6]);
   });
 
   it("offers exactly the three contact topics", () => {

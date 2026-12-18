@@ -101,7 +101,7 @@ export default function ContactDossier() {
   return (
     <section id="contact" data-acc="gold" className="dsr-sec dsr-dots dsr-contact" aria-labelledby="contact-h">
       <div className="dsr-wrap" style={{ maxWidth: "48rem" }}>
-        <p className="dsr-lbl">File 06 · Contact</p>
+        <p className="dsr-lbl">File 07 · Contact</p>
         <h2 id="contact-h" className="dsr-h2" style={{ marginTop: "0.6rem" }} data-split-lines>
           Start a new file.
         </h2>
@@ -113,7 +113,7 @@ export default function ContactDossier() {
           {tick !== "done" && (
             <div ref={overlay} className="dsr-countdown" data-out={tick === "out" ? "1" : "0"} aria-hidden="true">
               <div style={{ textAlign: "center" }}>
-                <p className="dsr-lbl dsr-lbl-muted" style={{ marginBottom: "0.5rem" }}>File 06 · opening</p>
+                <p className="dsr-lbl dsr-lbl-muted" style={{ marginBottom: "0.5rem" }}>File 07 · opening</p>
                 {tick === "pending" || tick === "out" ? (
                   <span className="dsr-countdown-n" style={{ animation: "none", opacity: tick === "out" ? 1 : 0.35 }}>{tick === "out" ? "OPEN" : "3"}</span>
                 ) : (
