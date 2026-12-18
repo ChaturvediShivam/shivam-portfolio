@@ -107,11 +107,12 @@ export type MethodRow = { key: string; label: string; steps: { skill: string; me
 
 /** One row per skill group in SKILLS_EVIDENCE_MAP; one step per skill in it. */
 export const METHOD_ROWS: MethodRow[] = (Object.keys(METHOD_LABELS) as (keyof typeof METHOD_LABELS)[]).map((key) => {
-  const group = SKILLS_EVIDENCE_MAP[key] as readonly { skill: string; source: string; meaning: string; usage: string }[];
+  // Five groups name each entry `skill`; researchInfrastructure names it `tool`.
+  const group = SKILLS_EVIDENCE_MAP[key] as readonly { skill?: string; tool?: string; source: string; meaning: string; usage: string }[];
   return {
     key,
     label: METHOD_LABELS[key],
-    steps: group.map(({ skill, meaning, usage }) => ({ skill, meaning, usage })),
+    steps: group.map(({ skill, tool, meaning, usage }) => ({ skill: (skill ?? tool ?? "").trim(), meaning, usage })),
     sources: [...new Set(group.flatMap((g) => g.source.split(/\s*[&/]\s*/)))],
   };
 });

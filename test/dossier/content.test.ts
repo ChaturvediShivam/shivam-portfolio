@@ -77,6 +77,14 @@ describe("homepage case-file content", () => {
     }
   });
 
+  it("gives every method step a non-empty label, in every row", () => {
+    for (const row of METHOD_ROWS) {
+      for (const st of row.steps) expect(st.skill, `${row.key}: ${JSON.stringify(st).slice(0, 60)}`).not.toBe("");
+    }
+    const infra = METHOD_ROWS.find((r) => r.key === "researchInfrastructure")!;
+    expect(infra.steps.map((s) => s.skill)).toContain("Public Records & Official Gazettes");
+  });
+
   it("keeps every section accent inside the gold family", () => {
     const allowed = new Set(["gold", "amber", "bronze", "champagne"]);
     expect(SECTIONS).toHaveLength(6);
