@@ -68,7 +68,7 @@ export default function DossierMotion() {
           const STEP = 1.5;
           const vw = () => window.innerWidth;
 
-          gsap.set(cards, { opacity: 0 });
+          gsap.set(cards, { autoAlpha: 0 });
           if (stats) gsap.set(stats, { yPercent: 170 });
           if (banner) gsap.set(banner, { rotation: -5, x: 0, xPercent: -130 });
 
@@ -82,12 +82,14 @@ export default function DossierMotion() {
             const t = i * STEP;
             tl.fromTo(
               card,
-              { x: () => side * vw() * 0.55, y: 70, rotation: side * 16, opacity: 0 },
-              { x: 0, y: 0, rotation: tilt[i % tilt.length], opacity: 1, duration: 1 },
+              { x: () => side * vw() * 0.55, y: 70, rotation: side * 16, autoAlpha: 0 },
+              { x: 0, y: 0, rotation: tilt[i % tilt.length], autoAlpha: 1, duration: 1 },
               t,
             );
-            if (i > 0) tl.to(cards[i - 1], { y: -34, scale: 0.94, opacity: 0.3, rotation: tilt[(i - 1) % tilt.length] * 0.4, duration: 1 }, t);
-            if (i > 1) tl.to(cards[i - 2], { y: -72, opacity: 0, duration: 1 }, t);
+            // Only the active card is ever visible: the previous one is fully gone
+            // (opacity 0 and visibility hidden) before the next settles, so its text
+            // can never show through. autoAlpha sets visibility along with opacity.
+            if (i > 0) tl.to(cards[i - 1], { y: -40, scale: 0.94, autoAlpha: 0, duration: 0.5 }, t);
           });
 
           if (banner) {

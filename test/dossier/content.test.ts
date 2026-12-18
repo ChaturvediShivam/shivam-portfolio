@@ -144,6 +144,13 @@ describe("homepage case-file content", () => {
     for (const a of allowed) expect(css).toContain(`[data-acc="${a}"]`);
   });
 
+  it("hides inactive career cards fully (autoAlpha: opacity 0 and visibility hidden), not at partial opacity", () => {
+    const src = readFileSync(join(process.cwd(), "components/dossier/DossierMotion.tsx"), "utf8");
+    expect(src).toContain("gsap.set(cards, { autoAlpha: 0 })");
+    expect(src).toMatch(/tl\.to\(cards\[i - 1\], \{[^}]*autoAlpha: 0/);
+    expect(src).not.toMatch(/opacity: 0\.\d/); // no half-faded leftovers
+  });
+
   it("pins only when JavaScript is on, so a no-JS visitor gets a plain stack", () => {
     const css = readFileSync(join(process.cwd(), "app/dossier.css"), "utf8");
     expect(css).toContain('html[data-js="1"] .site .dsr-tl-sticky {');
