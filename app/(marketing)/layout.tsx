@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { inter, fraunces } from "../fonts";
+import { inter, fraunces, mono } from "../fonts";
+import "../dossier.css";
 
 import "../globals.css";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
@@ -80,7 +81,7 @@ export default function MarketingLayout({
           }}
         />
       </head>
-      <body className={`${inter.variable} ${fraunces.variable} site font-body antialiased`}>
+      <body className={`${inter.variable} ${fraunces.variable} ${mono.variable} site font-body antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <AuthFragmentRescue />
           <MotionProvider />
