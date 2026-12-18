@@ -40,22 +40,37 @@ export const DOSSIER_HERO = {
 
 /* ───────────────────────── career ───────────────────────── */
 
-export type Role = {
-  no: string;
+/**
+ * THE one place to edit the career timeline.
+ *
+ *  - `end` is the last day ("YYYY-MM-DD"). Until that day is over the job reads
+ *    "… – Present", is marked Current and owns the "Current role" banner. After
+ *    it, the dates become "… – Dec 2026" and the banner moves on by itself (the
+ *    home page is re-rendered hourly, so no redeploy is needed).
+ *  - The `kind: "next"` entry is a placeholder. It stays hidden while a job is
+ *    current and appears once none is. To fill it in: set `title`, `org`,
+ *    `start`, `bullets`, and change `kind` to "job". Nothing here is invented.
+ *  - `kind: "independent"` entries (the AI builder work) never take the banner.
+ */
+type RoleSource = {
   title: string;
   org: string;
-  dates: string;
-  current?: boolean;
+  /** "YYYY", "YYYY-MM" or "YYYY-MM-DD" */
+  start?: string;
+  /** Last day, "YYYY-MM" or "YYYY-MM-DD". Omit while the role is open-ended. */
+  end?: string;
+  kind: "job" | "independent" | "next";
   bullets: string[];
 };
 
 /** CV, "Professional Experience" and "AI Projects", in date order. */
-export const ROLES: Role[] = [
+const ROLE_SOURCES: RoleSource[] = [
   {
-    no: "01",
     title: "Research Analyst",
     org: "ZIGRAM",
-    dates: "Nov 2021 – Jan 2024",
+    start: "2021-11",
+    end: "2024-01",
+    kind: "job",
     bullets: [
       "Conducted AML/KYC research, due diligence and intelligence investigations across structured and unstructured information.",
       "Produced 100+ intelligence reports supporting compliance, risk analysis and investigative workflows.",
@@ -63,11 +78,11 @@ export const ROLES: Role[] = [
     ],
   },
   {
-    no: "02",
     title: "Senior Research Associate",
     org: "Robin & Berry (formerly Jasper Colin Research)",
-    dates: "Sep 2024 – Present",
-    current: true,
+    start: "2024-09",
+    end: "2026-12-24", // last day
+    kind: "job",
     bullets: [
       "Deliver market intelligence and competitive research engagements across healthcare, BFSI, technology, industrial and other sectors.",
       "Conduct secondary research, market sizing, competitor benchmarking and structured business analysis.",
@@ -75,16 +90,68 @@ export const ROLES: Role[] = [
     ],
   },
   {
-    no: "03",
     title: "AI builder",
     org: "Independent projects",
-    dates: "2026 – Present",
+    start: "2026",
+    kind: "independent",
     bullets: [
       "Shipped 3 AI applications end to end: a live GenAI tool, a full-stack AI career platform and a native macOS AI app.",
       "Start from the business problem, then use AI to solve it, and validate every AI output.",
     ],
   },
+  // Placeholder for what comes next. Fill in later (see the note above).
+  { title: "Next role", org: "To be announced", kind: "next", bullets: [] },
 ];
+
+export type Role = {
+  no: string;
+  title: string;
+  org: string;
+  dates: string;
+  /** A job that has not ended yet. At most the one that owns the banner. */
+  current: boolean;
+  placeholder: boolean;
+  bullets: string[];
+};
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const fmt = (d: string) => {
+  const [y, m] = d.split("-");
+  return m ? `${MONTHS[Number(m) - 1]} ${y}` : y;
+};
+/** True once the whole last day has passed (a bare "YYYY-MM" means the end of that month). */
+const hasEnded = (end: string | undefined, now: Date) => {
+  if (!end) return false;
+  const [y, m, d] = end.split("-").map(Number);
+  const lastMoment = d ? new Date(y, m - 1, d + 1) : new Date(y, m, 1);
+  return now.getTime() >= lastMoment.getTime();
+};
+
+/** The timeline as of `now`: dates, the current flag and the placeholder all follow ROLE_SOURCES. */
+export function getRoles(now: Date = new Date()): Role[] {
+  const jobOpen = ROLE_SOURCES.some((r) => r.kind === "job" && !hasEnded(r.end, now));
+  return ROLE_SOURCES.filter((r) => r.kind !== "next" || !jobOpen).map((r, i) => {
+    const ended = hasEnded(r.end, now);
+    const placeholder = r.kind === "next";
+    return {
+      no: pad2(i + 1),
+      title: r.title,
+      org: r.org,
+      dates: placeholder ? "Details to follow" : `${fmt(r.start!)} – ${r.end && ended ? fmt(r.end) : "Present"}`,
+      current: r.kind === "job" && !ended,
+      placeholder,
+      bullets: r.bullets,
+    };
+  });
+}
+
+/** What the diagonal banner says, and which card it sits on. Never names a past employer. */
+export function getBanner(roles: Role[]): { index: number; text: string } | null {
+  const cur = roles.findIndex((r) => r.current);
+  if (cur >= 0) return { index: cur, text: `Current role · ${roles[cur].org.split(" (")[0]}` };
+  const next = roles.findIndex((r) => r.placeholder);
+  return next >= 0 ? { index: next, text: "Next role · to be announced" } : null;
+}
 
 /** The CV's own numbers (the hero metrics) plus its "3 AI applications". */
 export const CAREER_STATS = [

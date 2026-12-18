@@ -18,6 +18,13 @@ import Wipe from "@/components/dossier/Wipe";
  */
 const LOADER_GATE = `var d=document.documentElement;d.dataset.js="1";try{if(!location.hash&&!localStorage.getItem("dossier:seen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.dataset.loader="1"}catch(e){}`;
 
+/**
+ * Re-render at most hourly so the career timeline (which depends on today's
+ * date: see getRoles in constants/dossier.ts) moves on after a role's last day
+ * without a redeploy.
+ */
+export const revalidate = 3600;
+
 export default function HomePage() {
   return (
     <>

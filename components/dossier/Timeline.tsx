@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ROLES, CAREER_STATS, DOSSIER_HERO } from "@/constants/dossier";
+import { getRoles, getBanner, CAREER_STATS, DOSSIER_HERO } from "@/constants/dossier";
 
 /**
  * 02 Career. Desktop (motion allowed): the portrait stays pinned while each role
@@ -9,10 +9,11 @@ import { ROLES, CAREER_STATS, DOSSIER_HERO } from "@/constants/dossier";
  * else: the same content as a plain stack (cards fade in on mobile).
  */
 export default function Timeline() {
-  const current = ROLES.find((r) => r.current);
+  const roles = getRoles();
+  const banner = getBanner(roles);
   return (
     <section id="career" data-acc="amber" className="dsr-sec dsr-dots dsr-career" aria-labelledby="career-h">
-      <div className="dsr-tl-outer" data-tl="outer">
+      <div className="dsr-tl-outer" data-tl="outer" style={{ ["--n" as string]: roles.length }}>
         <div className="dsr-tl-sticky" data-tl="stage">
           <div className="dsr-career-head">
             <p className="dsr-lbl">File 02 · Career</p>
@@ -28,7 +29,7 @@ export default function Timeline() {
           </div>
 
           <div className="dsr-tl-cards">
-            {ROLES.map((r, i) => (
+            {roles.map((r, i) => (
               <article key={r.no} className="dsr-card" data-tl-card={i} data-m-reveal>
                 <p className="dsr-lbl">
                   File {r.no} · {r.dates}
@@ -36,18 +37,22 @@ export default function Timeline() {
                 </p>
                 <h3>{r.title}</h3>
                 <p className="dsr-lbl dsr-lbl-muted" style={{ textTransform: "none", letterSpacing: "0.04em" }}>{r.org}</p>
-                <ul>
-                  {r.bullets.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
+                {r.bullets.length > 0 ? (
+                  <ul>
+                    {r.bullets.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-muted" style={{ marginTop: "1rem", fontSize: "0.93rem" }}>Details to follow.</p>
+                )}
               </article>
             ))}
           </div>
 
-          {current && (
-            <div className="dsr-banner" data-tl="banner" data-tl-for={ROLES.indexOf(current)} aria-hidden="true">
-              <span>Current role · {current.org.split(" (")[0]}</span>
+          {banner && (
+            <div className="dsr-banner" data-tl="banner" data-tl-for={banner.index} aria-hidden="true">
+              <span>{banner.text}</span>
             </div>
           )}
 

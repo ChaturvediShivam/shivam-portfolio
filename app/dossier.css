@@ -187,7 +187,7 @@ html[data-loader="1"] .site nav { visibility: hidden; }
 @media (min-width: 640px) { .site .dsr-stats { grid-template-columns: repeat(4, 1fr); } .site .dsr-stats > div { border-bottom: 0; border-right: 1px solid rgb(var(--hair)); } .site .dsr-stats > div:last-child { border-right: 0; } }
 @media (min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
   html[data-js="1"] .site .dsr-career { padding: 0; }
-  html[data-js="1"] .site .dsr-tl-outer { height: 470vh; }
+  html[data-js="1"] .site .dsr-tl-outer { height: calc(80vh + var(--n, 3) * 130vh); } /* 3 cards = 470vh */
   html[data-js="1"] .site .dsr-tl-sticky {
     position: sticky; top: 0; height: 100vh; overflow: clip; max-width: none; margin: 0; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     align-items: center; gap: 3rem; padding: 6.5rem max(1.5rem, calc((100vw - 80rem) / 2 + 1.5rem)) 2rem;

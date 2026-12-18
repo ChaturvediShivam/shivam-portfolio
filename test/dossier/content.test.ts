@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { CASES, ROLES, CAREER_STATS, SECTIONS, WRITING, METHOD_ROWS, CONTACT_TOPICS, DOSSIER_HERO, getCase } from "@/constants/dossier";
+import { CASES, getRoles, getBanner, CAREER_STATS, SECTIONS, WRITING, METHOD_ROWS, CONTACT_TOPICS, DOSSIER_HERO, getCase } from "@/constants/dossier";
 import { INDEPENDENT_ANALYSIS } from "@/constants/independent-analysis";
 import { HERO_CONTENT, RESEARCH_NOTES } from "@/constants";
 
@@ -68,12 +68,49 @@ describe("homepage case-file content", () => {
     expect(CAREER_STATS[3]).toEqual({ value: "3", label: "AI apps shipped end to end" });
   });
 
-  it("lists the two jobs from the CV with the right dates, and exactly one is current", () => {
-    const byOrg = Object.fromEntries(ROLES.map((r) => [r.org, r]));
-    expect(byOrg["ZIGRAM"].dates).toBe("Nov 2021 – Jan 2024");
-    expect(byOrg["Robin & Berry (formerly Jasper Colin Research)"].dates).toBe("Sep 2024 – Present");
-    expect(ROLES.filter((r) => r.current)).toHaveLength(1);
-    for (const r of ROLES) expect(r.bullets.length, r.org).toBeGreaterThanOrEqual(2);
+  describe("career timeline", () => {
+    const before = new Date(2026, 11, 19, 12); // 19 Dec 2026, last day not reached
+    const lastDay = new Date(2026, 11, 24, 18); // 24 Dec, evening: still the last day
+    const after = new Date(2026, 11, 25, 0, 1); // 25 Dec: the day after
+    const byOrg = (rs: ReturnType<typeof getRoles>, org: string) => rs.find((r) => r.org.startsWith(org))!;
+
+    it("matches the CV today: ZIGRAM ended, Robin & Berry current, no placeholder yet", () => {
+      const rs = getRoles(before);
+      expect(byOrg(rs, "ZIGRAM").dates).toBe("Nov 2021 – Jan 2024");
+      expect(byOrg(rs, "ZIGRAM").current).toBe(false);
+      expect(byOrg(rs, "Robin & Berry").dates).toBe("Sep 2024 – Present");
+      expect(rs.filter((r) => r.current)).toHaveLength(1);
+      expect(rs.some((r) => r.placeholder)).toBe(false);
+      expect(getBanner(rs)).toEqual({ index: rs.findIndex((r) => r.current), text: "Current role · Robin & Berry" });
+      for (const r of rs) expect(r.bullets.length, r.org).toBeGreaterThanOrEqual(2);
+    });
+
+    it("is still current for the whole of the last day", () => {
+      expect(byOrg(getRoles(lastDay), "Robin & Berry").current).toBe(true);
+      expect(byOrg(getRoles(lastDay), "Robin & Berry").dates).toBe("Sep 2024 – Present");
+    });
+
+    it("after the last day reads Sep 2024 – Dec 2026, drops Current, and the banner stops naming Robin & Berry", () => {
+      const rs = getRoles(after);
+      expect(byOrg(rs, "Robin & Berry").dates).toBe("Sep 2024 – Dec 2026");
+      expect(rs.some((r) => r.current)).toBe(false);
+      const banner = getBanner(rs)!;
+      expect(banner.text).not.toMatch(/Robin|Berry/);
+      expect(banner.text).toBe("Next role · to be announced");
+      expect(rs[banner.index].placeholder).toBe(true);
+    });
+
+    it("adds a placeholder for the next role without inventing a title, company or date", () => {
+      const next = getRoles(after).find((r) => r.placeholder)!;
+      expect(next).toMatchObject({ title: "Next role", org: "To be announced", dates: "Details to follow", bullets: [] });
+      expect(getRoles(after)).toHaveLength(getRoles(before).length + 1);
+    });
+
+    it("never gives the banner to the independent AI work", () => {
+      const rs = getRoles(after);
+      expect(byOrg(rs, "Independent").current).toBe(false);
+      expect(byOrg(rs, "Independent").dates).toBe("2026 – Present");
+    });
   });
 
   it("lists published writing only: no 'Upcoming' notes", () => {
