@@ -11,6 +11,19 @@ import { CONTACT_TOPICS } from "@/constants/dossier";
 const siteKey = process.env.NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY;
 type Topic = (typeof CONTACT_TOPICS)[number];
 const EMPTY = { name: "", email: "", organization: "", message: "", website: "" };
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+type Field = "name" | "email" | "message";
+type FieldErrors = Partial<Record<Field, string>>;
+
+/** Client-side checks only; the API still validates on its own. */
+function validate(f: typeof EMPTY): FieldErrors {
+  const e: FieldErrors = {};
+  if (!f.name.trim()) e.name = "Enter your name.";
+  if (!f.email.trim()) e.email = "Enter your email.";
+  else if (!EMAIL_RE.test(f.email.trim())) e.email = "Enter a valid email address, like you@company.com.";
+  if (!f.message.trim()) e.message = "Write a short message.";
+  return e;
+}
 
 /**
  * 06 Contact. A 3-2-1 countdown covers the form once as it scrolls into view
@@ -24,6 +37,7 @@ export default function ContactDossier() {
   const [token, setToken] = useState<string | null>(null);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const turnstile = useRef<TurnstileInstance>(null);
 
   // Countdown: pending -> 3 -> 2 -> 1 -> OPEN -> done
@@ -55,17 +69,27 @@ export default function ContactDossier() {
     return () => io.disconnect();
   }, []);
 
-  const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-    setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+  const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setForm((f) => ({ ...f, [name]: value }));
+    setFieldErrors((fe) => (name in fe ? { ...fe, [name]: undefined } : fe));
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (status === "loading") return;
     if (form.website) return setStatus("success"); // honeypot
-    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
-      setErrorMsg("Please fill in all required fields.");
-      return setStatus("error");
+    const errs = validate(form);
+    const first = (["name", "email", "message"] as const).find((k) => errs[k]);
+    if (first) {
+      setFieldErrors(errs);
+      const missing = !form.name.trim() || !form.email.trim() || !form.message.trim();
+      setErrorMsg(missing ? "Please fill in all required fields." : "Please enter a valid email address.");
+      setStatus("error");
+      document.getElementById(first)?.focus();
+      return;
     }
+    setFieldErrors({});
     if (siteKey && !token) {
       setErrorMsg("Please complete the security check.");
       return setStatus("error");
@@ -154,8 +178,8 @@ export default function ContactDossier() {
                 </fieldset>
 
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                  <FormInput label="Name *" name="name" type="text" required value={form.name} onChange={onChange} placeholder="Your name" />
-                  <FormInput label="Email *" name="email" type="email" required value={form.email} onChange={onChange} placeholder="you@company.com" />
+                  <FormInput label="Name *" name="name" type="text" required value={form.name} onChange={onChange} placeholder="Your name" error={fieldErrors.name} />
+                  <FormInput label="Email *" name="email" type="email" required value={form.email} onChange={onChange} placeholder="you@company.com" error={fieldErrors.email} />
                 </div>
                 <FormInput label="Organization" name="organization" type="text" value={form.organization} onChange={onChange} placeholder="Company or team (optional)" />
                 <div className="space-y-2">
@@ -168,8 +192,11 @@ export default function ContactDossier() {
                     value={form.message}
                     onChange={onChange}
                     placeholder="What's the question, and what decision does it feed?"
-                    className="w-full rounded-sm border border-hair bg-paper px-4 py-3 outline-none focus:ring-2 focus:ring-gold-line"
+                    aria-invalid={!!fieldErrors.message}
+                    aria-describedby={fieldErrors.message ? "message-error" : undefined}
+                    className={`w-full rounded-sm border bg-paper px-4 py-3 outline-none focus:ring-2 ${fieldErrors.message ? "border-red-500 focus:ring-red-500" : "border-hair focus:ring-gold-line"}`}
                   />
+                  {fieldErrors.message && <p id="message-error" className="text-xs text-red-500">{fieldErrors.message}</p>}
                 </div>
 
                 {/* Honeypot: hidden from assistive tech too. */}

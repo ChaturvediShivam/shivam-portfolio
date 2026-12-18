@@ -338,11 +338,20 @@ html[data-motion="off"] .site .dsr-tl-photo { display: none; }
 .site .dsr-countdown-n { font-family: var(--font-mono), monospace; font-weight: 700; font-size: clamp(4rem, 14vw, 8rem); color: rgb(var(--acc)); line-height: 1; animation: dsr-tick 0.3s var(--ease-calm) both; }
 @keyframes dsr-tick { from { opacity: 0.01; transform: scale(1.35); } to { opacity: 1; transform: none; } }
 .site .dsr-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; border: 0; padding: 0; margin: 0; }
-.site .dsr-chip { position: relative; cursor: pointer; padding: 0.6rem 1rem; border: 1px solid rgb(var(--hair)); background: transparent; color: rgb(var(--ink)); font-size: 0.9rem; isolation: isolate; }
+.site .dsr-chip { position: relative; cursor: pointer; min-height: 2.75rem; padding: 0.6rem 1rem; border: 1px solid rgb(var(--hair)); background: transparent; color: rgb(var(--ink)); font-size: 0.9rem; isolation: isolate; }
 .site .dsr-chip::before { content: ""; position: absolute; inset: -1px; z-index: -1; background: rgb(var(--acc)); opacity: 0; transition: opacity 0.3s var(--ease-calm); }
 .site .dsr-chip[aria-checked="true"] { color: rgb(var(--paper)); border-color: rgb(var(--acc)); }
 .site .dsr-chip[aria-checked="true"]::before { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .site .dsr-chip::before, .site .dsr-countdown { transition: none; } }
+
+/* ---- Touch targets: at least 44px on touch screens (WCAG 2.5.5 / Apple HIG) ------- */
+@media (pointer: coarse) {
+  .site nav a, .site nav button, .site footer a, .site .dsr-case a, .site .dsr-esc, .site .work-page a, .site main a.inline-flex {
+    display: inline-flex; align-items: center; min-height: 44px;
+  }
+  .site nav button, .site nav a[aria-label], .site .dsr-esc { min-width: 44px; justify-content: center; }
+  .site footer a { padding-block: 0.25rem; }
+}
 
 /* ---- Case page (/work/[slug]) ----------------------------------------------- */
 .site .dsr-case { position: relative; isolation: isolate; padding: 7rem 0 4rem; overflow: clip; }
@@ -370,7 +379,7 @@ html[data-motion="off"] .site .dsr-tl-photo { display: none; }
 .site .dsr-esc { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.9rem; border: 1px solid rgb(var(--hair)); background: transparent; color: rgb(var(--ink)); cursor: pointer; }
 .site .dsr-esc kbd { font-family: var(--font-mono), monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border: 1px solid rgb(var(--acc)); color: rgb(var(--acc)); }
 .site .dsr-btn {
-  display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.1rem; font-size: 0.9rem; font-weight: 600; text-decoration: none; border: 1px solid rgb(var(--ink) / 0.35); color: rgb(var(--ink));
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.7rem 1.1rem; font-size: 0.9rem; font-weight: 600; text-decoration: none; border: 1px solid rgb(var(--ink) / 0.35); color: rgb(var(--ink));
 }
 .site .dsr-btn-primary { background: rgb(var(--acc)); border-color: rgb(var(--acc)); color: rgb(var(--paper)); }
 @media print { .site .dsr-hud, .site .dsr-progress, .site .dsr-loader, .site .dsr-case { display: none !important; } }

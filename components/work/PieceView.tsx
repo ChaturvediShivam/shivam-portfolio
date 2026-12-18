@@ -264,9 +264,9 @@ export default function PieceView({ piece, email }: { piece: Piece; email: strin
     <article className="work-article mx-auto max-w-3xl px-6">
       <header>
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold">{piece.eyebrow}</p>
-        <h1 className="mt-3 text-balance font-display text-3xl font-medium leading-[1.12] tracking-[-0.02em] text-ink md:text-5xl">
+        <h2 className="mt-3 text-balance font-display text-3xl font-medium leading-[1.12] tracking-[-0.02em] text-ink md:text-5xl">
           {piece.title}
-        </h1>
+        </h2>
         {!piece.hideStandfirst && <p className="mt-4 text-lg leading-relaxed text-muted">{piece.standfirst}</p>}
         <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-y border-hair py-3 text-sm text-muted">
           <span><Rich text={piece.byline} /></span>

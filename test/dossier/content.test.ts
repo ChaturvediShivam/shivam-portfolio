@@ -201,6 +201,13 @@ describe("homepage case-file content", () => {
     expect([...home.matchAll(/<Wipe to=\{(\d)\} \/>/g)].map((m) => Number(m[1]))).toEqual([1, 2, 3, 4, 5, 6]);
   });
 
+  it("leaves exactly one h1 on a case page: the report below it uses h2", () => {
+    const piece = readFileSync(join(process.cwd(), "components/work/PieceView.tsx"), "utf8");
+    expect(piece).not.toContain("<h1");
+    const page = readFileSync(join(process.cwd(), "components/dossier/CaseFilePage.tsx"), "utf8");
+    expect(page.match(/<h1/g)).toHaveLength(1);
+  });
+
   it("offers exactly the three contact topics", () => {
     expect([...CONTACT_TOPICS]).toEqual(["Hire me", "Freelance research", "Just talk"]);
   });

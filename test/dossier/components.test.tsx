@@ -166,6 +166,34 @@ describe("contact chips", () => {
     expect(JSON.parse(fetchMock.mock.calls[0][1].body).message).toBe("A question.");
   });
 
+  it("rejects a malformed email before it reaches the API, and marks the field", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    render(<ContactDossier />);
+    await userEvent.type(screen.getByLabelText(/name \*/i), "Ada");
+    await userEvent.type(screen.getByLabelText(/email \*/i), "not-an-email");
+    await userEvent.type(screen.getByLabelText(/message \*/i), "A question.");
+    await userEvent.click(screen.getByRole("button", { name: /open the file/i }));
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(await screen.findByRole("alert")).toHaveTextContent(/valid email/i);
+    const email = screen.getByLabelText(/email \*/i);
+    expect(email).toHaveAttribute("aria-invalid", "true");
+    expect(email).toHaveFocus();
+    expect(screen.getByText(/like you@company\.com/i)).toBeInTheDocument();
+    // Fixing it clears the mark and lets the send through.
+    await userEvent.clear(email);
+    expect(email).toHaveAttribute("aria-invalid", "false");
+  });
+
+  it("marks every empty required field and focuses the first", async () => {
+    vi.stubGlobal("fetch", vi.fn());
+    render(<ContactDossier />);
+    await userEvent.click(screen.getByRole("button", { name: /open the file/i }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(/fill in all required fields/i);
+    for (const re of [/name \*/i, /email \*/i, /message \*/i]) expect(screen.getByLabelText(re)).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByLabelText(/name \*/i)).toHaveFocus();
+  });
+
   it("shows the server's error and keeps the form", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, json: async () => ({ error: "Too many requests." }) }));
     render(<ContactDossier />);
