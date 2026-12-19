@@ -15,10 +15,21 @@ import { easeCalm } from "@/lib/ease";
  * the plain, fully visible stack.
  *
  *   desktop (>=1024w, >=720h): hero drift, career timeline
- *   mouse or trackpad:        ribbon drift (touch devices keep the ribbons still)
+ *   mouse or trackpad:        ribbon drift, scroll-linked
+ *   touch:                    ribbon marquee is pure CSS; the effect below only pauses it off-screen
  *   anything else:            simple fade/slide for [data-m-reveal]
  */
 export default function DossierMotion() {
+  // Touch ribbons loop in CSS. Pause the ones off-screen to save battery (no scroll handler: IntersectionObserver).
+  useEffect(() => {
+    if (!window.matchMedia("(hover: none) and (pointer: coarse)").matches) return;
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) (e.target as HTMLElement).toggleAttribute("data-off", !e.isIntersecting);
+    });
+    document.querySelectorAll(".dsr-wipe").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
   useEffect(() => {
     let dead = false;
     let mm: gsap.MatchMedia | undefined;
@@ -31,8 +42,8 @@ export default function DossierMotion() {
 
       // Diagonal banners: the text track drifts sideways as the band passes.
       // Mouse and trackpad only. Touch scrolling runs on the compositor while a
-      // scrub runs on the main thread, so on a phone the drift lags the page and
-      // reads as flicker: there the ribbons stay still.
+      // scrub runs on the main thread, so on a phone a scrub lags the page and
+      // reads as flicker: touch gets the CSS marquee instead.
       mm.add("(hover: hover) and (pointer: fine)", () => {
         q("[data-wipe-track]").forEach((track) => {
           gsap.fromTo(

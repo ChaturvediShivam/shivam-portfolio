@@ -171,6 +171,12 @@ describe("homepage case-file content", () => {
     expect(motion).toContain('mm.add("(hover: hover) and (pointer: fine)"'); // ribbon drift: mouse only
     expect(css).toMatch(/@media \(hover: hover\) and \(pointer: fine\) \{ \.site \.dsr-wipe-track \{ will-change: transform; \} \}/);
     expect(css).not.toMatch(/^\.site \.dsr-wipe-track \{[^}]*will-change/m); // never a permanent layer on the static ribbons
+    // Touch: CSS marquee, transform only, reduced motion stays static, fixed rem height.
+    expect(css).toMatch(/@media \(hover: none\) and \(pointer: coarse\) and \(prefers-reduced-motion: no-preference\) \{[^@]*animation: dsr-marquee 36s linear infinite/);
+    expect(css).toContain("to { transform: translate3d(-50%, 0, 0); }");
+    expect(css).toMatch(/\.site \.dsr-wipe \{[^}]*height: 4\.75rem/);
+    const wipe = readFileSync(join(process.cwd(), "components/dossier/Wipe.tsx"), "utf8");
+    expect(wipe).toContain('"aria-hidden": "true", "data-dup"'); // the loop copy is read once
     expect(css).not.toContain("backdrop-filter"); // no blur layer over scrolling content on iOS
     // Pinned stages use the small viewport height, so the iPad toolbar can't clip them.
     expect((css.match(/height: 100svh;/g) ?? []).length).toBeGreaterThanOrEqual(2);

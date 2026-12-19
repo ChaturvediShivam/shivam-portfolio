@@ -96,9 +96,21 @@ html[data-loader="1"] .site nav { visibility: hidden; }
   position: absolute; left: -6%; right: -6%; top: 50%; height: 2.6rem; display: flex; align-items: center;
   background: rgb(var(--acc)); color: rgb(var(--paper)); transform: translateY(-50%) rotate(-1.6deg);
 }
-.site .dsr-wipe-track { display: flex; gap: 2.5rem; white-space: nowrap; padding-left: 2rem; }
+.site .dsr-wipe-track { display: flex; white-space: nowrap; padding-left: 2rem; }
+.site .dsr-wipe-group { display: flex; flex: none; gap: 2.5rem; }
+.site .dsr-wipe-group[data-dup] { display: none; }
 /* Only the element that actually moves gets a layer, and only where it moves (mouse/trackpad). */
 @media (hover: hover) and (pointer: fine) { .site .dsr-wipe-track { will-change: transform; } }
+/* Touch: a pure CSS marquee, no scroll listener. Two identical groups, the track slides
+   one group's width and loops. The ribbon's height is fixed (rem), so the address bar can't resize it.
+   Paused off-screen by Wipe's observer (data-off); static under reduced motion. */
+@media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .site .dsr-wipe-track { padding-left: 0; width: max-content; will-change: transform; animation: dsr-marquee 36s linear infinite; }
+  .site .dsr-wipe-group { padding-right: 2.5rem; }
+  .site .dsr-wipe-group[data-dup] { display: flex; }
+  .site .dsr-wipe[data-off] .dsr-wipe-track { animation-play-state: paused; }
+}
+@keyframes dsr-marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
 .site .dsr-wipe-track span { font-family: var(--font-mono), monospace; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 700; }
 
 /* ---- HUD -------------------------------------------------------------------- */
