@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { SITE_CONFIG, HERO_CONTENT } from "@/constants";
+import { Briefcase } from "lucide-react";
 import { LinkedinIcon } from "@/components/ui/LinkedinIcon";
 
 export default function Footer() {
@@ -73,15 +74,26 @@ export default function Footer() {
               Privacy
             </Link>
           </p>
-          <Link
-            href={SITE_CONFIG.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="flex items-center justify-center w-9 h-9 rounded-full border border-hair text-muted hover:border-gold-line hover:text-gold transition-colors duration-200 ease-calm"
-          >
-            <LinkedinIcon size={16} aria-hidden="true" />
-          </Link>
+          <div className="flex gap-3">
+            <Link
+              href={SITE_CONFIG.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="flex items-center justify-center w-9 h-9 rounded-full border border-hair text-muted hover:border-gold-line hover:text-gold transition-colors duration-200 ease-calm"
+            >
+              <LinkedinIcon size={16} aria-hidden="true" />
+            </Link>
+            <Link
+              href={SITE_CONFIG.contra}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Contra"
+              className="flex items-center justify-center w-9 h-9 rounded-full border border-hair text-muted hover:border-gold-line hover:text-gold transition-colors duration-200 ease-calm"
+            >
+              <Briefcase size={16} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

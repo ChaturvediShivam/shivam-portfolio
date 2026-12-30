@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
-import { CheckCircle, AlertCircle, Loader2, Send, MapPin } from "lucide-react";
+import { CheckCircle, AlertCircle, Loader2, Send, MapPin, Briefcase } from "lucide-react";
 import { FormInput } from "@/components/ui/FormInput";
 import { LinkedinIcon } from "@/components/ui/LinkedinIcon";
 import { CONTACT_INFO, SITE_CONFIG } from "@/constants";
@@ -241,15 +241,23 @@ export default function ContactDossier() {
 
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <a href={SITE_CONFIG.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-sm border border-hair bg-surface p-5">
-            <LinkedinIcon size={20} aria-hidden="true" />
-            <span>
+            <LinkedinIcon size={20} aria-hidden="true" className="shrink-0" />
+            <span className="min-w-0 break-words">
               <span className="dsr-lbl dsr-lbl-muted" style={{ display: "block" }}>LinkedIn</span>
-              linkedin.com/in/shivamchaturvedi96
+              linkedin.com/in/<wbr />shivamchaturvedi96
               <span className="sr-only"> (opens in a new tab)</span>
             </span>
           </a>
-          <div className="flex items-center gap-4 rounded-sm border border-hair bg-surface p-5">
-            <MapPin size={20} aria-hidden="true" />
+          <a href={SITE_CONFIG.contra} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-sm border border-hair bg-surface p-5">
+            <Briefcase size={20} aria-hidden="true" className="shrink-0" />
+            <span className="min-w-0 break-words">
+              <span className="dsr-lbl dsr-lbl-muted" style={{ display: "block" }}>Contra</span>
+              contra.com/<wbr />shivam_chaturvedi_x9e7kgfl
+              <span className="sr-only"> (opens in a new tab)</span>
+            </span>
+          </a>
+          <div className="flex items-center gap-4 rounded-sm border border-hair bg-surface p-5 sm:col-span-2">
+            <MapPin size={20} aria-hidden="true" className="shrink-0" />
             <span>
               <span className="dsr-lbl dsr-lbl-muted" style={{ display: "block" }}>Location</span>
               {CONTACT_INFO.location}
