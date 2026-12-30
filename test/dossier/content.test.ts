@@ -66,7 +66,7 @@ describe("homepage case-file content", () => {
   it("uses only the CV's own career numbers", () => {
     expect(CAREER_STATS.slice(0, 3)).toEqual(HERO_CONTENT.metrics.map((m) => ({ value: m.value, label: m.label })));
     expect(HERO_CONTENT.metrics.map((m) => m.value)).toEqual(["4+", "40+", "100+"]);
-    expect(CAREER_STATS[3]).toEqual({ value: "3", label: "AI apps shipped end to end" });
+    expect(CAREER_STATS[3]).toEqual({ value: "3", label: "Apps built and in use" });
   });
 
   describe("career timeline", () => {

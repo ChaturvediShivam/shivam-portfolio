@@ -251,10 +251,13 @@ describe("hero", () => {
 });
 
 describe("services", () => {
-  it("lists four services and points to the contact section", () => {
+  it("shows the fixed offer, lists four services and points to the contact section", () => {
     render(<Services />);
     expect(screen.getByRole("heading", { level: 2, name: /what i can do for you/i })).toBeInTheDocument();
-    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(4);
+    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(5);
+    const book = screen.getByRole("link", { name: /book on contra/i });
+    expect(book).toHaveAttribute("href", "https://contra.com/s/Xk3YPUlg-competitor-teardown-report-up-to-5-competitors");
+    expect(book).toHaveAttribute("target", "_blank");
     expect(screen.getByRole("link", { name: /start a file with me/i })).toHaveAttribute("href", "#contact");
   });
 });

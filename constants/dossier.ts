@@ -98,7 +98,7 @@ const ROLE_SOURCES: RoleSource[] = [
     start: "2026",
     kind: "independent",
     bullets: [
-      "Shipped 3 AI applications end to end: a live GenAI tool, a full-stack AI career platform and a native macOS AI app.",
+      "Built 3 AI applications end to end: a live GenAI tool, a full-stack AI career platform and a native macOS AI app.",
       "Start from the business problem, then use AI to solve it, and validate every AI output.",
     ],
   },
@@ -156,10 +156,10 @@ export function getBanner(roles: Role[]): { index: number; text: string } | null
   return next >= 0 ? { index: next, text: "Next role · to be announced" } : null;
 }
 
-/** The CV's own numbers (the hero metrics) plus its "3 AI applications". */
+/** The CV's own numbers (the hero metrics) plus the count of apps built. */
 export const CAREER_STATS = [
   ...HERO_CONTENT.metrics.map((m) => ({ value: m.value, label: m.label })),
-  { value: "3", label: "AI apps shipped end to end" },
+  { value: "3", label: "Apps built and in use" },
 ];
 
 /* ───────────────────────── methods ───────────────────────── */
@@ -428,6 +428,15 @@ export const SERVICE_PICKS = SERVICE_TITLES.map((title, i) => {
   if (!s) throw new Error(`dossier: unknown service ${title}`);
   return { no: pad2(i + 1), title: s.title, desc: s.desc };
 });
+
+/** The one fixed-price offer, shown above the four services. */
+export const FIXED_OFFER = {
+  title: "Competitor teardown",
+  desc: "You name up to 5 competitors. I research each one from public sources (product, pricing, positioning, customers, recent moves, hiring) and send a comparison table, a short report and the source for every claim.",
+  price: "$350 · 5 working days",
+  cta: "Book on Contra",
+  href: "https://contra.com/s/Xk3YPUlg-competitor-teardown-report-up-to-5-competitors",
+};
 
 /* ───────────────────────── contact ───────────────────────── */
 

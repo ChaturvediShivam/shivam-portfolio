@@ -17,6 +17,7 @@ export const SITE_CONFIG = {
   // append their own path.
   url: "https://www.shivamchaturvedi.com",
   linkedin: "https://www.linkedin.com/in/shivamchaturvedi96/",
+  contra: "https://contra.com/shivam_chaturvedi_x9e7kgfl",
   // The live CV. Hyphenated, lowercase, no spaces: a filename with spaces
   // becomes %20 in every link, every share and every recruiter's address bar.
   // `/resume.pdf` (the June file) is gone; next.config.js permanently redirects

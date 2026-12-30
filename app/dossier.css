@@ -334,6 +334,12 @@ html[data-motion="off"] .site .dsr-tl-photo { display: none; }
 .site .dsr-svc-no { font-weight: 700; font-size: 0.8rem; letter-spacing: 0.14em; color: rgb(var(--acc)); }
 .site .dsr-svc h3 { font-family: var(--font-display), Georgia, serif; font-weight: 500; font-size: 1.35rem; line-height: 1.15; margin: 0.8rem 0 0.5rem; }
 .site .dsr-svc p { margin: 0; font-size: 0.92rem; line-height: 1.55; color: rgb(var(--muted)); }
+.site .dsr-offer { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
+.site .dsr-offer h3 { margin-top: 0; }
+.site .dsr-offer p { max-width: 62ch; }
+.site .dsr-offer-buy { display: grid; gap: 0.75rem; justify-items: start; align-content: center; }
+.site .dsr-offer-buy p { color: rgb(var(--ink)); font-weight: 700; }
+@media (min-width: 1024px) { .site .dsr-offer { grid-template-columns: minmax(0, 1fr) auto; gap: 3rem; } }
 @media (min-width: 640px) { .site .dsr-svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .site .dsr-svc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; } }
 
